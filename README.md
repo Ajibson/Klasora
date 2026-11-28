@@ -181,6 +181,7 @@ notebooks/           00–07: global context, cleaning, EDA, gap model, optimise
                      retention/gender/sustainability, Global Lens on the provided datasets
 scripts/             build, extract, record and notebook scripts
 docs/                impact assessment, project documentation
+design/stitch/       the Stitch design system and screen mock-ups the UI follows (reference only)
 tests/               pytest suite
 ```
 
