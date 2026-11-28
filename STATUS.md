@@ -53,6 +53,24 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 ## Parameters
 - No PLACEHOLDER parameters remain. Costs are labelled ASSUMPTIONS with low/base/high ranges.
 
+## v3 (official brief) — implemented Sat 16:24
+| Item | State |
+|---|---|
+| Global Lens on the 4 provided datasets (benchmarks, clustering, quality tags, notebook 07) | ✅ |
+| Retention as headline + scenario target (Retention and Gender page, JSS retention preset, agent states filter) | ✅ |
+| Gender parity in stress score and all rankings | ✅ |
+| Sustainability Targeting promoted to core (score, rollout, waste avoided, targeted vs even) | ✅ |
+| Navigation per Stitch v2 (8 items, Impact / Data and Method split, Select state → drill-down) | ✅ |
+| README with assumptions + data-gap tables; SOURCES for provided data | ✅ |
+| 9 recorded demo questions (incl. global, retention, sustainability) | ✅ |
+| Tests | 75 pass on Python 3.12 and 3.14 |
+
+### Remaining
+- Update docs/IMPACT_ASSESSMENT.md and write docs/PROJECT_DOCUMENTATION.md for v3
+- Refresh the app guide artifact
+- Deck figures; demo video
+- Re-record demo cache at 15:00 feature freeze (Sun)
+
 ## Track objective coverage (10Alytics Education track)
 | Objective | Where in Klasora |
 |---|---|
