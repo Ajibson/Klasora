@@ -35,6 +35,11 @@ with left:
 with right:
     st.markdown("**💬 Ask Klasora**: ask in plain English; the AI agent runs the optimiser and shows its working.")
     st.page_link("pages/4_Ask_Klasora.py", label="Ask Klasora", icon="💬")
-st.page_link("pages/6_Methodology_and_Data.py", label="Methodology, assumptions and data sources", icon="📐")
+left2, right2 = st.columns(2)
+with left2:
+    st.page_link("pages/1_Map_and_Gaps.py", label="Map of the gaps", icon="🗺️")
+    st.page_link("pages/3_Compare.py", label="Compare scenarios side by side", icon="⚖️")
+with right2:
+    st.page_link("pages/6_Methodology_and_Data.py", label="Methodology, assumptions and data sources", icon="📐")
 
 st.caption("10Alytics Global Hackathon 2026 · SDG 12 Responsible Consumption and Production · Team Future Imagined")
