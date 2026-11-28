@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # app/ (for `components`)
+
 import pandas as pd
 import streamlit as st
 from components.common import fmt_int, fmt_ngn_million, page, param_caption
@@ -102,7 +107,7 @@ cmp_display = cmp.rename(columns={"strategy": "Strategy", "places_created": "Pla
                                   "Expected enrolment", "learners_to_target": "Learners to target ratio",
                                   "ltr_after": "Learners/teacher after", "cost_total": "Cost (₦m)",
                                   "cost_per_place": "Cost per place (₦m)"})
-st.dataframe(cmp_display, hide_index=True, use_container_width=True,
+st.dataframe(cmp_display, hide_index=True, width="stretch",
              column_config={c: st.column_config.NumberColumn(format="%,.0f") for c in
                             ["Places", "Expected enrolment", "Learners to target ratio", "Cost (₦m)"]}
              | {"Learners/teacher after": st.column_config.NumberColumn(format="%.1f"),
@@ -120,7 +125,7 @@ cols = {"unit_name": "Unit", "state_name": "State", "new_teachers": "New teacher
         "ltr_after": "Learners/teacher after", "is_modelled": "Modelled?"}
 if level != "lga":
     cols.pop("net_redeployed")
-st.dataframe(show[list(cols)].rename(columns=cols), hide_index=True, use_container_width=True,
+st.dataframe(show[list(cols)].rename(columns=cols), hide_index=True, width="stretch",
              column_config={"Learners/teacher before": st.column_config.NumberColumn(format="%.1f"),
                             "Learners/teacher after": st.column_config.NumberColumn(format="%.1f")})
 st.download_button("Download allocation (CSV)", show.to_csv(index=False).encode(), f"klasora_{res.scenario_id}.csv",
@@ -131,4 +136,4 @@ if len(res.flows):
     st.dataframe(res.flows, hide_index=True)
 
 with st.expander("Assumptions used in this scenario"):
-    st.dataframe(pd.DataFrame(res.assumptions_used()), hide_index=True, use_container_width=True)
+    st.dataframe(pd.DataFrame(res.assumptions_used()), hide_index=True, width="stretch")

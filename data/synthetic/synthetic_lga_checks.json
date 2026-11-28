@@ -1,0 +1,23 @@
+{
+  "lgas": 774,
+  "lgas_without_population": 1,
+  "lgas_without_grid3_schools": 2,
+  "grid3_public_primary_points": 58615,
+  "points_outside_lga_polygons": 58,
+  "state_totals_preserved_exactly": {
+    "learners": true,
+    "teachers": true,
+    "classrooms": true,
+    "oos": true,
+    "primary_age_pop": true
+  },
+  "ltr_quantiles": {
+    "0.05": 15.7,
+    "0.25": 27.2,
+    "0.5": 40.4,
+    "0.75": 67.3,
+    "0.95": 123.7
+  },
+  "lgas_with_teacher_surplus_at_35": 325,
+  "teacher_surplus_sum_at_35": 64947
+}

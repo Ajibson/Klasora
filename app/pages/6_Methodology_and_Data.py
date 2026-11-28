@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # app/ (for `components`)
+
 import pandas as pd
 import streamlit as st
 from components.common import STATUS_BADGE, page
@@ -30,19 +35,19 @@ Full formulation: [PLAN.md §d](https://github.com/Ajibson/Klasora/blob/main/PLA
 st.subheader("Parameters")
 st.dataframe(pd.DataFrame([{"Parameter": p.label, "Value": p.value, "Unit": p.unit, "Status": STATUS_BADGE[p.status],
                             "Range tested": f"{p.low}–{p.high}" if p.low is not None else "", "Note": p.note}
-                           for p in PARAMS.values()]), hide_index=True, use_container_width=True)
+                           for p in PARAMS.values()]), hide_index=True, width="stretch")
 
 st.subheader("Metric definitions")
 st.dataframe(pd.DataFrame([{"Metric": k, "Definition": v} for k, v in METRIC_DEFINITIONS.items()]),
-             hide_index=True, use_container_width=True)
+             hide_index=True, width="stretch")
 
 st.subheader("Data sources in use")
 units = load_units(level)
 rows = []
 for c in METRIC_COLUMNS:
     for (src, vint), n in units.groupby([f"{c}_source", f"{c}_vintage"]).size().items():
-        rows.append({"Field": c, "Source": src, "Vintage": vint, "Rows": n})
-st.dataframe(pd.DataFrame(rows), hide_index=True, use_container_width=True)
+        rows.append({"Field": c, "Source": str(src), "Vintage": str(vint), "Rows": int(n)})
+st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 st.caption(f"{int(units['is_modelled'].sum())} of {len(units)} rows contain modelled values. "
            "Full source list: data/SOURCES.md in the repository.")
 

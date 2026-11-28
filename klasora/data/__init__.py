@@ -6,12 +6,12 @@ from functools import lru_cache
 
 import pandas as pd
 
-from klasora.config import FIXTURES_DIR, PROCESSED_DIR
+from klasora.config import FIXTURES_DIR, PROCESSED_DIR, SYNTHETIC_DIR
 from klasora.schema import validate_units
 
 DATASETS = {
     "state": PROCESSED_DIR / "state_master.csv",
-    "lga": PROCESSED_DIR / "lga_master.csv",
+    "lga": SYNTHETIC_DIR / "synthetic_lga_master.csv",  # modelled downscaling; see scripts/build_lga.py
     "fixture": FIXTURES_DIR / "units_fixture.csv",
 }
 

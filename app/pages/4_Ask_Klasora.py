@@ -1,3 +1,8 @@
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))  # app/ (for `components`)
+
 import json
 
 import streamlit as st
@@ -57,7 +62,7 @@ if cache:
     st.caption("Try one of these:")
     cols = st.columns(min(3, len(cache)))
     for i, e in enumerate(cache):
-        if cols[i % len(cols)].button(e["label"], key=f"q_{e['id']}", use_container_width=True):
+        if cols[i % len(cols)].button(e["label"], key=f"q_{e['id']}", width="stretch"):
             question = e["question"]
 elif mode == "offline":
     st.warning("No recorded demo sessions for this data level yet.")
