@@ -1,0 +1,759 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retention and Gender — Klasora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pre-dawn-navy': '#0B1220',
+        'pre-dawn-surface': '#111B2E',
+        'dawn-indigo': '#4338CA',
+        'dawn-gold': '#F5B544',
+        'warm-paper': '#FAF7F2',
+        'scale-well-served': '#0D9488',
+        'scale-moderate': '#4CBCAF',
+        'scale-sand': '#E8C589',
+        'scale-underserved': '#F5B544',
+        'scale-critical': '#E05252',
+        'light-primary': '#2A14B4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4338CA',
+        'light-on-primary-container': '#C1BEFF',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBE4C',
+        'light-on-secondary-container': '#724D00',
+        'light-tertiary': '#00423C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C54',
+        'light-on-tertiary-container': '#69D6C9',
+        'light-error': '#AF2E32',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#8D131D',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#111B2E',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F1EA',
+        'light-surface-container': '#EFEAE0',
+        'light-surface-container-high': '#E8E2D5',
+        'light-surface-container-highest': '#DFD8C8',
+        'light-on-surface': '#111B2E',
+        'light-surface-variant': '#E4E0F3',
+        'light-on-surface-variant': '#464554',
+        'light-outline': '#777586',
+        'light-outline-variant': '#C7C4D7',
+        'light-inverse-surface': '#273044',
+        'light-inverse-on-surface': '#EDF0FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-sand': '#7C5800',
+        'light-on-sand': '#FFFFFF',
+        'light-sand-container': '#FFDEA7',
+        'light-on-sand-container': '#271900',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#FCBB49',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#BF8612',
+        'dark-on-secondary-container': '#2C1C00',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005C54',
+        'dark-on-tertiary-container': '#69D6C9',
+        'dark-error': '#FFB3AF',
+        'dark-on-error': '#68000E',
+        'dark-error-container': '#8D131D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#D9E2FD',
+        'dark-surface': '#0B1220',
+        'dark-surface-dim': '#070D18',
+        'dark-surface-bright': '#263452',
+        'dark-surface-container-lowest': '#060B14',
+        'dark-surface-container-low': '#111B2E',
+        'dark-surface-container': '#162138',
+        'dark-surface-container-high': '#1D2A45',
+        'dark-surface-container-highest': '#263452',
+        'dark-on-surface': '#D9E2FD',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#303D57',
+        'dark-inverse-surface': '#D9E2FD',
+        'dark-inverse-on-surface': '#273044',
+        'dark-inverse-primary': '#5148D7',
+        'dark-sand': '#F7BD48',
+        'dark-on-sand': '#412D00',
+        'dark-sand-container': '#5E4200',
+        'dark-on-sand-container': '#FFDEA7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'metric-countup': '600ms',
+        'map-reveal': '350ms',
+        'sunrise-glow': '6000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'metric-countup': '80ms',
+        'map-reveal': '40ms',
+        'sunrise-glow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'metric-countup': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'map-reveal': 'ease-out',
+        'sunrise-glow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes sunriseBreath {
+      0%, 100% { opacity: 0.45; transform: scale(0.96); }
+      50% { opacity: 0.8; transform: scale(1.04); }
+    }
+    .sunrise-aura {
+      animation: sunriseBreath 6s ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sunrise-aura { animation: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left Navigation (verbatim shell) -->
+    <aside aria-label="Primary navigation" class="w-full lg:w-64 shrink-0 min-h-0 lg:min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <!-- Brand Mark: Compass needle + rising sun over classroom window -->
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+            <div class="absolute inset-0 rounded-full bg-dawn-gold/20 blur-md sunrise-aura" aria-hidden="true"></div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="relative z-10">
+              <rect x="6" y="14" width="24" height="16" rx="2" stroke="currentColor" stroke-width="1.5" class="text-light-on-surface dark:text-dark-on-surface"></rect>
+              <line x1="18" y1="14" x2="18" y2="30" stroke="currentColor" stroke-width="1.5" class="text-light-outline dark:text-dark-outline"></line>
+              <line x1="6" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="1.5" class="text-light-outline dark:text-dark-outline"></line>
+              <path d="M10 14C10 9.58172 13.5817 6 18 6C22.4183 6 26 9.58172 26 14" stroke="#F5B544" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M18 3L20.5 11L18 9.5L15.5 11L18 3Z" fill="#F5B544"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">Klasora</span>
+            <span class="font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">UBEC · SUBEB</span>
+          </div>
+        </div>
+
+        <!-- Navigation Links -->
+        <nav class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto lg:overflow-visible pb-gutter-xs lg:pb-0">
+          <a href="#command-centre" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Command Centre</span>
+          </a>
+
+          <a href="#global-lens" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">public</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Global Lens</span>
+          </a>
+
+          <a href="#retention-gender" aria-current="page" class="min-h-11 px-gutter-sm py-gutter-sm rounded bg-light-primary-container/15 dark:bg-dark-surface-container-high border border-dawn-gold/40 text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px] text-dawn-gold" aria-hidden="true">balance</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Retention and Gender</span>
+          </a>
+
+          <a href="#scenario-planner" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Scenario Planner</span>
+          </a>
+
+          <a href="#sustainability-targeting" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">track_changes</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Sustainability Targeting</span>
+          </a>
+
+          <a href="#ask-klasora" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Ask Klasora</span>
+          </a>
+
+          <a href="#impact" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Impact</span>
+          </a>
+
+          <a href="#data-method" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Data and Method</span>
+          </a>
+        </nav>
+      </div>
+
+      <!-- Footer Vintage Tag -->
+      <div class="hidden lg:flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums" data-design-text-token="mono-sm">Data vintage: 2022</span>
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Where every classroom finds its light.</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar (verbatim shell) -->
+      <header class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Retention and Gender</h1>
+          <span data-component-id="badge-synthetic" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container border border-dawn-gold/50 text-light-on-sand-container dark:text-dark-on-sand-container">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">science</span>
+            <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Synthetic data in use</span>
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <!-- State Selector (verbatim shell) -->
+          <div class="flex items-center gap-gutter-sm">
+            <label for="state-selector" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant sr-only">Select state</label>
+            <select id="state-selector" aria-label="Filter by state" class="min-h-11 pl-gutter-md pr-gutter-xl py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+              <option value="all">All Nigeria (36 states + FCT)</option>
+              <option value="kano">Kano State (88.0:1)</option>
+              <option value="katsina">Katsina State (87.4:1)</option>
+              <option value="jigawa">Jigawa State (79.2:1)</option>
+              <option value="borno">Borno State (76.5:1)</option>
+              <option value="zamfara">Zamfara State (74.1:1)</option>
+            </select>
+          </div>
+
+          <!-- Light/Dark Mode Toggle -->
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light paper mode for printing" class="w-11 h-11 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold inline-flex items-center justify-center transition-colors duration-state-change">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Content -->
+      <main class="flex-1 p-gutter-lg xl:p-gutter-xl flex flex-col gap-gutter-lg max-w-[1440px] w-full mx-auto">
+
+        <!-- Top 12-Col Row: Left = Retention Funnel, Right = Gender Gap Gauges -->
+        <section aria-label="Primary to secondary retention and gender parity" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-stretch">
+
+          <!-- Left: Primary-to-Secondary Retention Funnel -->
+          <article data-component-id="card-pipeline-funnel" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Primary-to-secondary retention funnel</h2>
+                <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                  Cohort progression across Nigeria with stage-by-stage drop-offs
+                </p>
+              </div>
+              <span class="font-mono text-mono-sm text-light-error dark:text-dark-error tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">-62% total loss</span>
+            </header>
+
+            <div class="flex flex-col gap-gutter-md">
+              <!-- Stage 1: Primary Entry -->
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Primary entry</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-scale-well-served whitespace-nowrap" data-design-text-token="mono-sm">100% baseline</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full w-full rounded-full bg-scale-well-served"></div>
+                </div>
+              </div>
+
+              <!-- Stage 2: Primary Completion -->
+              <div>
+                <div class="flex items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Primary completion</span>
+                  <span class="font-mono text-mono-sm tabular-nums text-scale-moderate whitespace-nowrap" data-design-text-token="mono-sm">73% (-27% drop-off)</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full w-[73%] rounded-full bg-scale-moderate"></div>
+                </div>
+              </div>
+
+              <!-- Stage 3: Lower Secondary (Proxy data) -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Lower secondary</span>
+                    <!-- COMPONENT: badge-quality-proxy -->
+                    <span data-component-id="badge-quality-proxy" data-component-type="badge" data-component-variant="quality" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container/15 dark:bg-dark-primary-container/25 border border-dawn-indigo/40 text-light-primary dark:text-dark-primary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">alt_route</span>
+                      <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Proxy data</span>
+                    </span>
+                  </div>
+                  <span class="font-mono text-mono-sm tabular-nums text-dawn-gold whitespace-nowrap" data-design-text-token="mono-sm">54% (-19% drop-off)</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full w-[54%] rounded-full bg-dawn-gold"></div>
+                </div>
+              </div>
+
+              <!-- Stage 4: Upper Secondary (Proxy data) -->
+              <div>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-sm mb-gutter-xs">
+                  <div class="flex items-center gap-gutter-sm">
+                    <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">Upper secondary</span>
+                    <span data-component-id="badge-quality-proxy" data-component-type="badge" data-component-variant="quality" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-primary-container/15 dark:bg-dark-primary-container/25 border border-dawn-indigo/40 text-light-primary dark:text-dark-primary">
+                      <span class="material-symbols-outlined text-[14px]" aria-hidden="true">alt_route</span>
+                      <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Proxy data</span>
+                    </span>
+                  </div>
+                  <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error whitespace-nowrap" data-design-text-token="mono-sm">38% (-16% drop-off)</span>
+                </div>
+                <div class="w-full h-3.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full w-[38%] rounded-full bg-scale-critical"></div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">Source: UBEC · NBS MICS cohort model</span>
+              <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Steepest drop: Primary exit (-27%)</span>
+            </footer>
+          </article>
+
+          <!-- Right: Gender Gap Gauges (Female vs Male Net Enrolment + Primary/Secondary Toggle) -->
+          <article data-component-id="card-gap-gauge" data-component-type="card" data-component-variant="elevated" class="lg:col-span-6 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <header class="flex flex-wrap items-start justify-between gap-gutter-sm">
+              <div>
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Net enrolment gender gap</h2>
+                <p id="gauge-subtitle" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                  Female vs. male primary net enrolment
+                </p>
+              </div>
+
+              <!-- Primary / Secondary Toggle -->
+              <div role="group" aria-label="Education level" class="inline-flex rounded bg-light-surface-container-high dark:bg-dark-surface-container-high p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant">
+                <button type="button" id="toggle-primary" aria-pressed="true" class="level-btn min-h-11 px-gutter-md py-gutter-xs rounded bg-dawn-indigo text-light-on-primary font-label text-label-md whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                  Primary
+                </button>
+                <button type="button" id="toggle-secondary" aria-pressed="false" class="level-btn min-h-11 px-gutter-md py-gutter-xs rounded text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-md whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                  Secondary
+                </button>
+              </div>
+            </header>
+
+            <div class="flex flex-col gap-gutter-lg">
+              <!-- National Gap Gauge -->
+              <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">National average</span>
+                  <span id="national-gap-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container text-light-on-sand-container dark:text-dark-on-sand-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">
+                    12-point gap
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <div class="flex justify-between mb-gutter-xs">
+                      <span class="font-label text-label-md text-dawn-gold" data-design-text-token="label-md">Female net enrolment</span>
+                      <span id="nat-female-val" class="font-mono text-mono-md tabular-nums text-dawn-gold" data-design-text-token="mono-md">58%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                      <div id="nat-female-bar" class="h-full w-[58%] rounded-full bg-dawn-gold transition-colors duration-state-change"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-gutter-xs">
+                      <span class="font-label text-label-md text-scale-moderate" data-design-text-token="label-md">Male net enrolment</span>
+                      <span id="nat-male-val" class="font-mono text-mono-md tabular-nums text-scale-moderate" data-design-text-token="mono-md">70%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                      <div id="nat-male-bar" class="h-full w-[70%] rounded-full bg-scale-moderate transition-colors duration-state-change"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- High-Stress North-West Gap Gauge -->
+              <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-md">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-lg">North-West zone</span>
+                  <span id="nw-gap-pill" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-error-container/60 dark:bg-dark-error-container/50 text-light-on-error-container dark:text-dark-on-error-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">
+                    17-point gap
+                  </span>
+                </div>
+
+                <div class="flex flex-col gap-gutter-sm">
+                  <div>
+                    <div class="flex justify-between mb-gutter-xs">
+                      <span class="font-label text-label-md text-dawn-gold" data-design-text-token="label-md">Female net enrolment</span>
+                      <span id="nw-female-val" class="font-mono text-mono-md tabular-nums text-dawn-gold" data-design-text-token="mono-md">44%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                      <div id="nw-female-bar" class="h-full w-[44%] rounded-full bg-dawn-gold transition-colors duration-state-change"></div>
+                    </div>
+                  </div>
+                  <div>
+                    <div class="flex justify-between mb-gutter-xs">
+                      <span class="font-label text-label-md text-scale-moderate" data-design-text-token="label-md">Male net enrolment</span>
+                      <span id="nw-male-val" class="font-mono text-mono-md tabular-nums text-scale-moderate" data-design-text-token="mono-md">61%</span>
+                    </div>
+                    <div class="w-full h-3 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                      <div id="nw-male-bar" class="h-full w-[61%] rounded-full bg-scale-moderate transition-colors duration-state-change"></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <footer class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant dark:border-dark-outline-variant">
+              <span class="font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">Parity target: ±2.0 pts</span>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Labels + distinct colours paired</span>
+            </footer>
+          </article>
+
+        </section>
+
+        <!-- Scenario Hook Callout Strip -->
+        <section aria-label="Scenario planning hook" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dawn-gold/40 rounded-lg p-gutter-lg flex flex-wrap items-center justify-between gap-gutter-md shadow-[0_0_24px_rgba(245,181,68,0.08)]">
+          <div class="flex items-center gap-gutter-md">
+            <span class="material-symbols-outlined text-[24px] text-dawn-gold shrink-0" aria-hidden="true">auto_awesome</span>
+            <div>
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Model gender-parity gains</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+                Simulate additional female classrooms, stipends, and teacher deployment in the Scenario Planner.
+              </p>
+            </div>
+          </div>
+
+          <a href="#scenario-planner" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-dawn-indigo text-light-on-primary border border-dawn-gold/40 hover:border-dawn-gold hover:bg-light-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold inline-flex items-center justify-center gap-gutter-sm shrink-0 shadow-[0_0_20px_rgba(245,181,68,0.14)] whitespace-nowrap">
+            <span class="material-symbols-outlined text-[18px] text-dawn-gold" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg" data-design-text-token="label-lg">Test what closing the gender gap by 5 points would do</span>
+          </a>
+        </section>
+
+        <!-- Below: State Ranking Table Sorted by Retention Risk -->
+        <section aria-label="State ranking by retention risk" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">States ranked by retention risk</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-xs" data-design-text-token="body-md">
+                Combined index of primary-to-secondary drop-off, gender disparity, out-of-school density, and teacher pressure
+              </p>
+            </div>
+            <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="mono-sm">Sorted: Highest risk first</span>
+          </header>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse">
+              <thead>
+                <tr class="border-b border-light-outline-variant dark:border-dark-outline-variant">
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">State</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">Retention risk</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">Gender gap</th>
+                  <th class="py-gutter-sm pr-gutter-md font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">Out-of-school density</th>
+                  <th class="py-gutter-sm font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">Learner-teacher ratio</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-light-outline-variant dark:divide-dark-outline-variant">
+                <!-- 1. Kano -->
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">01 · Kano</td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container/60 dark:bg-dark-error-container/50 text-light-on-error-container dark:text-dark-on-error-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Critical · 91/100</span>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[85%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">-18 pts</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[90%] rounded-full bg-scale-critical"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error w-12 text-right whitespace-nowrap" data-design-text-token="mono-sm">41%</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[88%] rounded-full bg-scale-critical"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">88.0:1</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 2. Katsina -->
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">02 · Katsina</td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-error-container/60 dark:bg-dark-error-container/50 text-light-on-error-container dark:text-dark-on-error-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">Critical · 88/100</span>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[80%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">-17 pts</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[84%] rounded-full bg-scale-critical"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error w-12 text-right whitespace-nowrap" data-design-text-token="mono-sm">38%</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[87%] rounded-full bg-scale-critical"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">87.4:1</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 3. Zamfara -->
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">03 · Zamfara</td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container text-light-on-sand-container dark:text-dark-on-sand-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">High · 83/100</span>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[76%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">-16 pts</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[78%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-12 text-right whitespace-nowrap" data-design-text-token="mono-sm">36%</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[74%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">74.1:1</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 4. Jigawa -->
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">04 · Jigawa</td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container text-light-on-sand-container dark:text-dark-on-sand-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">High · 81/100</span>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[72%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">-15 pts</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[75%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-12 text-right whitespace-nowrap" data-design-text-token="mono-sm">34%</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[79%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">79.2:1</span>
+                    </div>
+                  </td>
+                </tr>
+
+                <!-- 5. Borno -->
+                <tr>
+                  <td class="py-gutter-md pr-gutter-md font-title text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">05 · Borno</td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <span class="inline-flex items-center px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container text-light-on-sand-container dark:text-dark-on-sand-container font-mono text-mono-sm tabular-nums whitespace-nowrap" data-design-text-token="mono-sm">High · 79/100</span>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[68%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">-14 pts</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md pr-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[71%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-12 text-right whitespace-nowrap" data-design-text-token="mono-sm">33%</span>
+                    </div>
+                  </td>
+                  <td class="py-gutter-md">
+                    <div class="flex items-center gap-gutter-sm min-w-[140px]">
+                      <div class="flex-1 h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                        <div class="h-full w-[76%] rounded-full bg-dawn-gold"></div>
+                      </div>
+                      <span class="font-mono text-mono-sm tabular-nums text-dawn-gold w-14 text-right whitespace-nowrap" data-design-text-token="mono-sm">76.5:1</span>
+                    </div>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+
+      if (toggleBtn && themeIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      const btnPrimary = document.getElementById('toggle-primary');
+      const btnSecondary = document.getElementById('toggle-secondary');
+      const subtitle = document.getElementById('gauge-subtitle');
+      const natGap = document.getElementById('national-gap-pill');
+      const natFemVal = document.getElementById('nat-female-val');
+      const natFemBar = document.getElementById('nat-female-bar');
+      const natMaleVal = document.getElementById('nat-male-val');
+      const natMaleBar = document.getElementById('nat-male-bar');
+      const nwGap = document.getElementById('nw-gap-pill');
+      const nwFemVal = document.getElementById('nw-female-val');
+      const nwFemBar = document.getElementById('nw-female-bar');
+      const nwMaleVal = document.getElementById('nw-male-val');
+      const nwMaleBar = document.getElementById('nw-male-bar');
+
+      function setLevel(level) {
+        const isPrimary = level === 'primary';
+        btnPrimary.setAttribute('aria-pressed', String(isPrimary));
+        btnSecondary.setAttribute('aria-pressed', String(!isPrimary));
+
+        if (isPrimary) {
+          btnPrimary.classList.add('bg-dawn-indigo', 'text-light-on-primary');
+          btnPrimary.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          btnSecondary.classList.remove('bg-dawn-indigo', 'text-light-on-primary');
+          btnSecondary.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+
+          subtitle.textContent = 'Female vs. male primary net enrolment';
+          natGap.textContent = '12-point gap';
+          natFemVal.textContent = '58%';
+          natFemBar.style.width = '58%';
+          natMaleVal.textContent = '70%';
+          natMaleBar.style.width = '70%';
+
+          nwGap.textContent = '17-point gap';
+          nwFemVal.textContent = '44%';
+          nwFemBar.style.width = '44%';
+          nwMaleVal.textContent = '61%';
+          nwMaleBar.style.width = '61%';
+        } else {
+          btnSecondary.classList.add('bg-dawn-indigo', 'text-light-on-primary');
+          btnSecondary.classList.remove('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+          btnPrimary.classList.remove('bg-dawn-indigo', 'text-light-on-primary');
+          btnPrimary.classList.add('text-light-on-surface-variant', 'dark:text-dark-on-surface-variant');
+
+          subtitle.textContent = 'Female vs. male secondary net enrolment';
+          natGap.textContent = '14-point gap';
+          natFemVal.textContent = '41%';
+          natFemBar.style.width = '41%';
+          natMaleVal.textContent = '55%';
+          natMaleBar.style.width = '55%';
+
+          nwGap.textContent = '18-point gap';
+          nwFemVal.textContent = '28%';
+          nwFemBar.style.width = '28%';
+          nwMaleVal.textContent = '46%';
+          nwMaleBar.style.width = '46%';
+        }
+      }
+
+      if (btnPrimary && btnSecondary) {
+        btnPrimary.addEventListener('click', function () { setLevel('primary'); });
+        btnSecondary.addEventListener('click', function () { setLevel('secondary'); });
+      }
+    })();
+  </script>
+
+
+</body></html>

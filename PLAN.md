@@ -1,8 +1,212 @@
-# Klasora: Build Plan (v2, awaiting approval)
+# Klasora: Build Plan (v3, awaiting approval)
 
 *Where every classroom finds its light.*
 **Team Future Imagined** · 10Alytics Global Hackathon 2026 · SDG 12 · Education track
 Hard deadline: **Sun 29 Nov 2026, 22:00 WAT** (portal auto-locks). Code freeze Sun 18:00. Submit by Sun 20:00.
+
+---
+
+# v3 · Revision against the official Education track brief (Sat 28 Nov, 15:45)
+
+**Brief (track objective):** analyse global trends across basic education **access**, **learning quality**,
+**out-of-school populations** and **gender parity**. From that, build data-driven insights, predictive models or
+decision-support tools that:
+1. minimise educational resource waste;
+2. optimise primary-to-secondary retention;
+3. pinpoint where targeted sustainability curricula and reusable learning materials drive the highest SDG 12 impact.
+
+**Rules:**
+- Use the four provided datasets *visibly*.
+- Cite every external source.
+- Label synthetic and proxy data.
+- No ML on the sparse global files beyond benchmarking and clustering.
+- Never impute silently; document every gap.
+
+Everything below v3 (the v2 plan) still applies unless this section changes it. It is the history of the build.
+
+## v3.1 What is already built and stays (state at 15:45)
+
+- **Nigeria allocation engine.** A mixed-integer optimiser allocates new teachers and classrooms and redeploys teachers within states, at state and LGA level. It runs on UBEC 2022 data, and its national gap reproduces UBEC's 194,876 shortage exactly. **This remains the main decision-support contribution** (change 5).
+- **Claude agent layer.** Seven tools, offline replay of recorded answers, and a check that every number in an answer came from a tool.
+- **Earlier additions now promoted or reshaped by v3:**
+  - Junior secondary (JSS) data level.
+  - MICS 2021 completion, learning and JSS out-of-school data.
+  - NIHSA flood risk.
+  - World Bank WDI context.
+  - Retention page.
+  - Sustainability module.
+- **Status:** 65 tests pass on Python 3.12 and 3.14. The app is live.
+
+## v3.2 Brief → component → dataset → metric
+
+**P** = provided dataset (`data/raw/provided/`). **E** = external, cited in `data/SOURCES.md`.
+
+| # | Brief requirement | Component (app page · code) | Dataset(s) | Metric(s) shown |
+|---|---|---|---|---|
+| A1 | Global trends: **access** | Global Lens · `klasora/global_lens.py` | **P** gender_edu_gap (net enrolment, primary/secondary, by sex, ≥1990); **P** basic_edu_share (no formal education, 2015/2020) | Net enrolment trend, focus vs peer median; share with no formal education 2015→2020 |
+| A2 | Global trends: **learning quality** | Global Lens | **P** learning_adjusted_years (2010/17/18/20) | LAYS, focus vs peer group, gap in years; ⚑ Nigeria 2018 = 2020 tagged *carried forward* |
+| A3 | Global trends: **out-of-school** | Global Lens | **P** out_of_school_children (male/female, 1970–2019); Nigeria **absent** → Nigeria figure from **E** MICS 2021 / UNICEF, tagged *external, not comparable* | Out-of-school counts and trend for peers; girls' share of out-of-school children |
+| A4 | Global trends: **gender parity** | Global Lens + Retention and Gender | **P** gender_edu_gap; **E** UBEC 2022 enrolment by sex (Nigeria states) | Gender parity index (female ÷ male net enrolment) and gap in points; Nigeria state GPI |
+| A5 | **Benchmarking + clustering** (no other ML) | Global Lens · notebook 07 | The four **P** files, latest year per country | Peer-group medians (region / income); k-means clusters on standardised features (k chosen by silhouette, 3–5); Nigeria's cluster and nearest peers |
+| B1 | **(1) Minimise resource waste** | Scenario Planner, State drill-down, Command Centre (built) | **E** UBEC 2022, MICS 2021 (built) | Idle teachers/classrooms put to use, redeployment, waste avoided (₦), cost per place above floor, Klasora vs naive allocation |
+| B2 | **(2) Primary-to-secondary retention**: headline + scenario target | Retention and Gender page; Command Centre headline; Planner **retention target** | **E** MICS 2021 completion (primary 73%, JSS 68%, SSS 54%); MICS JSS out-of-school by state; UBEC P6 completers → JSS1, JSS teachers and classrooms; **P** gender_edu_gap (global secondary) | Retention proxy = JSS completion ÷ primary completion (state + national); completion drop (pp); JSS places for out-of-school 12–14-year-olds; retention-risk index; all tagged **proxy** where they are not a true cohort measure |
+| B3 | **Gender parity in stress score and all rankings** | Command Centre stress score, all ranked lists, drill-down, agent tools | **E** UBEC 2022 enrolment by sex (primary, JSS); MICS reading by sex | Gender gap = \|1 − GPI\| added as a stress-score component; GPI column in every ranking |
+| B4 | **(3) Sustainability targeting**: promoted to **core** | Sustainability Targeting page · `klasora/sustainability.py` (rebuilt) | **E** MICS completion + JSS out-of-school; UBEC 2022 ratios, textbooks, enrolment; optional **E** NIHSA flood | Targeting score 0–100 = dropout risk + resource pressure + learner volume (sliders); "Why this place?"; targeted vs spread evenly; **waste avoided** (textbooks not newly printed, ₦ avoided, tonnes of paper) |
+| C | Decision support on top | Ask Klasora (built) + new tools | All of the above | Tool trace; number grounding check |
+
+## v3.3 New and changed components
+
+### 1. Global Lens (new page + `klasora/global_lens.py` + notebook 07)
+
+- **Ingest** (`scripts/build_global_lens.py`). Load the four provided CSVs and keep the raw files as they are.
+  - Restrict gender_edu_gap to **1990 onward**. Pre-1990 rows look modelled and are excluded, with the count documented.
+  - Write tidy, latest-value tables to `data/processed/global_*.csv`, with a `quality` column: `reported`, `carried_forward`, `sparse` or `missing`.
+  - Tag Nigeria's LAYS 2018 = 2020 as **carried forward**.
+  - Mark Nigeria's absence from out_of_school_children as **missing in source**.
+  - Note that Nigeria's primary enrolment series ends in 2010 and it has no secondary series.
+- **Peer groups.** Sub-Saharan Africa, low income and lower-middle income come from the World Bank country classification (external, cited), unless the provided files already include region/income aggregates. Check on ingest. Plus a custom group of hand-picked countries.
+- **Benchmarking.** For each indicator, the focus country's latest value against the peer median and interquartile range. The comparison uses only years where both exist; the year is stated beside each value.
+- **Clustering.**
+  - k-means on standardised latest-value features: LAYS, share with no formal education, primary and secondary net enrolment, the gender gap at each level, and out-of-school rate where present.
+  - Only countries with enough features are included, with no imputation. The count of countries left out is reported.
+  - k is chosen by silhouette score and the scores are shown.
+  - Output: cluster profiles, Nigeria's cluster, and Nigeria's nearest peers. Nigeria joins only if it has the minimum features, otherwise the page says so.
+- **Page** (design `global_lens`):
+  - focus country and peer-group selector;
+  - LAYS comparison, no formal education 2015→2020;
+  - out-of-school trend for peers (Nigeria shown as "No data in source", with the external MICS figure beside it, labelled);
+  - gender gap trends, the cluster map/table, data-quality tags, and "What this means for Nigeria".
+
+### 2. Retention and Gender (reshaped from Transition & Retention)
+
+- **Headline retention metric** (Command Centre + this page): **primary → JSS completion 73% → 68%** (MICS 2021) and a **retention proxy** of 0.93 (68 ÷ 73).
+- **Funnel**: primary completion 73% → JSS completion 68% → senior secondary completion 54% (MICS 2021, p.8).
+  - Tagged **proxy**: these are completion rates of different age cohorts, not one cohort followed over time.
+  - The design's 54%/38% mock values are replaced.
+- **Gender gap view** (primary/secondary toggle):
+  - Nigeria state GPI from UBEC enrolment by sex.
+  - Girls' and boys' public **enrolment ratios** = public enrolment ÷ population of that sex. Tagged **proxy**, because they are public-only and gross rather than net.
+  - Zone averages.
+- **Retention-risk ranking.**
+  - Index = average percentile of: completion drop, JSS out-of-school rate, gender gap, primary out-of-school density, learners per teacher.
+  - Every component is shown and the index runs 0–100.
+- **Scenario hook.** "Model retention gains" opens the Planner with the **retention target** preset.
+
+### 3. Retention as a scenario target (Planner)
+
+- A new **"Retention target"** preset and objective weight for the JSS level.
+- Weights places by each state's retention-risk (completion drop + JSS out-of-school), using the existing weight term with a new parameter `retention_weight`. The parameter is labelled as a policy choice.
+- **Reported:**
+  - JSS places created for out-of-school 12–14-year-olds.
+  - **Retention gain (proxy)** = new JSS places ÷ the state's Primary 6 completers, tagged proxy.
+  - Learners per JSS classroom before and after. Classrooms are the JSS bottleneck at 64.3 per room against 29.5 per teacher.
+
+### 4. Gender in the stress score and all rankings
+
+- **Stress score** (Command Centre "most underserved", drill-down).
+  - Average percentile of learners per teacher, learners per classroom, out-of-school rate **and gender gap \|1 − GPI\|**.
+  - The components are listed in the caption.
+- **Rankings.**
+  - A GPI column in: top-5 underserved, retention risk, sustainability targeting, drill-down LGAs (state value inherited and labelled), and agent `get_gap_summary` outputs.
+
+### 5. Sustainability Targeting (core; rebuild of the current module)
+
+- **Score (0–100), three components, each the average percentile of published inputs:**
+
+  | Component | Inputs |
+  |---|---|
+  | **Dropout risk** | completion drop (pp), JSS out-of-school rate, gender gap |
+  | **Resource pressure** | learners per teacher, learners per classroom, learners without a Basic Science textbook (UBEC 2022) |
+  | **Learner volume** | public primary + JSS enrolment, as a share of the maximum |
+
+  - Equal weights by default, with sliders.
+  - **Optional** extra layer, off by default: flood exposure (NIHSA 2026). It is kept as context because it links sustainability curricula to climate risk.
+- **"Why this place?"** shows each component's points for the selected state.
+- **Rollout model** (all assumptions on sliders, documented in the README):
+
+  | Assumption | Default | Range | Status |
+  |---|---|---|---|
+  | Textbooks per learner | 3 | 1–6 | Assumption |
+  | Reuse cycles per book | 3 | 1–6 | Assumption |
+  | Cost per textbook | ₦1,500 | ₦800–3,000 | Assumption (no official price found) |
+  | Paper per textbook | 0.25 kg | 0.15–0.4 | Assumption |
+  | Rollout budget | ₦1.5B | ₦0.5–10B | Policy input |
+
+  - **Learners reached** (first cycle) = budget ÷ (books per learner × cost per book).
+  - It is allocated to states in score order, up to a coverage ceiling.
+- **Waste avoided** (SDG 12.5):
+  - textbooks not newly printed = learners × books per learner × (reuse cycles − 1);
+  - ₦ avoided = that × cost per book;
+  - paper avoided (tonnes) = that × kg per book ÷ 1,000.
+  - Labelled **assumption-based**.
+- **Targeted vs spread evenly.**
+  - The same budget is split equally across the 37 jurisdictions, and score-weighted reach and cost per learner are compared.
+  - The design's "+48%" mock is replaced by the computed value.
+
+### 6. Navigation and design (Stitch v2)
+
+- **Navigation (design order):**
+
+  | Section | Pages |
+  |---|---|
+  | Overview | Command Centre · Global Lens |
+  | Plan | Retention and Gender · Scenario Planner · Sustainability Targeting · Ask Klasora |
+  | Evidence | Impact · Data and Method |
+
+  - Impact & Method splits into **Impact** and **Data and Method**.
+  - The State drill-down stays reachable from a **"Select state"** control in page headers, as in the design, rather than from the navigation.
+- **New badges** for data quality: *carried forward*, *sparse*, *proxy*, *synthetic/modelled*, *missing in source*. Every global figure carries one.
+- The design's sample numbers are replaced by sourced values everywhere.
+
+### 7. Agent layer
+
+- **New tools:**
+  - `global_benchmark(country, peer_group, indicator)`;
+  - `retention_risk_ranking(top_n)`;
+  - `plan_sustainability_rollout(budget, books_per_learner, reuse_cycles, cost_per_book, …)`, replacing `plan_sustainability_kits`;
+  - gender columns in `get_gap_summary`.
+- **Demo questions:** add a global one ("How does Nigeria compare with its peers on learning-adjusted schooling?"). Re-record all of them at feature freeze.
+
+## v3.4 Data gaps (documented, never imputed)
+
+| Gap | Where it bites | Handling |
+|---|---|---|
+| Nigeria absent from out_of_school_children (P) | Global out-of-school benchmark | Show "No data in source"; external MICS 2021 / UNICEF figure beside it, tagged *external, different method* |
+| Nigeria primary net enrolment ends 2010; no secondary (P) | Global access and gender benchmark | Use 2010 with year shown, tagged *sparse/old*; secondary marked *missing*; Nigeria state GPI from UBEC 2022 used for in-country analysis |
+| Nigeria LAYS 2018 = 2020 (P) | LAYS benchmark | Tag *carried forward*; benchmark on 2018 or state both years |
+| Pre-1990 gender_edu_gap rows look modelled (P) | Trends | Excluded; count reported in notebook 07 and Data and Method |
+| basic_edu_share only 2015/2020 (P) | Trend | Two-point change only; no interpolation |
+| No true cohort retention data for Nigeria | Retention funnel | Completion rates of different cohorts, tagged **proxy** |
+| Public-only enrolment by sex (UBEC) | Gender ratios | Tagged **proxy (public, gross)** |
+| No official textbook price or weight | Waste avoided | Assumptions with ranges; sensitivity in notebook 06 |
+| LGA figures modelled (existing) | Drill-down | Already tagged *modelled* |
+
+## v3.5 Schedule (from approval)
+
+| When | Work | Exit |
+|---|---|---|
+| Sat 16:00–17:00 | Ingest the 4 provided files (as soon as they're in `data/raw/provided/`); profile coverage; data-quality tags; peer groups; SOURCES/README entries | Profiling table + gap list confirmed |
+| Sat 17:00–20:00 | Global Lens: benchmarking, clustering (notebook 07), page | Page + notebook run from committed data |
+| Sat 20:00–22:30 | Gender in stress score + rankings; Retention and Gender page; retention target in Planner | Tests for index components + scenario |
+| Sat 22:30–Sun 02:00 | Sustainability Targeting rebuild (score, rollout, waste avoided, targeted vs even) | Tests: budget, monotonicity, waste formula |
+| Sun 02:00–04:00 | Navigation/badges per design; split Impact / Data and Method; agent tools | All views render at all levels |
+| Sun 04:00–09:00 | README (assumptions table), IMPACT_ASSESSMENT + PROJECT_DOCUMENTATION update, app guide refresh | Docs reference every metric |
+| Sun 09:00–15:00 | Hardening, screenshots, deck figures, demo re-record at 15:00 freeze | Feature freeze 15:00 |
+
+**Cut line (v3), dropped in this order:**
+1. Flood layer in targeting (keep as text only).
+2. Custom peer group.
+3. Global gender trend chart (keep the latest-value benchmark).
+4. Retention target preset (keep the retention page and the JSS level).
+5. Clustering (keep peer benchmarking).
+
+**Never cut:** visible use of the four provided datasets, data-quality tags, the sustainability score and waste-avoided metric, gender in rankings.
+
+## v3.6 Decisions I need from you
+
+1. **Peer groups.** If the provided files have no region or income field, may I use the World Bank country classification (external, cited) for Sub-Saharan Africa, low income and lower-middle income? Recommended: yes.
+2. **Sustainability score.** Use your three components (dropout risk, resource pressure, learner volume) as the core, and keep flood exposure as an **optional, off-by-default** layer? Recommended: yes. Alternative: drop flood entirely.
+3. **Provided files.** Please place the four CSVs in `data/raw/provided/`. The Drive folder needs a Google sign-in I can't use from here.
 
 ---
 
