@@ -12,7 +12,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | M3 App v1 | ✅ done (Sat 10:58), now on real data | Overview, Map & Gaps, Scenario Builder, Ask Klasora, Methodology |
 | M3 Deploy to Streamlit Cloud | ⏳ **needs a person** | share.streamlit.io → repo Ajibson/Klasora, main file `app/streamlit_app.py`, Python 3.12, add secrets |
 | M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay |
-| M4b Demo cache recording | ⏳ needs API key in `.env` | Record 5 scripted questions on state data |
+| M4b Demo cache recording | ✅ done (Sat 12:25) | 6 sessions (5 state, 1 LGA) recorded with claude-sonnet-5-5; all replay fresh with zero ungrounded numbers (tested) |
 | LGA layer (gate Sat 15:00) | ✅ GO (Sat 12:05) | 774 LGAs modelled from state totals (data/synthetic/), totals preserved exactly; redeploy solves in 0.6s with 5,917 within-state pairs |
 | M5 Impact + compare | ⏳ | |
 | M6 Hardening + docs | ⏳ | |
