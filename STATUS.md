@@ -10,14 +10,17 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | M2a Gap model + optimiser (fixtures) | ✅ done (Sat ~11:45) | MILP (scipy HiGHS), evaluate, proportional + greedy baselines, metrics, scenario runner; 12 tests pass; solves in ~0.02s on fixtures. Added `commit_classrooms` so Hope-Edu's 13,000 are built as a fixed commitment. |
 | M2b Optimiser on real state data | ⏳ waiting on M1 | Reconcile with UBEC shortage |
 | M3 App v1 + deploy | ⏳ | |
-| M4 Agent layer | ⏳ | |
+| M4a Agent tools + loop + replay | ✅ done (Sat ~12:30) | 6 tools, manual tool-use loop, numcheck, offline replay; 18 tests pass |
+| M4b Agent UI + demo cache recording | ⏳ | Needs real data + API key |
 | M5 Impact + compare | ⏳ | |
 | M6 Hardening + docs | ⏳ | |
 | M7 Deck + video | ⏳ | |
 
 ## Blocked / needs a person
-- **GitHub CLI token invalid.** Run `gh auth login -h github.com` so the public repo can be created and pushed.
 - Team member names for the title slide (by Sun 15:00).
+
+## Links
+- Repo: https://github.com/Ajibson/Klasora (public)
 
 ## Manual data fetches needed
 - (none yet)
