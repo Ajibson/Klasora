@@ -125,13 +125,12 @@ st.html(f"""<div class="l-nav" id="top">
 left, right = st.columns([1.15, 1], gap="large")
 with left:
     st.html(f"""<div class="l-hero" style="display:block;padding-bottom:0">
-<h1>Put every teacher, classroom and textbook where it reaches the most children.</h1>
+<h1>Put education resources where children need them most.</h1>
 <p class="lede">Klasora shows education planners where children are missing from school, where teachers and
 classrooms are stretched or sitting idle, and where the next naira does the most good, with every number traced to
 its source.</p></div>""")
     b1, b2, _ = st.columns([1, 1, 0.4])
-    b1.button("Open the app", icon=":material/arrow_forward:", type="primary", on_click=open_app, width="stretch",
-              key="l_open_top")
+    b1.button("Explore Klasora →", type="primary", on_click=open_app, width="stretch", key="l_open_top")
     b2.link_button("See it on GitHub", REPO, icon=":material/code:", width="stretch")
     st.html(f"""<div class="l-chips">
 <div class="l-chip"><div class="k">Learners per teacher</div><div class="v">{F['ltr']:.1f}:1</div><div class="k">national, public primary</div></div>
@@ -140,12 +139,19 @@ its source.</p></div>""")
 </div><p class="l-fine">Built for the 10Alytics Global Hackathon 2026, SDG 12 Education track. Sources: UBEC 2022,
 MICS 2021, the four track datasets. Modelled and assumed figures are labelled in the app.</p>""")
 with right:
-    st.plotly_chart(choropleth(stress.assign(st100=stress["stress_score"] * 100), "st100", "state",
-                               "Stress score (0–100)", fmt=".0f", height=430,
-                               hover_cols={"pry_gpi": "Girls per boy", "ltr": "Learners per teacher"}),
+    st100 = stress["stress_score"] * 100
+    band = pd.cut(st100, [-1, 25, 50, 75, 101], labels=["Low", "Moderate", "High", "Critical"]).astype(str)
+    st.plotly_chart(choropleth(stress.assign(st100=st100, band=band + " pressure",
+                                             ltr_s=stress["ltr"].round(1).astype(str) + " : 1",
+                                             gpi_s=stress["pry_gpi"].round(2).astype(str)),
+                               "st100", "state", "Stress score (0–100)", fmt=".0f", height=430, zmin=0, zmax=100,
+                               bands=[(12.5, "Low pressure"), (37.5, "Moderate pressure"),
+                                      (62.5, "High pressure"), (87.5, "Critical pressure")],
+                               hover_cols={"band": "Pressure", "ltr_s": "Learners per teacher",
+                                           "gpi_s": "Girls per boy"}),
                     width="stretch", config={"displayModeBar": False}, key="l_map")
-    st.html('<p class="l-src" style="text-align:center;margin-top:-8px">Stress score by state: crowding, out-of-school '
-            'rate and gender gap (UBEC 2022, MICS 2021)</p>')
+    st.html('<p class="l-src" style="text-align:center;margin-top:-8px">Education pressure by state: crowded classes, '
+            'children out of school and gender gaps combined (UBEC 2022, MICS 2021)</p>')
 
 # ---- problem ----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-section" id="evidence"><h2>Resources are not reaching the children who need them.</h2>
@@ -218,8 +224,7 @@ if st.session_state.pop("goto_sust", False):
 st.html('<div class="l-section" style="text-align:center"><h2>See where your next teacher, classroom or textbook '
         'should go.</h2></div>')
 _, c1, c2, _ = st.columns([1, 1, 1, 1])
-c1.button("Open the app", icon=":material/arrow_forward:", type="primary", on_click=open_app, width="stretch",
-          key="l_open_bottom")
+c1.button("Explore Klasora →", type="primary", on_click=open_app, width="stretch", key="l_open_bottom")
 c2.link_button("Read the method", f"{REPO}#method-in-brief", icon=":material/menu_book:", width="stretch")
 st.html(f"""<div class="l-foot"><span><b style="color:var(--k-gold)">Klasora</b> · Team Future Imagined · 10Alytics
 Global Hackathon 2026</span><span><a href="{REPO}/blob/main/data/SOURCES.md" target="_blank">Data sources</a>

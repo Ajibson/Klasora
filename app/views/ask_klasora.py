@@ -10,7 +10,7 @@ from components import common  # noqa: E402,F401
 from components.agent_mode import MAX_LIVE_CALLS, export_key_to_env, resolve_mode  # noqa: E402
 from components.common import current_level  # noqa: E402
 from components.maps import choropleth  # noqa: E402
-from components.ui import chip, grid, kpi, modelled_chip, num, page_header, ratio, verified_chip  # noqa: E402
+from components.ui import chip, grid, icon, kpi, modelled_chip, num, page_header, ratio, verified_chip  # noqa: E402
 
 from klasora.agent.loop import AgentUnavailable, run_agent  # noqa: E402
 from klasora.agent.replay import load_cache, match_question, replay  # noqa: E402
@@ -71,24 +71,34 @@ def render_turn(turn, idx: int) -> None:
                         st.json(c.output, expanded=False)
 
 
-chat_col, live_col = st.columns([1.35, 1], gap="large")
-with chat_col:
-    for i, t in enumerate(state["turns"]):
-        render_turn(t, i)
-    question = None
-    if cache:
-        st.caption("Suggested questions")
-        qcols = st.columns(2)
-        for i, e in enumerate(cache):
-            if qcols[i % 2].button(e["label"], key=f"ask_q_{e['id']}", width="stretch"):
-                question = e["question"]
-    elif mode == "offline":
-        st.info("No recorded demo questions for this geography yet.")
-    typed = st.chat_input("Ask a follow-up question in plain English…")
-    question = typed or question
+CHAT_CSS = """<style>
+/* chat panel: user messages as right-aligned bubbles, assistant messages full-width on the left */
+div[data-testid="stChatMessage"] { background: transparent; padding: 6px 2px; }
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) {
+  flex-direction: row-reverse; margin-left: 14%; background: var(--k-s2); border: 1px solid var(--k-line);
+  border-radius: 18px 18px 4px 18px; padding: 10px 14px; }
+div[data-testid="stChatMessage"]:has([data-testid="stChatMessageAvatarUser"]) [data-testid="stChatMessageAvatarUser"] { display: none; }
+.k-chat-head { display:flex; align-items:center; gap:10px; }
+.k-chat-head .t { font-family:'Plus Jakarta Sans',sans-serif; font-weight:700; font-size:18px; color: var(--k-ink); }
+.k-welcome { text-align:center; padding: 28px 12px 10px 12px; }
+.k-welcome .k-ms { font-size: 34px; color: var(--k-gold); }
+.k-welcome h3 { font-family:'Plus Jakarta Sans',sans-serif; margin: 8px 0 6px 0; color: var(--k-ink); }
+.k-welcome p { color: var(--k-muted); margin: 0 auto; max-width: 460px; font-size: 15px; }
+/* suggestion chips under the input: one row that scrolls sideways */
+.st-key-ask_chips { overflow-x: auto; flex-wrap: nowrap !important; padding-bottom: 6px; scrollbar-width: thin; }
+.st-key-ask_chips button { white-space: nowrap; flex: 0 0 auto; }
+div[data-testid="stHorizontalBlock"] button[kind="tertiary"], div[data-testid="stLayoutWrapper"] button[kind="tertiary"] {
+  border: 1px solid var(--k-line) !important; border-radius: 999px !important; padding: 2px 12px !important;
+  font-size: 13px !important; min-height: 30px !important; background: var(--k-s1) !important; }
+</style>"""
 
-    if question:
-        turn = None
+
+def run_question(question: str) -> None:
+    """Show the user's bubble and a working indicator, get the answer (live or replay), store it."""
+    with st.chat_message("user"):
+        st.write(question)
+    turn = None
+    with st.chat_message("assistant", avatar=":material/auto_awesome:"):
         if mode == "live":
             export_key_to_env()
             try:
@@ -104,12 +114,52 @@ with chat_col:
                 turn = replay(entry, ctx)
             else:
                 st.warning("Offline mode replays the suggested questions only. Live AI mode is needed for new ones.")
-        if turn is not None:
-            state["turns"].append(turn)
-            st.rerun()
-    if state["turns"] and st.button("Clear conversation", icon=":material/delete:"):
-        state.update(turns=[], messages=[])
+    if turn is not None:
+        state["turns"].append(turn)
         st.rerun()
+
+
+def new_chat():
+    state.update(turns=[], messages=[])
+
+
+chat_col, live_col = st.columns([1.35, 1], gap="large")
+with chat_col:
+    st.html(CHAT_CSS)
+    with st.container(border=True):
+        h1, h2 = st.columns([3, 1], vertical_alignment="center")
+        h1.html(f'<div class="k-chat-head">{icon("forum")}<span class="t">Conversation</span></div>')
+        h2.button("New chat", icon=":material/edit_square:", on_click=new_chat, width="stretch",
+                  disabled=not state["turns"], key="ask_new")
+        question = None
+        msgs = st.container(height=560, border=False, autoscroll=True)
+        with msgs:
+            if not state["turns"]:
+                st.html(f"""<div class="k-welcome">{icon('auto_awesome')}<h3>Ask Klasora a planning question</h3>
+<p>I answer by running Klasora's optimiser and data tools, and I show every step. I can't make up numbers.</p></div>""")
+                if cache:
+                    qcols = st.columns(2)
+                    for i, e in enumerate(cache):
+                        if qcols[i % 2].button(e["label"], key=f"ask_q_{e['id']}", width="stretch"):
+                            question = e["question"]
+                elif mode == "offline":
+                    st.info("No recorded demo questions for this geography yet.")
+            for i, t_ in enumerate(state["turns"]):
+                render_turn(t_, i)
+        typed = st.chat_input("Ask about teachers, classrooms, retention, gender or reusable materials…",
+                              key="ask_input")
+        if state["turns"] and cache:  # follow-up suggestion chips under the input, as in typical chat apps
+            with st.container(horizontal=True, wrap=False, gap="small", key="ask_chips"):
+                for e in cache:
+                    if st.button(e["label"], key=f"ask_qp_{e['id']}", type="tertiary"):
+                        question = e["question"]
+        question = typed or question
+        if question:
+            with msgs:
+                run_question(question)
+        if mode == "offline":
+            st.caption("Offline demo: suggested questions replay recorded answers with tool outputs recomputed live. "
+                       "Typed questions need live AI mode.")
 
 with live_col:
     # Keep this panel fixed in view while the conversation column scrolls (sticky column; scoped by the marker).

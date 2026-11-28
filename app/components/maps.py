@@ -31,6 +31,7 @@ def _read_geojson(path: str, mtime_ns: int) -> dict:
 def choropleth(df: pd.DataFrame, value: str, level: str, label: str, fmt: str = ",.0f",
                higher_is_worse: bool = True, height: int = 520, hover_cols: dict | None = None,
                points: pd.DataFrame | None = None, amount: bool = False,
+               bands: list[tuple[float, str]] | None = None,
                zmin: float | None = None, zmax: float | None = None) -> go.Figure:
     """`hover_cols` maps extra column -> tooltip label. The view fits to the units in `df`."""
     t = tokens()
@@ -39,6 +40,11 @@ def choropleth(df: pd.DataFrame, value: str, level: str, label: str, fmt: str = 
     hover = "<b>%{customdata[0]}</b><br>" + f"{label}: %{{z:{fmt}}}"
     for i, lab in enumerate(hover_cols.values(), start=1):
         hover += f"<br>{lab}: %{{customdata[{i}]}}"
+    colorbar = dict(title=None, thickness=10, len=0.6, tickformat=fmt, outlinewidth=0,
+                    tickfont=dict(color=t["muted"], family="JetBrains Mono", size=11))
+    if bands:  # words instead of numbers on the legend, e.g. Low / Moderate / High / Critical pressure
+        colorbar.update(tickvals=[v for v, _ in bands], ticktext=[lab for _, lab in bands],
+                        tickfont=dict(color=t["ink"], family="Inter", size=12))
     fig = go.Figure(go.Choropleth(
         geojson=_geojson(level), featureidkey=GEO[level][1], z=df[value],
         locations=df["unit_id"].str.replace("-JSS", "", regex=False),
@@ -46,8 +52,7 @@ def choropleth(df: pd.DataFrame, value: str, level: str, label: str, fmt: str = 
         colorscale=[[i / 4, c] for i, c in enumerate(
             AMOUNT[theme_type()] if amount else (SCALE if higher_is_worse else SCALE_REVERSED))],
         marker_line_color=t["bg"], marker_line_width=0.25 if level == "lga" else 0.8,
-        colorbar=dict(title=None, thickness=10, len=0.6, tickformat=fmt, outlinewidth=0,
-                      tickfont=dict(color=t["muted"], family="JetBrains Mono", size=11)),
+        colorbar=colorbar,
     ))
     if points is not None and len(points):
         fig.add_trace(go.Scattergeo(lon=points["lon"], lat=points["lat"], mode="markers", hoverinfo="skip",
