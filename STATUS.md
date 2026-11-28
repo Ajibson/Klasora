@@ -13,7 +13,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | M3 Deploy to Streamlit Cloud | ⏳ **needs a person** | share.streamlit.io → repo Ajibson/Klasora, main file `app/streamlit_app.py`, Python 3.12, add secrets |
 | M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay |
 | M4b Demo cache recording | ⏳ needs API key in `.env` | Record 5 scripted questions on state data |
-| LGA layer (gate Sat 15:00) | ⏳ next | COD-PS 2020 LGA population + GRID3 school points (has student/teacher counts) scaled to state totals |
+| LGA layer (gate Sat 15:00) | ✅ GO (Sat 12:05) | 774 LGAs modelled from state totals (data/synthetic/), totals preserved exactly; redeploy solves in 0.6s with 5,917 within-state pairs |
 | M5 Impact + compare | ⏳ | |
 | M6 Hardening + docs | ⏳ | |
 | M7 Deck + video | ⏳ | |
