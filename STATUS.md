@@ -6,25 +6,43 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | Milestone | State | Notes |
 |-----------|-------|-------|
 | M0 Scaffold | ✅ done (Sat 10:45) | Repo skeleton, data contract (`klasora/schema.py`), params (`klasora/config.py`), fixture data, app stub, tests |
-| M1 Data | 🔄 in progress | Evidence verification + downloads running |
-| M2a Gap model + optimiser (fixtures) | ✅ done (Sat 10:50) | MILP (scipy HiGHS), evaluate, proportional + greedy baselines, metrics, scenario runner; 12 tests pass; solves in ~0.02s on fixtures. Added `commit_classrooms` so Hope-Edu's 13,000 are built as a fixed commitment. |
-| M2b Optimiser on real state data | ⏳ waiting on M1 | Reconcile with UBEC shortage |
-| M3 App v1 | ✅ pages built (Sat 10:58) | Overview, Map & Gaps, Scenario Builder, Ask Klasora, Methodology; headless tests pass. Running on fictional fixture data until M1 lands. |
-| M3 Deploy to Streamlit Cloud | ⏳ needs a person | Connect repo at share.streamlit.io, main file `app/streamlit_app.py`, Python 3.12, add secrets |
-| M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay; 18 tests pass |
-| M4b Agent UI + demo cache recording | ⏳ | Needs real data + API key |
+| M1 Data (state level) | ✅ done (Sat 11:30) | `data/SOURCES.md`; UBEC 2022 Digest + MICS 2021 rates transcribed; `state_master.csv` (37 states) sums exactly to printed national totals |
+| M2a Optimiser (fixtures) | ✅ done (Sat 10:50) | MILP (scipy HiGHS), baselines, metrics, scenario runner |
+| M2b Optimiser on real state data | ✅ done (Sat 11:35) | National gap at 1:35 = **194,876 = UBEC exactly** (tested). Solves in ~0.05s. |
+| M3 App v1 | ✅ done (Sat 10:58), now on real data | Overview, Map & Gaps, Scenario Builder, Ask Klasora, Methodology |
+| M3 Deploy to Streamlit Cloud | ⏳ **needs a person** | share.streamlit.io → repo Ajibson/Klasora, main file `app/streamlit_app.py`, Python 3.12, add secrets |
+| M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay |
+| M4b Demo cache recording | ⏳ needs API key in `.env` | Record 5 scripted questions on state data |
+| LGA layer (gate Sat 15:00) | ⏳ next | COD-PS 2020 LGA population + GRID3 school points (has student/teacher counts) scaled to state totals |
 | M5 Impact + compare | ⏳ | |
 | M6 Hardening + docs | ⏳ | |
 | M7 Deck + video | ⏳ | |
 
+## Key findings so far (all traceable; see data/processed/state_master_checks.json)
+- Public primary 2022: 24,292,746 pupils, 499,202 teachers, 408,194 classrooms (UBEC Digest) → 48.7 pupils/teacher, 59.5 pupils/classroom.
+- Out-of-school (primary age): 8.78M derived (MICS 2021 rate × 2022 pop) vs 8.98M published by UNICEF/MICS.
+- Teacher gap at the 1:35 norm: national net 194,876 (= UBEC). Sum of state deficits 251,587; **18 states hold 56,711 surplus teachers.**
+- Hope-Edu 13,000 classrooms, no new teachers (base costs): existing spare capacity alone absorbs 502,124 children; Klasora placement adds 455,000 (every new seat filled); greedy "biggest need first" adds 0; proportional adds 98,265.
+
+## Evidence corrections for the deck (from data/SOURCES.md §4)
+- 31.8M / 592,077 / 53.8:1 / 60.1 are **all public levels** (DNEMIS ASC 2024, 53.7% reporting), not primary. Use UBEC 2022 primary figures instead.
+- 10.2M OOS = primary age, **2018 data**. MICS 2021: 8.98M (26%). Pick one and label it; Klasora uses MICS 2021.
+- 45% NW / 28% NE: **unverified**. Use UNICEF's "66% of OOS children are in the North-East and North-West".
+- Hope-Edu: 13,000 classrooms ✔; 500,000 = teachers who *benefit*; 1.5M = children *completing non-formal education*.
+
 ## Blocked / needs a person
+- **`.env.example` contains a live passcode (uncommitted change).** Move it to `.env` and blank it in `.env.example`.
 - Team member names for the title slide (by Sun 15:00).
+- Optional: anyone with a real classroom unit cost or teacher salary scale (see manual-fetch list).
 
 ## Links
 - Repo: https://github.com/Ajibson/Klasora (public)
 
-## Manual data fetches needed
-- (none yet)
+## Manual data fetches (optional improvements, see data/SOURCES.md §6)
+1. MICS 2021 Survey Findings Report (state OOS rates to 1 decimal)
+2. NPE 2013 official PDF (NERDC)
+3. UBEC classroom unit cost (2023 Appropriation Act)
+4. SUBEB/CONPSS teacher salary scale
 
-## Parameters still PLACEHOLDER (must be resolved before submission)
-- `target_lcr`, `cost_classroom`, `cost_teacher_year`, `cost_redeploy` (see `klasora/config.py`)
+## Parameters
+- No PLACEHOLDER parameters remain. Costs are labelled ASSUMPTIONS with low/base/high ranges.

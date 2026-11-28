@@ -263,7 +263,7 @@ All metrics are computed in `klasora/impact/metrics.py`, unit-tested, and shown 
 | Cost per place / per expected child | `Total cost / P`, `Total cost / (ρ·P)`, split into capital and recurring |
 | **Resource waste avoided (SDG 12)** | `[Σ r_ji · (H·κ_T) − Σ r_ji · κ_R]` (hires avoided by redeploying, net of moving cost) `+ [idle seats used / τ_C] · κ_C` (classrooms not built because idle ones were used) |
 | Efficiency vs baseline | `P(Klasora) − P(baseline)` and `(ρ·P)` per ₦1bn, at equal budget |
-| Benchmark | Expected enrolment vs Hope-Edu's 1.5M target, as a percentage |
+| ~~Benchmark vs Hope-Edu 1.5M~~ | **Dropped (Sat 11:30):** the 1.5M target counts children *completing non-formal education*, not places created, so it is not comparable (see EV_HOPE_EDU in data/SOURCES.md). |
 
 `IMPACT_ASSESSMENT.md` also defines **real-world monitoring metrics** a ministry would track after deployment: enrolment change in targeted units, LTR change, utilisation of redeployed staff and new classrooms, and actual cost per child. These are kept clearly separate from the modelled estimates above.
 
