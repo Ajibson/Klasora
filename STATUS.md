@@ -18,6 +18,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | Notebooks 01–05 | ✅ done (Sat 12:45) | Executed with outputs; weighted-impact advantage positive in all 18 sensitivity runs |
 | Impact assessment | ✅ done (Sat 13:00) | docs/IMPACT_ASSESSMENT.md + generated docs/impact_tables.md |
 | UI redesign (Stitch design system) | ✅ done (Sat 14:10), live on Cloud | Command Centre, Scenario Planner (save-to-compare), State drill-down, Ask Klasora, Impact & Method; dark + paper themes; 45 view tests on Py 3.12 and 3.14 |
+| Track coverage: retention, gender, learning, sustainability, global | ✅ done (Sat 15:27) | Transition & Retention and Sustainability Learning pages; JSS data level; learning weight; notebooks 00 and 06; 8 recorded demo questions; 65 tests (Py 3.12 + 3.14) |
 | Project documentation + full README | ⏳ next | |
 | M6 Hardening + docs | ⏳ | |
 | M7 Deck + video | ⏳ | |
@@ -51,3 +52,15 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 
 ## Parameters
 - No PLACEHOLDER parameters remain. Costs are labelled ASSUMPTIONS with low/base/high ranges.
+
+## Track objective coverage (10Alytics Education track)
+| Objective | Where in Klasora |
+|---|---|
+| Minimise educational resource waste | Optimiser, idle capacity, redeployment, waste avoided, reusable kits (books avoided) |
+| Optimise primary-to-secondary retention | Transition & Retention page; JSS data level in the planner |
+| Pinpoint where sustainability curricula and reusable materials have highest impact | Sustainability Learning page |
+| Access, learning quality, out-of-school, gender parity | Command Centre layers, drill-down, retention gender table, learning-poverty weight |
+| Global trends | Impact & Method → Global context; notebook 00 |
+
+## Before feature freeze (Sun 15:00)
+- Re-record demo cache once more (prompt now says "assumptions", not "placeholders").
