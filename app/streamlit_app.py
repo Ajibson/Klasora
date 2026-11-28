@@ -40,7 +40,7 @@ with st.sidebar:
     st.html(f'<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">'
             f'{chip("Data vintage: 2022", icon_name="calendar_month")}'
             f'{chip("Public primary schools", icon_name="school")}</div>')
-    st.caption("*Where every classroom finds its light.*  \n10Analytics Global Hackathon 2026 · SDG 12 · "
+    st.caption("*Where every classroom finds its light.*  \n10Alytics Global Hackathon 2026 · SDG 12 · "
                "Team Future Imagined")
 
 nav.run()

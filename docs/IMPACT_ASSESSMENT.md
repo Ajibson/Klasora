@@ -1,6 +1,6 @@
 # Klasora: Impact Assessment
 
-*Team Future Imagined · 10Analytics Global Hackathon 2026 · SDG 12 · Education track*
+*Team Future Imagined · 10Alytics Global Hackathon 2026 · SDG 12 · Education track*
 
 This document defines how Klasora's impact is measured, reports the impact it projects in three policy scenarios,
 and sets out how impact would be tracked in a real deployment. **All projected figures are scenarios under stated
