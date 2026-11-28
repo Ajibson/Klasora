@@ -1,0 +1,729 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Klasora — Where every classroom finds its light</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pre-dawn-navy': '#0B1220',
+        'pre-dawn-surface': '#111B2E',
+        'dawn-indigo': '#4338CA',
+        'dawn-gold': '#F5B544',
+        'warm-paper': '#FAF7F2',
+        'scale-well-served': '#0D9488',
+        'scale-moderate': '#4CBCAF',
+        'scale-sand': '#E8C589',
+        'scale-underserved': '#F5B544',
+        'scale-critical': '#E05252',
+        'light-primary': '#2A14B4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4338CA',
+        'light-on-primary-container': '#C1BEFF',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBE4C',
+        'light-on-secondary-container': '#724D00',
+        'light-tertiary': '#00423C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C54',
+        'light-on-tertiary-container': '#69D6C9',
+        'light-error': '#AF2E32',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#8D131D',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#111B2E',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F1EA',
+        'light-surface-container': '#EFEAE0',
+        'light-surface-container-high': '#E8E2D5',
+        'light-surface-container-highest': '#DFD8C8',
+        'light-on-surface': '#111B2E',
+        'light-surface-variant': '#E4E0F3',
+        'light-on-surface-variant': '#464554',
+        'light-outline': '#777586',
+        'light-outline-variant': '#C7C4D7',
+        'light-inverse-surface': '#273044',
+        'light-inverse-on-surface': '#EDF0FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-sand': '#7C5800',
+        'light-on-sand': '#FFFFFF',
+        'light-sand-container': '#FFDEA7',
+        'light-on-sand-container': '#271900',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#FCBB49',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#BF8612',
+        'dark-on-secondary-container': '#2C1C00',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005C54',
+        'dark-on-tertiary-container': '#69D6C9',
+        'dark-error': '#FFB3AF',
+        'dark-on-error': '#68000E',
+        'dark-error-container': '#8D131D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#D9E2FD',
+        'dark-surface': '#0B1220',
+        'dark-surface-dim': '#070D18',
+        'dark-surface-bright': '#263452',
+        'dark-surface-container-lowest': '#060B14',
+        'dark-surface-container-low': '#111B2E',
+        'dark-surface-container': '#162138',
+        'dark-surface-container-high': '#1D2A45',
+        'dark-surface-container-highest': '#263452',
+        'dark-on-surface': '#D9E2FD',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#303D57',
+        'dark-inverse-surface': '#D9E2FD',
+        'dark-inverse-on-surface': '#273044',
+        'dark-inverse-primary': '#5148D7',
+        'dark-sand': '#F7BD48',
+        'dark-on-sand': '#412D00',
+        'dark-sand-container': '#5E4200',
+        'dark-on-sand-container': '#FFDEA7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'metric-countup': '600ms',
+        'map-reveal': '350ms',
+        'sunrise-glow': '6000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'metric-countup': '80ms',
+        'map-reveal': '40ms',
+        'sunrise-glow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'metric-countup': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'map-reveal': 'ease-out',
+        'sunrise-glow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes sunrisePulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.06); }
+    }
+    .sunrise-aura {
+      animation: sunrisePulse 6000ms ease-in-out infinite;
+    }
+    .reveal-section {
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 420ms ease-out, transform 420ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sunrise-aura { animation: none; opacity: 0.65; }
+      .reveal-section { transition: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- 1. NAVIGATION BAR -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-md flex items-center justify-between gap-gutter-lg">
+        <!-- Brand Mark: Compass needle + rising sun over classroom window -->
+        <a href="#top" class="flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold rounded">
+          <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+            <div class="absolute inset-0 rounded-full bg-dawn-gold/20 blur-md sunrise-aura" aria-hidden="true"></div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="relative z-10">
+              <rect x="6" y="14" width="24" height="16" rx="2" stroke="currentColor" stroke-width="1.5" class="text-light-on-surface dark:text-dark-on-surface"></rect>
+              <line x1="18" y1="14" x2="18" y2="30" stroke="currentColor" stroke-width="1.5" class="text-light-outline dark:text-dark-outline"></line>
+              <line x1="6" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="1.5" class="text-light-outline dark:text-dark-outline"></line>
+              <path d="M10 14C10 9.58172 13.5817 6 18 6C22.4183 6 26 9.58172 26 14" stroke="#F5B544" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M18 3L20.5 11L18 9.5L15.5 11L18 3Z" fill="#F5B544"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">Klasora</span>
+            <span class="font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">Where every classroom finds its light.</span>
+          </div>
+        </a>
+
+        <!-- Links -->
+        <nav aria-label="Landing navigation" class="hidden lg:flex items-center gap-gutter-sm">
+          <a href="#how-it-works" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center transition-colors duration-state-change">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">How it works</span>
+          </a>
+          <a href="#features" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center transition-colors duration-state-change">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Features</span>
+          </a>
+          <a href="#evidence" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center transition-colors duration-state-change">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Evidence</span>
+          </a>
+          <a href="#method" class="min-h-11 px-gutter-sm py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface hover:bg-light-surface-container dark:hover:bg-dark-surface-container inline-flex items-center transition-colors duration-state-change">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Method</span>
+          </a>
+        </nav>
+
+        <!-- Actions -->
+        <div class="flex items-center gap-gutter-sm">
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light paper mode" class="w-11 h-11 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center justify-center">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+
+          <a href="#command-centre" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-dawn-gold text-dark-on-secondary border border-dawn-gold hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-xs shadow-[0_0_20px_rgba(245,181,68,0.2)]">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Open the app</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+      <!-- 2. HERO -->
+      <section aria-label="Hero" class="max-w-7xl mx-auto px-gutter-xl py-section">
+        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
+          <!-- Left: Copy & CTAs (6 cols) -->
+          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
+            <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
+              Put every teacher, classroom and textbook where it reaches the most children.
+            </h1>
+
+            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
+              Klasora shows education planners where children are missing from school, where resources are stretched or idle, and where to act first, with every number traced to its source.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-gutter-md">
+              <a href="#command-centre" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-dawn-gold text-dark-on-secondary border border-dawn-gold hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm shadow-[0_0_24px_rgba(245,181,68,0.22)]">
+                <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Open the app</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+
+              <a href="#live-preview" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-transparent text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm">
+                <span class="material-symbols-outlined text-[20px] text-dawn-gold" aria-hidden="true">play_circle</span>
+                <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Watch the 90-second demo</span>
+              </a>
+            </div>
+
+            <p class="font-label text-label-md text-light-outline dark:text-dark-outline text-pretty" data-design-text-token="label-md">
+              Built for the 10Alytics Global Hackathon 2026, SDG 12 Education Track. Data sources documented. Synthetic data clearly labelled.
+            </p>
+          </div>
+
+          <!-- Right: Stylised Nigeria Map + Slow Sunrise Glow + Floating Live Figures (6 cols) -->
+          <div class="lg:col-span-6 relative">
+            <!-- Slow sunrise glow behind map -->
+            <div class="absolute -inset-4 rounded-xl bg-gradient-to-tr from-dawn-indigo/25 via-dawn-gold/15 to-transparent blur-2xl sunrise-aura pointer-events-none" aria-hidden="true"></div>
+
+            <div class="relative bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dawn-gold/40 rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-[0_0_24px_rgba(245,181,68,0.12)]">
+              <!-- Stylised Nigeria Regional Map SVG (hottest in North-West & North-East) -->
+              <div id="hero-map" class="relative rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md overflow-hidden">
+                <svg viewBox="0 0 520 380" class="w-full h-auto" role="img" aria-label="Stylised Nigeria map showing highest classroom stress in northern states">
+                  <defs>
+                    <radialGradient id="dawnGlow" cx="50%" cy="28%" r="58%">
+                      <stop offset="0%" stop-color="#F5B544" stop-opacity="0.32"></stop>
+                      <stop offset="55%" stop-color="#E05252" stop-opacity="0.14"></stop>
+                      <stop offset="100%" stop-color="#4338CA" stop-opacity="0"></stop>
+                    </radialGradient>
+                  </defs>
+                  <rect x="0" y="0" width="520" height="380" fill="url(#dawnGlow)"></rect>
+
+                  <!-- North-West (hottest coral/amber) -->
+                  <path d="M90,70 L175,45 L245,58 L258,125 L210,165 L130,160 L82,120 Z" fill="#E05252" fill-opacity="0.82" stroke="#0B1220" stroke-width="2"></path>
+                  <!-- Kano highlight -->
+                  <path d="M210,80 L258,76 L266,125 L224,142 L202,115 Z" fill="#F5B544" fill-opacity="0.92" stroke="#0B1220" stroke-width="2"></path>
+                  <!-- North-East (high stress) -->
+                  <path d="M258,58 L368,42 L438,84 L412,165 L322,175 L266,125 Z" fill="#E05252" fill-opacity="0.72" stroke="#0B1220" stroke-width="2"></path>
+                  <!-- North-Central (warm sand) -->
+                  <path d="M130,160 L210,165 L266,125 L322,175 L312,248 L215,255 L145,228 Z" fill="#E8C589" fill-opacity="0.78" stroke="#0B1220" stroke-width="2"></path>
+                  <!-- South-West (moderate teal) -->
+                  <path d="M84,220 L145,228 L200,252 L192,312 L112,318 L76,274 Z" fill="#4CBCAF" fill-opacity="0.78" stroke="#0B1220" stroke-width="2"></path>
+                  <!-- South-East & South-South (well served teal) -->
+                  <path d="M200,252 L312,248 L365,268 L338,332 L245,342 L192,312 Z" fill="#0D9488" fill-opacity="0.82" stroke="#0B1220" stroke-width="2"></path>
+
+                  <!-- Kano Beacon -->
+                  <circle cx="234" cy="108" r="7" fill="#FAF7F2" stroke="#0B1220" stroke-width="2"></circle>
+                  <text x="248" y="113" fill="#FAF7F2" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">Kano 88:1</text>
+                </svg>
+
+                <!-- Floating Card 1: Learners per teacher -->
+                <div class="mt-gutter-sm lg:mt-0 lg:absolute lg:top-4 lg:right-4 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-dawn-gold/50 rounded-md px-gutter-md py-gutter-sm shadow-sm">
+                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Learners per teacher</span>
+                  <span class="font-mono text-mono-md tabular-nums text-dawn-gold" data-design-text-token="mono-md">Kano 88</span>
+                </div>
+
+                <!-- Floating Card 2: Out-of-school children -->
+                <div class="mt-gutter-sm lg:mt-0 lg:absolute lg:bottom-4 lg:left-4 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm">
+                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Out-of-school children</span>
+                  <span class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error" data-design-text-token="mono-md">10.2M</span>
+                </div>
+
+                <!-- Floating Card 3: Retention -->
+                <div class="mt-gutter-sm lg:mt-0 lg:absolute lg:bottom-4 lg:right-4 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm">
+                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Retention: primary to secondary</span>
+                  <span class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">54% · Proxy</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. THE PROBLEM (Stat strip) -->
+      <section id="evidence" aria-label="The problem" class="max-w-7xl mx-auto px-gutter-xl py-section border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg reveal-section">
+        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+          Resources are not reaching the children who need them.
+        </h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
+          <!-- Tile 1 -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-metric text-metric-lg tabular-nums text-light-error dark:text-dark-error count-up" data-target="10.2" data-decimals="1" data-suffix="M" data-design-text-token="metric-lg">10.2M</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">out-of-school children in Nigeria</p>
+            </div>
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">UNICEF</span>
+          </div>
+
+          <!-- Tile 2 -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-metric text-metric-lg tabular-nums text-dawn-gold count-up" data-target="88" data-decimals="0" data-suffix=" : 1" data-design-text-token="metric-lg">88 : 1</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">learners per teacher in Kano vs national 53.8 : 1</p>
+            </div>
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">UBEC 2022/23</span>
+          </div>
+
+          <!-- Tile 3 -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-metric text-metric-lg tabular-nums text-light-on-surface dark:text-dark-on-surface count-up" data-target="194876" data-decimals="0" data-design-text-token="metric-lg">194,876</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">public primary teacher shortage</p>
+            </div>
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">UBEC 2022/23 audit</span>
+          </div>
+
+          <!-- Tile 4 -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-metric text-metric-lg tabular-nums text-light-tertiary dark:text-dark-tertiary count-up" data-target="28" data-decimals="0" data-suffix="%" data-design-text-token="metric-lg">28%</span>
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface text-pretty" data-design-text-token="body-md">complete upper secondary in sub-Saharan Africa</p>
+            </div>
+            <span class="self-start px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">UN SDG report 2026</span>
+          </div>
+        </div>
+
+        <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-3xl text-pretty" data-design-text-token="body-lg">
+          When teachers, classrooms and books are in the wrong places, children drop out and resources go to waste.
+        </p>
+      </section>
+
+      <!-- 4. HOW IT WORKS (Three steps, horizontal with connecting line) -->
+      <section id="how-it-works" aria-label="How it works" class="max-w-7xl mx-auto px-gutter-xl py-section border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xl reveal-section">
+        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">How it works</h2>
+
+        <div class="relative grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Connecting line on desktop -->
+          <div class="hidden lg:block absolute top-10 left-16 right-16 h-px bg-light-outline-variant dark:bg-dark-outline-variant z-0" aria-hidden="true"></div>
+
+          <!-- Step 1 -->
+          <div class="relative z-10 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-dawn-indigo text-light-on-primary font-mono text-mono-sm inline-flex items-center justify-center" data-design-text-token="mono-sm">1</span>
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">See the gaps</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Map out-of-school children, teacher and classroom pressure, and the gender gap.
+              </p>
+            </div>
+            <!-- Small UI preview card -->
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Kano classroom stress</span>
+                <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error" data-design-text-token="mono-sm">88.0:1</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                <div class="h-full w-4/5 rounded-full bg-scale-critical"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="relative z-10 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-dawn-indigo text-light-on-primary font-mono text-mono-sm inline-flex items-center justify-center" data-design-text-token="mono-sm">2</span>
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Plan the response</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Set a budget and priorities, compare scenarios, see children reached and cost per child.
+              </p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex items-center justify-between gap-gutter-sm">
+              <div class="flex flex-col">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">13,000 classrooms</span>
+                <span class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">+612,400 reached</span>
+              </div>
+              <span class="font-mono text-mono-sm tabular-nums text-dawn-gold" data-design-text-token="mono-sm">₦92,120</span>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="relative z-10 h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-lg">
+            <div class="flex flex-col gap-gutter-sm">
+              <div class="flex items-center gap-gutter-sm">
+                <span class="w-8 h-8 rounded-full bg-dawn-indigo text-light-on-primary font-mono text-mono-sm inline-flex items-center justify-center" data-design-text-token="mono-sm">3</span>
+                <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Ask in plain English</h3>
+              </div>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                An AI assistant answers questions by running a verified optimiser and showing its working.
+              </p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dawn-gold" data-design-text-token="mono-sm">run_scenario(classrooms=13000)</span>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Verified optimiser trace attached</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FEATURES (Bento grid, six cards) -->
+      <section id="features" aria-label="Features" class="max-w-7xl mx-auto px-gutter-xl py-section border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xl reveal-section">
+        <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Built for every step of education planning</h2>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+          <!-- Card 1: Global Lens -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">public</span>
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Global Lens</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">See where Nigeria stands among peer countries.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Learning-adjusted yrs</span>
+              <span class="font-mono text-mono-sm tabular-nums text-dawn-gold" data-design-text-token="mono-sm">5.0 vs 6.9 avg</span>
+            </div>
+          </div>
+
+          <!-- Card 2: Allocation Engine -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">tune</span>
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Allocation Engine</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Recommend where teachers, classrooms and redeployment do the most good.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Surplus redeployed</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-sm">4,280 teachers</span>
+            </div>
+          </div>
+
+          <!-- Card 3: Retention and Gender -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">balance</span>
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Retention and Gender</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Find where children, especially girls, drop out between primary and secondary school.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Primary gender gap</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-error dark:text-dark-error" data-design-text-token="mono-sm">58 vs 70 (12 pts)</span>
+            </div>
+          </div>
+
+          <!-- Card 4: Sustainability Targeting -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">recycling</span>
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Sustainability Targeting</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Pinpoint where reusable textbooks and sustainability lessons have the highest impact.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Books reused</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-sm">1.4M copies</span>
+            </div>
+          </div>
+
+          <!-- Card 5: Ask Klasora -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">auto_awesome</span>
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Ask Klasora</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">An assistant that never invents numbers.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Tool trace</span>
+              <span class="font-mono text-mono-sm text-dawn-gold" data-design-text-token="mono-sm">How I got this</span>
+            </div>
+          </div>
+
+          <!-- Card 6: Impact Tracker -->
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-sm">
+              <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">monitoring</span>
+              <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Impact Tracker</h3>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Children reached, resources saved, cost per child.</p>
+            </div>
+            <div class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm flex items-center justify-between">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ratio improvement</span>
+              <span class="font-mono text-mono-sm tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-sm">53.8:1 → 43.2:1</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. LIVE PREVIEW -->
+      <section id="live-preview" aria-label="Live preview" class="max-w-7xl mx-auto px-gutter-xl py-section border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg reveal-section">
+        <div class="relative bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dawn-gold/40 rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-[0_0_24px_rgba(245,181,68,0.1)]">
+          <!-- Mock Window Bar -->
+          <div class="flex items-center justify-between pb-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-dawn-gold" aria-hidden="true">dashboard</span>
+              <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Command Centre</span>
+            </div>
+            <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container border border-dawn-gold/50 font-label text-label-md text-light-on-sand-container dark:text-dark-on-sand-container" data-design-text-token="label-md">Synthetic data in use</span>
+          </div>
+
+          <!-- Mini Command Centre KPI + Map Mockup -->
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md">
+            <div class="lg:col-span-8 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+              <div class="grid grid-cols-3 gap-gutter-sm">
+                <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Out-of-school</span>
+                  <span class="font-mono text-title-md tabular-nums text-light-error dark:text-dark-error" data-design-text-token="title-md">10.2M</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Teacher shortage</span>
+                  <span class="font-mono text-title-md tabular-nums text-dawn-gold" data-design-text-token="title-md">194,876</span>
+                </div>
+                <div class="p-gutter-sm rounded bg-light-surface-container-low dark:bg-dark-surface-container-low">
+                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Retention</span>
+                  <span class="font-mono text-title-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="title-md">54%</span>
+                </div>
+              </div>
+              <div class="h-44 rounded bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex items-center justify-center p-gutter-md">
+                <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-md">36 states + FCT · Classroom stress choropleth · Kano 88.0:1</span>
+              </div>
+            </div>
+
+            <div class="lg:col-span-4 bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col justify-between gap-gutter-md">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-dawn-gold" data-design-text-token="label-md">Priority insight</span>
+                <p class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="title-md">Kano and Katsina carry the highest pressure: 88 and 87.4 learners per teacher.</p>
+              </div>
+              <a href="#scenario-planner" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-dawn-indigo text-light-on-primary inline-flex items-center justify-center gap-gutter-xs">
+                <span class="font-label text-label-lg" data-design-text-token="label-lg">Plan an allocation</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Floating caption -->
+          <div class="self-end bg-light-surface-container-high dark:bg-dark-surface-container-high border border-dawn-gold/50 rounded-md px-gutter-md py-gutter-sm">
+            <span class="font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">The numbers on screen come from the verified optimiser, not the model.</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. TRUST AND TRANSPARENCY -->
+      <section id="method" aria-label="Trust and transparency" class="max-w-7xl mx-auto px-gutter-xl py-section border-t border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg reveal-section">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-lg">Every number shows where it came from.</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Where real data is missing, we say so.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">source_notes</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Source on every figure</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Every KPI tile carries its dataset name and vintage year from UBEC, UNICEF, or UNESCO.</p>
+          </div>
+
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">verified_user</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Data quality badges</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Provided, Proxy, Synthetic, and Carried forward tags appear beside every metric.</p>
+          </div>
+
+          <div class="h-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[24px] text-dawn-gold" aria-hidden="true">compare_arrows</span>
+            <h3 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Scenarios, not predictions</h3>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">Planners test explicit trade-offs and assumptions rather than trusting a black-box forecast.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. SDG 12 ALIGNMENT -->
+      <section aria-label="SDG 12 alignment" class="max-w-7xl mx-auto px-gutter-xl pb-section reveal-section">
+        <div class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+          <div class="flex items-start gap-gutter-md max-w-3xl">
+            <div class="w-12 h-12 rounded-md bg-light-sand-container dark:bg-dark-sand-container border border-dawn-gold/50 text-light-on-sand-container dark:text-dark-on-sand-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[24px]" aria-hidden="true">all_inclusive</span>
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <span class="font-mono text-mono-sm text-dawn-gold" data-design-text-token="mono-sm">SDG 12 · Responsible Consumption and Production</span>
+              <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Less waste, reusable learning materials, targeted curricula</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+                Klasora reduces public resource waste by redeploying idle capacity, prioritising multi-cycle reusable textbooks, and directing sustainability learning to the LGAs where it reaches the most learners.
+              </p>
+            </div>
+          </div>
+          <a href="#sustainability-targeting" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 inline-flex items-center gap-gutter-xs shrink-0">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Explore Sustainability Targeting</span>
+            <span class="material-symbols-outlined text-[18px] text-dawn-gold" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 9. FINAL CALL TO ACTION -->
+      <section aria-label="Final call to action" class="max-w-7xl mx-auto px-gutter-xl pb-section reveal-section">
+        <div class="relative overflow-hidden rounded-lg border border-dawn-gold/60 bg-gradient-to-br from-dawn-indigo via-dark-surface-container-high to-dark-surface-container p-gutter-xl flex flex-col lg:flex-row items-start lg:items-center justify-between gap-gutter-lg shadow-[0_0_24px_rgba(245,181,68,0.16)]">
+          <div class="flex flex-col gap-gutter-sm max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-primary text-balance" data-design-text-token="headline-lg">
+              See where your next teacher, classroom or textbook should go.
+            </h2>
+            <p class="font-body text-body-md text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Open the interactive workspace or inspect the full methodology and data sources.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <a href="#command-centre" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-dawn-gold text-dark-on-secondary border border-dawn-gold hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm">
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Open the app</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
+            <a href="#impact-method" class="min-h-11 px-gutter-md py-gutter-sm rounded border border-dark-outline-variant text-light-on-primary hover:border-dawn-gold/60 inline-flex items-center">
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Read the method</span>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 10. FOOTER -->
+    <footer class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-t border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-xl py-gutter-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-xs">
+          <div class="flex items-center gap-gutter-sm">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Klasora</span>
+            <span class="font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">Built for the 10Alytics Global Hackathon 2026</span>
+          </div>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">
+            Decision-support tool for Nigerian basic education planners. Team: [Team Name · Member 1, Member 2, Member 3].
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-lg">
+          <a href="#method" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-md">Method</a>
+          <a href="#impact-method" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-md">Data sources</a>
+          <a href="#github" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface" data-design-text-token="label-md">GitHub repository</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var toggle = document.getElementById('theme-toggle');
+      var icon = document.getElementById('theme-icon');
+      if (toggle && icon) {
+        toggle.addEventListener('click', function () {
+          var isDark = document.documentElement.classList.toggle('dark');
+          icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      if ('IntersectionObserver' in window) {
+        var counters = document.querySelectorAll('.count-up');
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            var el = entry.target;
+            io.unobserve(el);
+            var target = parseFloat(el.getAttribute('data-target') || '0');
+            var decimals = parseInt(el.getAttribute('data-decimals') || '0', 10);
+            var suffix = el.getAttribute('data-suffix') || '';
+            var start = performance.now();
+            var duration = 600;
+            function tick(now) {
+              var t = Math.min(1, (now - start) / duration);
+              var eased = 1 - Math.pow(1 - t, 3);
+              var val = target * eased;
+              var formatted = decimals > 0 ? val.toFixed(decimals) : Math.round(val).toLocaleString('en-US');
+              el.textContent = formatted + suffix;
+              if (t < 1) requestAnimationFrame(tick);
+            }
+            requestAnimationFrame(tick);
+          });
+        }, { threshold: 0.2 });
+        counters.forEach(function (c) { io.observe(c); });
+      }
+    })();
+  </script>
+
+
+</body></html>

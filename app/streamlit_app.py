@@ -20,7 +20,8 @@ inject_css()
 VIEWS = Path(__file__).resolve().parent / "views"
 pages = {
     "Overview": [
-        st.Page(VIEWS / "command_centre.py", title="Command Centre", icon=":material/dashboard:", default=True),
+        st.Page(VIEWS / "landing.py", title="Home", icon=":material/home:", default=True),
+        st.Page(VIEWS / "command_centre.py", title="Command Centre", icon=":material/dashboard:"),
         st.Page(VIEWS / "global_lens.py", title="Global Lens", icon=":material/public:"),
     ],
     "Plan": [
