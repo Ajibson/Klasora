@@ -210,6 +210,21 @@ def get_unit_profile(ctx: ToolContext, unit: str) -> dict:
             "zone": row["zone"], "is_modelled": bool(row["is_modelled"]), "fields": fields, "derived": derived}
 
 
+def _named_flows(res, top_n: int) -> list[dict]:
+    """Largest redeployment flows with names and the ratio at each end, so direction is unambiguous."""
+    if not len(res.flows):
+        return []
+    a = res.allocation.set_index("unit_id")
+    f = res.flows.sort_values("teachers", ascending=False).head(top_n)
+    return [_clean({
+        "teachers_moved": r.teachers,
+        "FROM_surplus_unit": a.loc[r.from_unit, "unit_name"], "from_state": a.loc[r.from_unit, "state_name"],
+        "from_learners_per_teacher_before": a.loc[r.from_unit, "ltr_before"],
+        "TO_receiving_unit": a.loc[r.to_unit, "unit_name"],
+        "to_learners_per_teacher_before": a.loc[r.to_unit, "ltr_before"],
+    }) for r in f.itertuples()]
+
+
 def _scenario_payload(res, top_n: int) -> dict:
     a = res.allocation.copy()
     a["impact"] = a["places"] + a["learners_to_target"]
@@ -223,11 +238,17 @@ def _scenario_payload(res, top_n: int) -> dict:
                                           "net_redeployed", "places", "learners_to_target", "ltr_before",
                                           "ltr_after", "is_modelled"]),
         "units_receiving_resources": res.metrics["units_receiving_resources"],
-        "redeployment_flows": [_clean(r) for r in res.flows.head(top_n).to_dict(orient="records")],
+        "redeployment_flows": _named_flows(res, top_n),
         "notes": res.notes,
         "assumptions_used": [{"key": p["key"], "value": p["value"], "unit": p["unit"], "status": p["status"]}
                              for p in res.assumptions_used()],
         "solver_status": res.solver_status,
+        "how_to_read": (
+            "Every place is staffed at the target learner-teacher ratio and has a classroom seat, using new, "
+            "redeployed, or existing SPARE teachers/classrooms in the same unit (units already below the target "
+            "ratio). Places therefore never add to overcrowded classes. The national learners-per-teacher figure can "
+            "rise when spare capacity is used, because more children are enrolled with the same teachers. "
+            "metrics.idle_seats_used counts places that use existing empty classroom seats."),
         "reminder": "Scenario under stated assumptions, not a prediction. Costs in NGN million.",
     }
 
@@ -272,7 +293,14 @@ def compare_scenarios(ctx: ToolContext, scenario_ids: list[str]) -> dict:
                             "learners_to_target": m["learners_to_target"], "ltr_after": m["ltr_after"],
                             "cost_total": m["cost_total"], "cost_per_place": m["cost_per_place"],
                             "waste_avoided": m["waste_avoided"]}))
-    return {"scenarios": rows, "reminder": "Scenarios under stated assumptions. Costs in NGN million."}
+    first = rows[0]
+    for r in rows[1:]:
+        r["change_vs_first"] = _clean({k: (r[k] - first[k]) if isinstance(r[k], (int, float)) and
+                                       isinstance(first[k], (int, float)) else None
+                                       for k in ("new_teachers", "new_classrooms", "places_created",
+                                                 "expected_enrolment_base", "learners_to_target", "cost_total")})
+    return {"scenarios": rows, "reminder": "Scenarios under stated assumptions. Costs in NGN million. "
+            "change_vs_first gives each scenario's difference from the first one listed."}
 
 
 def compare_to_baselines(ctx: ToolContext, scenario_id: str) -> dict:
@@ -281,8 +309,13 @@ def compare_to_baselines(ctx: ToolContext, scenario_id: str) -> dict:
     except KeyError as e:
         raise ToolError(str(e)) from e
     cmp = baseline_comparison(res)
+    k = cmp.iloc[0]
+    cmp["klasora_extra_places"] = k["places_created"] - cmp["places_created"]
+    cmp["klasora_extra_learners_to_target"] = k["learners_to_target"] - cmp["learners_to_target"]
     return {"scenario_id": scenario_id,
             "comparison": [_clean(r) for r in cmp.to_dict(orient="records")],
+            "how_to_read": "klasora_extra_* = how many more Klasora achieves than that strategy. The 'No new "
+                           "resources' row is what existing spare capacity could absorb anyway.",
             "basis": "Each strategy gets the same number of new teachers and classrooms as Klasora; baselines do "
                      "not redeploy. All are scored by the same rules."}
 

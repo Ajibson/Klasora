@@ -48,7 +48,7 @@ def solve_allocation(gaps: pd.DataFrame, *, budget: float, max_classrooms: float
     as Hope-Edu's 13,000); the optimiser then only decides WHERE they go."""
     if commit_classrooms and max_classrooms is None:
         raise ValueError("commit_classrooms requires max_classrooms")
-    if commit_classrooms and max_classrooms * cost_c > budget:
+    if commit_classrooms and max_classrooms * cost_c > budget * (1 + 1e-9) + 1e-6:
         raise ValueError(f"Budget too small to build the committed {max_classrooms:,} classrooms "
                          f"(needs {max_classrooms * cost_c:,.0f} NGN million).")
     g = gaps.reset_index(drop=True)

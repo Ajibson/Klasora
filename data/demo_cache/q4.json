@@ -1,0 +1,290 @@
+{
+  "id": "q4",
+  "label": "\ud83d\udd0e Profile: Kano",
+  "question": "Give me a short profile of Kano: its gaps and what Klasora would prioritise there.",
+  "final_text": "**Kano has large gaps in both teachers and classrooms, and about one child in three is out of school.** The figures are published data, not modelled, and are mostly 2022.\n\n| Measure | Kano |\n|---|---|\n| Out-of-school children | 847,424 (rate 0.32) |\n| Learners per teacher | 78.4 (target 35) |\n| Learners per classroom | 96.0 (target 35) |\n| Teacher gap to relieve overcrowding | 47,629 |\n| Teacher gap to reach the full target | 71,841 |\n| Classroom gap to reach the full target | 78,861 |\n| Surplus teachers or classrooms | None |\n\n**What Klasora would prioritise:**\n1. **Hire teachers first.** Classes are about 2.2 times the target size for teachers and about 2.7 times for classrooms. Because Kano has no surplus teachers, redeploying within the state would not help. Teachers have to be hired.\n2. **Build classrooms alongside the teachers.** Classrooms without teachers would reach few children, and Kano has no idle seats to fill.\n3. **Target access.** Kano's access score is a low 0.51, which points to areas with few schools. The out-of-school gap is large there.\n\nI haven't run a Kano-only allocation. The optimiser works across states and can't be limited to one. I can run a national scenario and show Kano's share of it.\n\n**Assumptions and data:**\n- Out-of-school numbers combine a 2021 survey rate with 2022 population projections.\n- The access score is a proxy, based on schools per 1,000 children.\n- The 35:1 targets are sourced from policy.\n- Costs, uptake (0.7) and the 3-year horizon are team assumptions, not official figures.",
+  "tool_calls": [
+    {
+      "name": "get_unit_profile",
+      "input": {
+        "unit": "Kano"
+      },
+      "output": {
+        "unit_id": "NG-KN",
+        "unit_name": "Kano",
+        "state": "Kano",
+        "zone": "NW",
+        "is_modelled": false,
+        "fields": {
+          "learners": {
+            "value": 3011013,
+            "source": "UBEC_DIGEST_2022:T1.4",
+            "vintage": "2022"
+          },
+          "teachers": {
+            "value": 38400,
+            "source": "UBEC_DIGEST_2022:T6.9",
+            "vintage": "2022"
+          },
+          "classrooms": {
+            "value": 31380,
+            "source": "UBEC_DIGEST_2022:T3.2",
+            "vintage": "2022"
+          },
+          "oos": {
+            "value": 847424,
+            "source": "derived:MICS2021_rate(UNICEF_EDU_FACTSHEETS_2023:Fig38)xUBEC_DIGEST_2022:T1.2",
+            "vintage": "rate 2021; population 2022"
+          },
+          "primary_age_pop": {
+            "value": 2648199,
+            "source": "UBEC_DIGEST_2022:T1.2 (NPC projection, ages 6-11)",
+            "vintage": "2022"
+          },
+          "access_score": {
+            "value": 0.51,
+            "source": "derived:UBEC_DIGEST_2022:T2.1 schools per 1k children 6-11 (proxy)",
+            "vintage": "2022"
+          }
+        },
+        "derived": {
+          "ltr": 78.41,
+          "lcr": 95.95,
+          "oos_rate": 0.32,
+          "overcrowding_teacher_gap": 47629,
+          "teacher_surplus": 0.0,
+          "classroom_surplus": 0.0,
+          "teacher_gap_full": 71841,
+          "classroom_gap_full": 78861
+        }
+      },
+      "is_error": false
+    },
+    {
+      "name": "explain_assumptions",
+      "input": {},
+      "output": {
+        "parameters": [
+          {
+            "key": "target_ltr",
+            "label": "Target learners per teacher (primary)",
+            "value": 35,
+            "unit": "learners/teacher",
+            "status": "SOURCED",
+            "range": [
+              30,
+              40
+            ],
+            "note": "National Policy on Education 2013, s.20 (1:35). UBEC's 194,876 shortage uses the same norm."
+          },
+          {
+            "key": "target_lcr",
+            "label": "Target learners per classroom (primary)",
+            "value": 35,
+            "unit": "learners/classroom",
+            "status": "SOURCED",
+            "range": [
+              35,
+              50
+            ],
+            "note": "UBE minimum standard (35), as used by the national school census portal."
+          },
+          {
+            "key": "uptake",
+            "label": "Enrolment uptake per place created",
+            "value": 0.7,
+            "unit": "share",
+            "status": "ASSUMPTION",
+            "range": [
+              0.5,
+              0.9
+            ],
+            "note": "Share of new places in high-OOS areas that are actually filled. Team assumption; varied in sensitivity analysis."
+          },
+          {
+            "key": "horizon_years",
+            "label": "Planning horizon",
+            "value": 3,
+            "unit": "years",
+            "status": "ASSUMPTION",
+            "range": [
+              1,
+              5
+            ],
+            "note": "Years of teacher salary counted against the budget."
+          },
+          {
+            "key": "cost_classroom",
+            "label": "Cost per classroom built",
+            "value": 8.3,
+            "unit": "NGN million",
+            "status": "ASSUMPTION",
+            "range": [
+              3.4,
+              15.0
+            ],
+            "note": "No official unit cost found. Base follows a reported UBEC 2023 budget average (\u2248\u20a68.3m per classroom, source page offline); low follows a reported \u20a613.5m 4-classroom block. Unverified."
+          },
+          {
+            "key": "cost_teacher_year",
+            "label": "Annual cost per new teacher",
+            "value": 1.5,
+            "unit": "NGN million/year",
+            "status": "ASSUMPTION",
+            "range": [
+              0.84,
+              2.5
+            ],
+            "note": "No official salary scale obtained. Low = statutory minimum wage floor (\u20a670,000/month, 2024 Act, verified); base and high are team assumptions including employer costs."
+          },
+          {
+            "key": "cost_redeploy",
+            "label": "One-off cost per teacher redeployed",
+            "value": 0.25,
+            "unit": "NGN million",
+            "status": "ASSUMPTION",
+            "range": [
+              0.1,
+              0.5
+            ],
+            "note": "Relocation allowance; team assumption."
+          },
+          {
+            "key": "max_redeploy_share",
+            "label": "Max share of surplus teachers that can move",
+            "value": 0.3,
+            "unit": "share",
+            "status": "ASSUMPTION",
+            "range": [
+              0.1,
+              0.5
+            ],
+            "note": ""
+          },
+          {
+            "key": "equity_weight",
+            "label": "Equity weight toward low-access areas (\u03bb)",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION",
+            "range": [
+              0.0,
+              2.0
+            ],
+            "note": "Policy choice, not data."
+          },
+          {
+            "key": "quality_weight",
+            "label": "Quality weight: relieving overcrowding (\u03bc)",
+            "value": 0.5,
+            "unit": "weight",
+            "status": "ASSUMPTION",
+            "range": [
+              0.0,
+              1.0
+            ],
+            "note": "Policy choice, not data."
+          }
+        ],
+        "status_meaning": {
+          "SOURCED": "cited source",
+          "TO_VERIFY": "citation being checked",
+          "ASSUMPTION": "team modelling choice",
+          "PLACEHOLDER": "temporary, not sourced"
+        },
+        "metric_definitions": {
+          "places_created": "\u03a3 places filled by out-of-school children (optimiser output; a supply-side measure)",
+          "expected_enrolment": "uptake \u00d7 places_created (low/base/high uptake)",
+          "learners_to_target": "target_ltr \u00d7 teachers assigned to relieve existing overcrowding",
+          "ltr_before": "\u03a3 learners / \u03a3 teachers",
+          "ltr_after": "(\u03a3 learners + places_created) / (\u03a3 teachers + new teachers)",
+          "teachers_redeployed": "\u03a3 teachers moved between units within the same state (modelled LGA layer only)",
+          "idle_seats_used": "\u03a3 min(places, target_lcr \u00d7 classroom surplus)",
+          "cost_capital": "cost_classroom \u00d7 new classrooms",
+          "cost_recurring": "horizon_years \u00d7 cost_teacher_year \u00d7 new teachers",
+          "cost_redeploy": "cost_redeploy \u00d7 teachers redeployed",
+          "cost_per_place": "total cost / places_created",
+          "cost_per_expected_child": "total cost / expected_enrolment (base uptake)",
+          "waste_avoided": "teachers_redeployed \u00d7 (horizon \u00d7 cost_teacher_year \u2212 cost_redeploy) + (idle_seats_used / target_lcr) \u00d7 cost_classroom"
+        },
+        "data": {
+          "fields": {
+            "learners": {
+              "sources": [
+                "UBEC_DIGEST_2022:T1.4"
+              ],
+              "vintages": [
+                "2022"
+              ]
+            },
+            "teachers": {
+              "sources": [
+                "UBEC_DIGEST_2022:T6.9"
+              ],
+              "vintages": [
+                "2022"
+              ]
+            },
+            "classrooms": {
+              "sources": [
+                "UBEC_DIGEST_2022:T3.2"
+              ],
+              "vintages": [
+                "2022"
+              ]
+            },
+            "oos": {
+              "sources": [
+                "derived:MICS2021_rate(UNICEF_EDU_FACTSHEETS_2023:Fig38)xUBEC_DIGEST_2022:T1.2"
+              ],
+              "vintages": [
+                "rate 2021; population 2022"
+              ]
+            },
+            "primary_age_pop": {
+              "sources": [
+                "UBEC_DIGEST_2022:T1.2 (NPC projection, ages 6-11)"
+              ],
+              "vintages": [
+                "2022"
+              ]
+            },
+            "access_score": {
+              "sources": [
+                "derived:UBEC_DIGEST_2022:T2.1 schools per 1k children 6-11 (proxy)"
+              ],
+              "vintages": [
+                "2022"
+              ]
+            }
+          },
+          "rows_modelled": 0,
+          "rows_total": 37
+        },
+        "presets": {
+          "hope_edu_classrooms_only": {
+            "label": "Hope-Edu: 13,000 classrooms, no new teachers",
+            "max_classrooms": 13000,
+            "max_new_teachers": 0,
+            "sources": [
+              "EV_HOPE_EDU"
+            ]
+          },
+          "hope_edu_staffed": {
+            "label": "Hope-Edu classrooms + teachers to staff them",
+            "max_classrooms": 13000,
+            "max_new_teachers": 194876,
+            "sources": [
+              "EV_HOPE_EDU",
+              "EV_UBEC_SHORTAGE"
+            ]
+          }
+        }
+      },
+      "is_error": false
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "level": "state",
+  "recorded_at": "2026-11-28T11:06:23+00:00"
+}

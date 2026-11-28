@@ -39,8 +39,10 @@ def _collect(obj, acc: list[float]) -> None:
         for v in obj:
             _collect(v, acc)
     elif isinstance(obj, str):
-        for _, v, _s in extract_numbers(obj):
+        for _, v, s in extract_numbers(obj):
             acc.append(v)
+            if s in _SCALE:
+                acc.append(v * _SCALE[s])  # "per 1k" in a tool string == "per 1,000" in an answer
 
 
 def _close(a: float, b: float) -> bool:

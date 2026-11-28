@@ -1,0 +1,311 @@
+{
+  "id": "q3",
+  "label": "\u2696\ufe0f Classrooms + teachers vs naive plan",
+  "question": "With a \u20a6500 billion budget, how should we combine new classrooms and new teachers? How does that compare with simply building where the need looks biggest?",
+  "final_text": "**Answer:** With \u20a6500 billion, the optimiser spends mostly on teachers (about 80,300 hires) and on about 16,700 classrooms. It creates about 1.15 million school places. At the assumed 70% uptake, that is about 806,000 extra children enrolled. Classrooms built without teachers would reach few children, so the two need to go together.\n\n| Strategy | Places created | Expected enrolment | Overcrowded learners brought to target |\n|---|---|---|---|\n| Optimised mix | 1,150,944 | 805,661 | 2,746,658 |\n| Biggest need first | 1,086,274 | 760,392 | 1,963,883 |\n| Proportional to population | 1,064,404 | 745,083 | 1,251,224 |\n\n**What this means**\n- Compared with biggest-need-first, the optimised mix creates about 64,700 more places. It also brings about 782,800 more learners down to the target class size.\n- Teachers go mainly to the most overcrowded states: Kano (about 47,600) and Oyo (about 30,800). Classrooms go to states that already have enough teachers, such as Niger, Anambra, Nasarawa, Plateau and Ogun.\n- Existing spare capacity alone would absorb about 502,000 places for free. That is why the extra gain from spending is smaller than the headline places figure.\n- Costs: about \u20a6138.5 billion on classrooms and about \u20a6361.5 billion on teacher salaries.\n\n**Key assumptions (placeholders, not published figures):** 70% uptake, 3-year salary horizon, \u20a68.3m per classroom, \u20a61.5m per teacher per year. The target of 35 learners per teacher and per classroom is sourced. This is a scenario, not a prediction.\n\nI can rerun this with a different uptake or a longer salary horizon if you want to see how sensitive it is.",
+  "tool_calls": [
+    {
+      "name": "run_scenario",
+      "input": {
+        "budget_ngn_million": 500000
+      },
+      "output": {
+        "scenario_id": "sc_0e445a068c",
+        "inputs": {
+          "level": "state",
+          "budget_ngn_million": 500000,
+          "max_classrooms": null,
+          "max_new_teachers": null,
+          "redeploy": false,
+          "commit_classrooms": false,
+          "overrides": {}
+        },
+        "metrics": {
+          "places_created": 1150944,
+          "expected_enrolment": {
+            "low": 575472,
+            "base": 805661,
+            "high": 1035850
+          },
+          "learners_to_target": 2746658,
+          "new_teachers": 80324,
+          "new_classrooms": 16690,
+          "teachers_redeployed": 0.0,
+          "idle_seats_used": 566805,
+          "ltr_before": 48.66,
+          "ltr_after": 43.9,
+          "cost_capital": 138527,
+          "cost_recurring": 361458,
+          "cost_redeploy": 0.0,
+          "cost_total": 499985,
+          "cost_per_place": 0.43,
+          "cost_per_expected_child": 0.62,
+          "waste_avoided": 134414,
+          "units_receiving_resources": 15
+        },
+        "top_allocations": [
+          {
+            "unit_id": "NG-KN",
+            "unit_name": "Kano",
+            "state_name": "Kano",
+            "new_teachers": 47629,
+            "new_classrooms": 0.0,
+            "net_redeployed": 0.0,
+            "places": 0.0,
+            "learners_to_target": 1667013,
+            "ltr_before": 78.41,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-OY",
+            "unit_name": "Oyo",
+            "state_name": "Oyo",
+            "new_teachers": 30847,
+            "new_classrooms": 0.0,
+            "net_redeployed": 0.0,
+            "places": 0.0,
+            "learners_to_target": 1079645,
+            "ltr_before": 113,
+            "ltr_after": 36.4,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-NI",
+            "unit_name": "Niger",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 3981,
+            "net_redeployed": 0.0,
+            "places": 139335,
+            "learners_to_target": 0.0,
+            "ltr_before": 29.46,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-BE",
+            "unit_name": "Benue",
+            "state_name": "Benue",
+            "new_teachers": 1051,
+            "new_classrooms": 0.0,
+            "net_redeployed": 0.0,
+            "places": 125470,
+            "learners_to_target": 0.0,
+            "ltr_before": 28.59,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-AN",
+            "unit_name": "Anambra",
+            "state_name": "Anambra",
+            "new_teachers": 0.0,
+            "new_classrooms": 2006,
+            "net_redeployed": 0.0,
+            "places": 112778,
+            "learners_to_target": 0.0,
+            "ltr_before": 22.91,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-NA",
+            "unit_name": "Nasarawa",
+            "state_name": "Nasarawa",
+            "new_teachers": 0.0,
+            "new_classrooms": 2470,
+            "net_redeployed": 0.0,
+            "places": 107916,
+            "learners_to_target": 0.0,
+            "ltr_before": 25.11,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-PL",
+            "unit_name": "Plateau",
+            "state_name": "Plateau",
+            "new_teachers": 0.0,
+            "new_classrooms": 2316,
+            "net_redeployed": 0.0,
+            "places": 107064,
+            "learners_to_target": 0.0,
+            "ltr_before": 28.84,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-KW",
+            "unit_name": "Kwara",
+            "state_name": "Kwara",
+            "new_teachers": 0.0,
+            "new_classrooms": 179,
+            "net_redeployed": 0.0,
+            "places": 99476,
+            "learners_to_target": 0.0,
+            "ltr_before": 17.97,
+            "ltr_after": 27.12,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-OS",
+            "unit_name": "Osun",
+            "state_name": "Osun",
+            "new_teachers": 797,
+            "new_classrooms": 0.0,
+            "net_redeployed": 0.0,
+            "places": 84271,
+            "learners_to_target": 0.0,
+            "ltr_before": 27.43,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-OG",
+            "unit_name": "Ogun",
+            "state_name": "Ogun",
+            "new_teachers": 0.0,
+            "new_classrooms": 2075,
+            "net_redeployed": 0.0,
+            "places": 72625,
+            "learners_to_target": 0.0,
+            "ltr_before": 28.74,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          }
+        ],
+        "units_receiving_resources": 15,
+        "redeployment_flows": [],
+        "notes": [],
+        "assumptions_used": [
+          {
+            "key": "target_ltr",
+            "value": 35,
+            "unit": "learners/teacher",
+            "status": "SOURCED"
+          },
+          {
+            "key": "target_lcr",
+            "value": 35,
+            "unit": "learners/classroom",
+            "status": "SOURCED"
+          },
+          {
+            "key": "uptake",
+            "value": 0.7,
+            "unit": "share",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "horizon_years",
+            "value": 3,
+            "unit": "years",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "cost_classroom",
+            "value": 8.3,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "cost_teacher_year",
+            "value": 1.5,
+            "unit": "NGN million/year",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "cost_redeploy",
+            "value": 0.25,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "max_redeploy_share",
+            "value": 0.3,
+            "unit": "share",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "equity_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "quality_weight",
+            "value": 0.5,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          }
+        ],
+        "solver_status": "optimal",
+        "how_to_read": "Every place is staffed at the target learner-teacher ratio and has a classroom seat, using new, redeployed, or existing SPARE teachers/classrooms in the same unit (units already below the target ratio). Places therefore never add to overcrowded classes. The national learners-per-teacher figure can rise when spare capacity is used, because more children are enrolled with the same teachers. metrics.idle_seats_used counts places that use existing empty classroom seats.",
+        "reminder": "Scenario under stated assumptions, not a prediction. Costs in NGN million."
+      },
+      "is_error": false
+    },
+    {
+      "name": "compare_to_baselines",
+      "input": {
+        "scenario_id": "sc_0e445a068c"
+      },
+      "output": {
+        "scenario_id": "sc_0e445a068c",
+        "comparison": [
+          {
+            "strategy": "Klasora (optimised)",
+            "places_created": 1150944,
+            "expected_enrolment": 805661,
+            "learners_to_target": 2746658,
+            "ltr_after": 43.9,
+            "cost_total": 499985,
+            "cost_per_place": 0.43,
+            "klasora_extra_places": 0.0,
+            "klasora_extra_learners_to_target": 0.0
+          },
+          {
+            "strategy": "No new resources (existing spare capacity only)",
+            "places_created": 502124,
+            "expected_enrolment": 351487,
+            "learners_to_target": 0.0,
+            "ltr_after": 49.67,
+            "cost_total": 0.0,
+            "cost_per_place": 0.0,
+            "klasora_extra_places": 648820,
+            "klasora_extra_learners_to_target": 2746658
+          },
+          {
+            "strategy": "Proportional to population",
+            "places_created": 1064404,
+            "expected_enrolment": 745083,
+            "learners_to_target": 1251224,
+            "ltr_after": 43.75,
+            "cost_total": 499985,
+            "cost_per_place": 0.47,
+            "klasora_extra_places": 86540,
+            "klasora_extra_learners_to_target": 1495434
+          },
+          {
+            "strategy": "Greedy: biggest need first",
+            "places_created": 1086274,
+            "expected_enrolment": 760392,
+            "learners_to_target": 1963883,
+            "ltr_after": 43.79,
+            "cost_total": 499985,
+            "cost_per_place": 0.46,
+            "klasora_extra_places": 64670,
+            "klasora_extra_learners_to_target": 782775
+          }
+        ],
+        "how_to_read": "klasora_extra_* = how many more Klasora achieves than that strategy. The 'No new resources' row is what existing spare capacity could absorb anyway.",
+        "basis": "Each strategy gets the same number of new teachers and classrooms as Klasora; baselines do not redeploy. All are scored by the same rules."
+      },
+      "is_error": false
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "level": "state",
+  "recorded_at": "2026-11-28T11:23:24+00:00"
+}
