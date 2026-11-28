@@ -95,6 +95,7 @@ class Preset:
     max_classrooms: int | None
     max_new_teachers: int | None
     description: str
+    commit_classrooms: bool = False
     source_ids: tuple[str, ...] = field(default_factory=tuple)
 
 
@@ -103,10 +104,10 @@ PRESETS = {
         "hope_edu_classrooms_only", "Hope-Edu: 13,000 classrooms, no new teachers",
         13_000, 0,
         "Classroom target alone. Shows that buildings without teachers reach few children.",
-        ("TO_VERIFY:hope_edu",)),
+        commit_classrooms=True, source_ids=("TO_VERIFY:hope_edu",)),
     "hope_edu_staffed": Preset(
         "hope_edu_staffed", "Hope-Edu classrooms + teachers to staff them",
         13_000, 194_876,
         "13,000 classrooms with new-teacher cap equal to the UBEC primary teacher shortage.",
-        ("TO_VERIFY:hope_edu", "TO_VERIFY:ubec_npa_2022")),
+        commit_classrooms=True, source_ids=("TO_VERIFY:hope_edu", "TO_VERIFY:ubec_npa_2022")),
 }
