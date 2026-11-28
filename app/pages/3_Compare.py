@@ -68,7 +68,10 @@ if not rows:
 
 df = pd.DataFrame(rows)
 st.subheader("Side by side")
-st.dataframe(df.set_index("Option").T, width="stretch")
+# Keep the transposed table purely numeric (Arrow needs one type per column); IDs go in a caption.
+st.dataframe(df.drop(columns="Scenario ID").set_index("Option").T.astype(float), width="stretch",
+             column_config={c: st.column_config.NumberColumn(format="%,.1f") for c in df["Option"]})
+st.caption("Scenario IDs: " + " · ".join(f"{o} `{s}`" for o, s in zip(df["Option"], df["Scenario ID"])))
 
 if len(df) > 1:
     st.subheader(f"Difference from {df.iloc[0]['Option']}")
