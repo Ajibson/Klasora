@@ -17,6 +17,7 @@ venv/
 # Everything under data/raw is re-downloadable except our hand transcriptions and small metadata.
 data/raw/*
 !data/raw/manual/
+!data/raw/provided/
 !data/raw/README.md
 
 # OS / editor

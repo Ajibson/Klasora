@@ -77,6 +77,9 @@ _PARAMS = [
           note="One shared class set; in line with the 35-per-classroom UBE standard and actual JSS class sizes."),
     Param("kit_reuse_years", "Years a reusable kit stays in use", 4, "years", "ASSUMPTION", low=3, high=5,
           note="Each year's cohort reuses the same set instead of new single-use copies."),
+    Param("retention_weight", "Retention-risk weight (ρ)", 0.0, "weight", "ASSUMPTION", low=0.0, high=2.0,
+          note="Extra weight on places in states with high primary→JSS retention risk (index of completion drop, "
+               "JSS out-of-school, gender gap, out-of-school density, learners per teacher). Policy choice."),
     Param("learning_weight", "Learning-poverty weight (γ)", 0.0, "weight", "ASSUMPTION", low=0.0, high=2.0,
           note="Extra weight on places where fewer children have foundational reading (MICS 2021). Policy choice."),
     Param("quality_weight", "Quality weight: relieving overcrowding (μ)", 0.5, "weight",
@@ -114,6 +117,11 @@ class Preset:
 
 
 PRESETS = {
+    "retention_target": Preset(
+        "retention_target", "Retention target: JSS seats where children are lost after primary",
+        10_000, 20_000,
+        "Junior secondary seats weighted toward states with high primary→JSS retention risk (use the JSS view).",
+        commit_classrooms=False, source_ids=("UBEC_DIGEST_2022", "UNICEF_EDU_FACTSHEETS_2023")),
     "hope_edu_classrooms_only": Preset(
         "hope_edu_classrooms_only", "Hope-Edu: 13,000 classrooms, no new teachers",
         13_000, 0,

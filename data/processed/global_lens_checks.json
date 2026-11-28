@@ -1,0 +1,44 @@
+{
+  "gender_rows_total": 9228,
+  "gender_rows_pre1990_excluded": 4482,
+  "countries_in_latest": 203,
+  "coverage": {
+    "pri_ner": 187,
+    "sec_ner": 182,
+    "lays": 173,
+    "no_formal_2020": 166,
+    "oos_total": 180
+  },
+  "lays_carried_forward_countries": 20,
+  "cluster_features": [
+    "lays",
+    "no_formal_2020",
+    "pri_ner",
+    "pri_gpi"
+  ],
+  "clustered_countries": 142,
+  "excluded_from_clustering_incomplete": 61,
+  "silhouette_by_k": {
+    "3": 0.3985725487313325,
+    "4": 0.3988719243033371,
+    "5": 0.3249130108715236,
+    "6": 0.33554180782984044
+  },
+  "k_chosen": 4,
+  "nigeria": {
+    "pri_ner_f": 58.10557,
+    "pri_ner_m": 69.94699,
+    "pri_year": 2010.0,
+    "pri_quality": "sparse",
+    "sec_quality": "missing",
+    "lays": 5.0383425,
+    "lays_year": 2020.0,
+    "lays_quality": "carried_forward",
+    "lays_2017": 4.25,
+    "no_formal_2015": 28.0,
+    "no_formal_2020": 23.0,
+    "oos_quality": "missing",
+    "cluster": 2.0,
+    "nearest_peers": "CAF,PAK,NPL,GIN,TCD"
+  }
+}

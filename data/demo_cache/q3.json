@@ -2,7 +2,7 @@
   "id": "q3",
   "label": "\u2696\ufe0f Classrooms + teachers vs naive plan",
   "question": "With a \u20a6500 billion budget, how should we combine new classrooms and new teachers? How does that compare with simply building where the need looks biggest?",
-  "final_text": "**Bottom line:** With \u20a6500 billion, the optimiser puts most of the money into teachers (80,324 new) and fewer into classrooms (16,690 new). It creates about 1.15 million school places, which is about 806,000 expected extra enrolments at 70% uptake. The cost is roughly \u20a60.62m per expected child.\n\n**Versus \"build where need looks biggest\" (same budget):**\n\n| Strategy | Places | Expected enrolment | Overcrowded learners brought to target ratio |\n|---|---|---|---|\n| Optimised | 1,150,944 | 805,661 | 2,746,658 |\n| Biggest need first | 1,086,274 | 760,392 | 1,963,883 |\n| Proportional to population | 1,064,404 | 745,083 | 1,251,224 |\n\nThe optimised plan creates 64,670 more places than biggest-need-first. It also brings 782,775 more overcrowded learners to the target teacher ratio.\n\n**Where the money goes:**\n- **Teachers:** Kano (47,629) and Oyo (30,847) take most of the new teachers. These are the states with the worst learner-teacher ratios, 78 and 113 before the intervention.\n- **Classrooms:** Niger (3,981), Nasarawa (2,470), Plateau (2,316), Ogun (2,075) and Anambra (2,006) get the most.\n- **Spread:** 15 states receive resources in total.\n\n**Key finding:** Teachers are the larger part of the cost (\u20a6361 billion recurring against \u20a6139 billion capital). Classrooms alone would not fix the worst states, because their problem is too few teachers, not too few rooms. Also, about 567,000 places use existing empty seats, so some of the gain needs no new building.\n\n**Assumptions (not published data):**\n- Uptake is 70%.\n- Teacher salaries are counted for 3 years.\n- A classroom costs \u20a68.3m.\n- A teacher costs \u20a61.5m a year.\n- The target is 35 learners per teacher and per classroom, which is sourced.\n\nAll figures are state-level scenarios, not predictions.",
+  "final_text": "**Answer:** With \u20a6500bn (\u20a6499,985m used), the optimiser puts most of the money into teachers, not classrooms. It buys about 80,324 new teachers and 16,690 classrooms. That creates about 1.15 million school places, and the scenario expects about 806,000 additional children enrolled (range 575,000\u20131,036,000).\n\n**Where the money goes**\n- **Teachers:** Kano (47,629) and Oyo (30,847) take almost all of them. These states have the largest numbers of crowded classes (learners per teacher 78 in Kano, 113 in Oyo).\n- **Classrooms:** Niger (3,981), Nasarawa (2,470), Plateau (2,316), Ogun (2,075) and Anambra (2,006). These states already have enough teachers, so they only need rooms.\n- **Cost split:** \u20a6138.5bn goes on capital (classrooms) and \u20a6361.5bn on three years of teacher salaries.\n\n**Compared with simpler approaches (same teachers and classrooms)**\n\n| Strategy | Places | Expected enrolment | Learners brought to target ratio |\n|---|---|---|---|\n| Optimised | 1,150,944 | 805,661 | 2,746,658 |\n| Biggest need first | 1,086,274 | 760,392 | 1,963,883 |\n| Proportional to population | 1,064,404 | 745,083 | 1,251,224 |\n\nTargeting by need alone gets about 65,000 fewer places. It also leaves about 783,000 fewer learners in classes brought down to the target ratio. Existing spare capacity alone would absorb about 502,000 places at no cost.\n\n**Key assumptions:** The scenario assumes 70% uptake, 3 years of salaries, \u20a68.3m per classroom and \u20a61.5m per teacher per year. Together with the 35-learner target ratios, these are labelled assumptions or sourced targets, not published figures. Where classrooms are built without teachers, no new children are reached.\n\nI can run a version with a higher equity weight, which would spread resources more widely.",
   "tool_calls": [
     {
       "name": "run_scenario",
@@ -252,6 +252,12 @@
             "status": "ASSUMPTION"
           },
           {
+            "key": "retention_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          },
+          {
             "key": "learning_weight",
             "value": 0.0,
             "unit": "weight",
@@ -331,5 +337,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T14:13:22+00:00"
+  "recorded_at": "2026-11-28T15:19:44+00:00"
 }

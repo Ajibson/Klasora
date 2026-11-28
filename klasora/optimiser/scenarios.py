@@ -27,12 +27,14 @@ class ScenarioInput:
     commit_classrooms: bool = False  # build exactly max_classrooms (policy commitment); optimiser picks where
     overrides: dict = field(default_factory=dict)
     state: str | None = None  # optional scope: only units in this state (e.g. one state's LGAs)
+    states: tuple | None = None  # optional scope: only these states (state/JSS level) or their LGAs
 
     def as_dict(self) -> dict:
         """Inputs as a dict; `state` is omitted when unset so IDs of national scenarios stay stable."""
         d = asdict(self)
-        if d.get("state") is None:
-            d.pop("state", None)
+        for k in ("state", "states"):
+            if d.get(k) is None:
+                d.pop(k, None)
         return d
 
     def scenario_id(self) -> str:
@@ -67,6 +69,11 @@ def scoped_units(inp: ScenarioInput) -> pd.DataFrame:
         units = units[units["state_name"] == inp.state]
         if units.empty:
             raise ValueError(f"No units for state '{inp.state}' at level '{inp.level}'.")
+    if inp.states:
+        unknown = set(inp.states) - set(units["state_name"])
+        if unknown:
+            raise ValueError(f"Unknown state(s): {sorted(unknown)}")
+        units = units[units["state_name"].isin(inp.states)]
     return units
 
 

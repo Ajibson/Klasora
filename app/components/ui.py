@@ -136,6 +136,24 @@ def verified_chip(text: str = "Verified optimiser") -> str:
     return chip(text, "ok", "verified")
 
 
+QUALITY = {
+    "reported": ("Reported", "ok", "check_circle"),
+    "carried_forward": ("Carried forward", "syn", "history"),
+    "sparse": ("Sparse", "syn", "grain"),
+    "missing": ("No data in source", "", "block"),
+    "proxy": ("Proxy", "syn", "alt_route"),
+    "modelled": ("Modelled", "syn", "science"),
+    "external": ("External source", "", "open_in_new"),
+}
+
+
+def quality_chip(q: str, year: int | None = None) -> str:
+    label, kind, ic = QUALITY.get(q, (q, "", "info"))
+    if q == "sparse" and year:
+        label = f"Sparse · latest {year}"
+    return chip(label, kind, ic)
+
+
 def page_header(title: str, chips: list[str] | None = None, subtitle: str | None = None) -> None:
     chips_html = " ".join(chips or [])
     sub = f'<p class="k-sub">{html.escape(subtitle)}</p>' if subtitle else ""

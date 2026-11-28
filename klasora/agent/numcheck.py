@@ -32,6 +32,8 @@ def _collect(obj, acc: list[float]) -> None:
         return
     if isinstance(obj, (int, float)):
         acc.append(float(obj))
+        if obj < 0:
+            acc.append(-float(obj))  # "a gap of 11.8 points" quoted from -11.84
     elif isinstance(obj, dict):
         for v in obj.values():
             _collect(v, acc)

@@ -2,7 +2,7 @@
   "id": "q5",
   "label": "\ud83d\udcd0 How are these numbers made?",
   "question": "How do you calculate these numbers, and what are the main assumptions I should know about?",
-  "final_text": "**How the numbers are produced**\n\nKlasora takes state-level data on learners, teachers, classrooms and out-of-school (OOS) children. It then runs an optimiser that chooses where new teachers and classrooms do the most good within your budget. It aims to place out-of-school children and relieve overcrowding. It produces scenarios, not predictions.\n\n- **Targets:** 35 learners per teacher and 35 per classroom (National Policy on Education and UBE standards). These are sourced.\n- **Places vs. enrolment:** \"Places created\" is the supply of seats. Expected enrolment is places \u00d7 uptake.\n- **Cost:** classrooms built \u00d7 unit cost, plus teachers \u00d7 annual cost \u00d7 horizon years, plus redeployment costs.\n- **Redeployment:** this is modelled at LGA level only. Teachers move within a state, and only from surplus areas.\n\n**Main assumptions (team choices, not data)**\n\n| Assumption | Base value | Range |\n|---|---|---|\n| Uptake of new places | 70% | 50\u201390% |\n| Cost per classroom | \u20a68.3m (unverified) | \u20a63.4\u201315m |\n| Cost per teacher per year | \u20a61.5m | \u20a60.84\u20132.5m |\n| Planning horizon | 3 years | 1\u20135 |\n| Redeployment cost | \u20a60.25m per teacher | \u20a60.1\u20130.5m |\n| Max surplus teachers who can move | 30% | 10\u201350% |\n| Quality weight (overcrowding vs. OOS) | 0.5 | 0\u20131 |\n| Equity weight | 0 | 0\u20132 |\n\nThe classroom cost is the weakest input. No official unit cost was found, and the source page was offline. Salary figures have no official scale behind them either, except for the minimum-wage floor.\n\n**Data vintage**\n- Learners, teachers and classrooms come from the 2022 UBEC Digest.\n- OOS rates come from MICS 2021 and are applied to 2022 population projections.\n- State figures are published data. LGA figures are modelled.\n\nChanging the cost or uptake assumptions can shift the results noticeably. I can re-run any scenario at the low and high ends of those ranges.",
+  "final_text": "**How the numbers are produced**\n\nKlasora starts from state-level data and runs an optimiser. It chooses where to put new teachers and classrooms so that it places the most out-of-school children and relieves the most overcrowding, within your budget and caps. The results are scenarios, not predictions.\n\n- **Out-of-school (OOS) children:** I calculate these as the 2021 MICS out-of-school rate multiplied by the 2022 UBEC primary-age population. They are derived, not directly counted.\n- **Learners, teachers, classrooms:** UBEC Digest 2022.\n- **Cost:** classrooms built \u00d7 cost per classroom, plus teachers \u00d7 annual salary \u00d7 years in the planning horizon.\n- **Expected enrolment:** places created \u00d7 uptake. A place is not the same as an enrolled child.\n\n**Sourced targets**\n- 35 learners per teacher (National Policy on Education).\n- 35 learners per classroom (UBE standard).\n\n**Assumptions (team choices, not data)**\n- **Uptake:** 70% of new places are filled (range 50\u201390%).\n- **Horizon:** 3 years of teacher salary counted against the budget.\n- **Classroom cost:** \u20a68.3m. No official unit cost exists, and I could not verify this figure (range \u20a63.4\u201315m).\n- **Teacher cost:** \u20a61.5m per year (range \u20a60.84\u20132.5m). I found no official salary scale.\n- **Redeployment:** \u20a60.25m per teacher moved, with at most 30% of surplus teachers able to move.\n- **Policy weights:** quality (overcrowding relief) is 0.5. Equity, retention and learning-poverty weights default to 0.\n- **Sustainability kits:** \u20a60.2m per kit, 40 learners per kit, reused for 4 years.\n\n**What to keep in mind**\n- Costs are the weakest inputs. Changing the classroom or salary cost can change the results a lot.\n- Primary figures are published at state level. LGA figures are modelled.\n- The data are from 2021\u20132022.\n\nI suggest testing the results at the low and high ends of the cost ranges.",
   "tool_calls": [
     {
       "name": "explain_assumptions",
@@ -154,6 +154,18 @@
             "note": "Each year's cohort reuses the same set instead of new single-use copies."
           },
           {
+            "key": "retention_weight",
+            "label": "Retention-risk weight (\u03c1)",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION",
+            "range": [
+              0.0,
+              2.0
+            ],
+            "note": "Extra weight on places in states with high primary\u2192JSS retention risk (index of completion drop, JSS out-of-school, gender gap, out-of-school density, learners per teacher). Policy choice."
+          },
+          {
             "key": "learning_weight",
             "label": "Learning-poverty weight (\u03b3)",
             "value": 0.0,
@@ -254,6 +266,15 @@
           "rows_total": 37
         },
         "presets": {
+          "retention_target": {
+            "label": "Retention target: JSS seats where children are lost after primary",
+            "max_classrooms": 10000,
+            "max_new_teachers": 20000,
+            "sources": [
+              "UBEC_DIGEST_2022",
+              "UNICEF_EDU_FACTSHEETS_2023"
+            ]
+          },
           "hope_edu_classrooms_only": {
             "label": "Hope-Edu: 13,000 classrooms, no new teachers",
             "max_classrooms": 13000,
@@ -278,5 +299,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T14:13:36+00:00"
+  "recorded_at": "2026-11-28T15:20:02+00:00"
 }

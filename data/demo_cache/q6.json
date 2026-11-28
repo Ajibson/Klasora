@@ -2,541 +2,22 @@
   "id": "q6",
   "label": "\ud83d\udd01 Redeploy surplus teachers (LGA)",
   "question": "Without hiring anyone, how many more children could we reach by redeploying surplus teachers within states, alongside the 13,000 Hope-Edu classrooms?",
-  "final_text": "**Redeploying surplus teachers adds about 38,000 school places, or about 26,600 more children expected to enrol.** That is on top of the 13,000 Hope-Edu classrooms, with no new hires.\n\n| | Classrooms only | Plus redeployment |\n|---|---|---|\n| Places created | 915,045 | 953,045 |\n| Expected enrolment (70% uptake) | 640,532 | 667,132 |\n| Teachers moved within states | 0 | 8,407 |\n| Total cost (NGN million) | 107,900 | 110,002 |\n\n- **Extra cost:** redeployment adds NGN 2,102 million.\n- **Overcrowding:** the plan also moves enough teachers to staff about 164,600 learners at the target ratio in overcrowded areas. The classrooms-only plan does none of this.\n- **Biggest moves:** teachers go from Gbako, Lapai and Paikoro in Niger, and from Ifelodun and Baruten in Kwara. They go to places such as Suleja, Bida, Lavun and Ilorin West.\n- **Main finding:** most of the reach comes from the classrooms themselves. They are mostly placed where spare teachers already exist, so redeployment is a modest add-on.\n\n**Assumptions:**\n- I set the budget at NGN 120,000 million. You didn't give a budget, so this is my choice.\n- Uptake of 70%, NGN 8.3 million per classroom, NGN 0.25 million per teacher moved, and a cap of 30% of surplus teachers that can move are all unverified team assumptions.\n- The LGA-level teacher and learner counts are modelled from 2022 state totals, not published. Treat the results as illustrative.",
+  "final_text": "**Redeploying surplus teachers adds about 38,000 school places, or about 27,000 more children expected to enrol, on top of the 13,000 classrooms.** It costs about NGN 2,006 million extra. Under this scenario no new teachers are hired.\n\n| | Classrooms only | Classrooms + redeployment |\n|---|---|---|\n| Places created | 915,045 | 953,110 (+38,065) |\n| Expected enrolment (base) | 640,532 | 667,177 (+26,645) |\n| Teachers redeployed | 0 | 8,023 |\n| Total cost (NGN million) | 107,900 | 109,906 (+2,006) |\n\n- **Extra benefit:** Redeployment also brings 164,594 learners in overcrowded areas down to the 35-learners-per-teacher target. It moves teachers from LGAs with spare staff into LGAs with too few. Examples are Moro, Asa and Baruten into Ilorin West (Kwara), and Odeda into Ifo (Ogun).\n- **Classrooms alone:** They already create most of the places, about 915,000. They do this mainly by using existing spare teachers and empty seats in LGAs that are under-crowded.\n\n**Assumptions and data:**\n- The budget of NGN 1,000,000 million was my own placeholder cap. It did not constrain the result.\n- Uptake of 70%, NGN 8.3 million per classroom, NGN 0.25 million per redeployed teacher and a 30% redeployment cap are all assumptions.\n- The 35-learner targets are sourced.\n- LGA teacher counts are modelled, not published, so the redeployment figures are illustrative.\n\nBefore acting on any named LGA, I'd check its teacher counts against state records.",
   "tool_calls": [
     {
-      "name": "explain_assumptions",
-      "input": {},
-      "output": {
-        "parameters": [
-          {
-            "key": "target_ltr",
-            "label": "Target learners per teacher (primary)",
-            "value": 35,
-            "unit": "learners/teacher",
-            "status": "SOURCED",
-            "range": [
-              30,
-              40
-            ],
-            "note": "National Policy on Education 2013, s.20 (1:35). UBEC's 194,876 shortage uses the same norm."
-          },
-          {
-            "key": "target_lcr",
-            "label": "Target learners per classroom (primary)",
-            "value": 35,
-            "unit": "learners/classroom",
-            "status": "SOURCED",
-            "range": [
-              35,
-              50
-            ],
-            "note": "UBE minimum standard (35), as used by the national school census portal."
-          },
-          {
-            "key": "uptake",
-            "label": "Enrolment uptake per place created",
-            "value": 0.7,
-            "unit": "share",
-            "status": "ASSUMPTION",
-            "range": [
-              0.5,
-              0.9
-            ],
-            "note": "Share of new places in high-OOS areas that are actually filled. Team assumption; varied in sensitivity analysis."
-          },
-          {
-            "key": "horizon_years",
-            "label": "Planning horizon",
-            "value": 3,
-            "unit": "years",
-            "status": "ASSUMPTION",
-            "range": [
-              1,
-              5
-            ],
-            "note": "Years of teacher salary counted against the budget."
-          },
-          {
-            "key": "cost_classroom",
-            "label": "Cost per classroom built",
-            "value": 8.3,
-            "unit": "NGN million",
-            "status": "ASSUMPTION",
-            "range": [
-              3.4,
-              15.0
-            ],
-            "note": "No official unit cost found. Base follows a reported UBEC 2023 budget average (\u2248\u20a68.3m per classroom, source page offline); low follows a reported \u20a613.5m 4-classroom block. Unverified."
-          },
-          {
-            "key": "cost_teacher_year",
-            "label": "Annual cost per new teacher",
-            "value": 1.5,
-            "unit": "NGN million/year",
-            "status": "ASSUMPTION",
-            "range": [
-              0.84,
-              2.5
-            ],
-            "note": "No official salary scale obtained. Low = statutory minimum wage floor (\u20a670,000/month, 2024 Act, verified); base and high are team assumptions including employer costs."
-          },
-          {
-            "key": "cost_redeploy",
-            "label": "One-off cost per teacher redeployed",
-            "value": 0.25,
-            "unit": "NGN million",
-            "status": "ASSUMPTION",
-            "range": [
-              0.1,
-              0.5
-            ],
-            "note": "Relocation allowance; team assumption."
-          },
-          {
-            "key": "max_redeploy_share",
-            "label": "Max share of surplus teachers that can move",
-            "value": 0.3,
-            "unit": "share",
-            "status": "ASSUMPTION",
-            "range": [
-              0.1,
-              0.5
-            ],
-            "note": ""
-          },
-          {
-            "key": "equity_weight",
-            "label": "Equity weight toward low-access areas (\u03bb)",
-            "value": 0.0,
-            "unit": "weight",
-            "status": "ASSUMPTION",
-            "range": [
-              0.0,
-              2.0
-            ],
-            "note": "Policy choice, not data."
-          },
-          {
-            "key": "kit_cost",
-            "label": "Cost of one reusable sustainability-learning kit",
-            "value": 0.2,
-            "unit": "NGN million",
-            "status": "ASSUMPTION",
-            "range": [
-              0.12,
-              0.35
-            ],
-            "note": "A class set of reusable climate/resource-use readers for one class plus a teacher guide. No official price; team assumption."
-          },
-          {
-            "key": "kit_learners",
-            "label": "Learners served by one kit (one class)",
-            "value": 40,
-            "unit": "learners",
-            "status": "ASSUMPTION",
-            "range": [
-              35,
-              50
-            ],
-            "note": "One shared class set; in line with the 35-per-classroom UBE standard and actual JSS class sizes."
-          },
-          {
-            "key": "kit_reuse_years",
-            "label": "Years a reusable kit stays in use",
-            "value": 4,
-            "unit": "years",
-            "status": "ASSUMPTION",
-            "range": [
-              3,
-              5
-            ],
-            "note": "Each year's cohort reuses the same set instead of new single-use copies."
-          },
-          {
-            "key": "learning_weight",
-            "label": "Learning-poverty weight (\u03b3)",
-            "value": 0.0,
-            "unit": "weight",
-            "status": "ASSUMPTION",
-            "range": [
-              0.0,
-              2.0
-            ],
-            "note": "Extra weight on places where fewer children have foundational reading (MICS 2021). Policy choice."
-          },
-          {
-            "key": "quality_weight",
-            "label": "Quality weight: relieving overcrowding (\u03bc)",
-            "value": 0.5,
-            "unit": "weight",
-            "status": "ASSUMPTION",
-            "range": [
-              0.0,
-              1.0
-            ],
-            "note": "Policy choice, not data."
-          }
-        ],
-        "status_meaning": {
-          "SOURCED": "cited source",
-          "TO_VERIFY": "citation being checked",
-          "ASSUMPTION": "team modelling choice",
-          "PLACEHOLDER": "temporary, not sourced"
-        },
-        "metric_definitions": {
-          "places_created": "\u03a3 places filled by out-of-school children (optimiser output; a supply-side measure)",
-          "expected_enrolment": "uptake \u00d7 places_created (low/base/high uptake)",
-          "learners_to_target": "target_ltr \u00d7 teachers assigned to relieve existing overcrowding",
-          "ltr_before": "\u03a3 learners / \u03a3 teachers",
-          "ltr_after": "(\u03a3 learners + places_created) / (\u03a3 teachers + new teachers)",
-          "teachers_redeployed": "\u03a3 teachers moved between units within the same state (modelled LGA layer only)",
-          "idle_seats_used": "\u03a3 min(places, target_lcr \u00d7 classroom surplus)",
-          "cost_capital": "cost_classroom \u00d7 new classrooms",
-          "cost_recurring": "horizon_years \u00d7 cost_teacher_year \u00d7 new teachers",
-          "cost_redeploy": "cost_redeploy \u00d7 teachers redeployed",
-          "cost_per_place": "total cost / places_created",
-          "cost_per_expected_child": "total cost / expected_enrolment (base uptake)",
-          "waste_avoided": "teachers_redeployed \u00d7 (horizon \u00d7 cost_teacher_year \u2212 cost_redeploy) + (idle_seats_used / target_lcr) \u00d7 cost_classroom"
-        },
-        "data": {
-          "fields": {
-            "learners": {
-              "sources": [
-                "modelled:UBEC_DIGEST_2022 state total x (0.5 school share + 0.5 child-pop share)"
-              ],
-              "vintages": [
-                "2022 (downscaled)"
-              ]
-            },
-            "teachers": {
-              "sources": [
-                "modelled:UBEC_DIGEST_2022 state total x GRID3 school share"
-              ],
-              "vintages": [
-                "2022 (downscaled)"
-              ]
-            },
-            "classrooms": {
-              "sources": [
-                "modelled:UBEC_DIGEST_2022 state total x GRID3 school share"
-              ],
-              "vintages": [
-                "2022 (downscaled)"
-              ]
-            },
-            "oos": {
-              "sources": [
-                "modelled:state derived OOS x child-pop share weighted by under-service"
-              ],
-              "vintages": [
-                "rate 2021; pop 2020-22 (downscaled)"
-              ]
-            },
-            "primary_age_pop": {
-              "sources": [
-                "modelled:COD-PS 2020 age bands (0.8x5-9 + 0.4x10-14) scaled to UBEC 2022 state total"
-              ],
-              "vintages": [
-                "2020 shares; 2022 totals"
-              ]
-            },
-            "access_score": {
-              "sources": [
-                "modelled:GRID3 public primary schools per 1k children"
-              ],
-              "vintages": [
-                "GRID3 (see SOURCES)"
-              ]
-            }
-          },
-          "rows_modelled": 774,
-          "rows_total": 774
-        },
-        "presets": {
-          "hope_edu_classrooms_only": {
-            "label": "Hope-Edu: 13,000 classrooms, no new teachers",
-            "max_classrooms": 13000,
-            "max_new_teachers": 0,
-            "sources": [
-              "EV_HOPE_EDU"
-            ]
-          },
-          "hope_edu_staffed": {
-            "label": "Hope-Edu classrooms + teachers to staff them",
-            "max_classrooms": 13000,
-            "max_new_teachers": 194876,
-            "sources": [
-              "EV_HOPE_EDU",
-              "EV_UBEC_SHORTAGE"
-            ]
-          }
-        }
-      },
-      "is_error": false
-    },
-    {
       "name": "run_scenario",
       "input": {
-        "budget_ngn_million": 120000,
+        "budget_ngn_million": 1000000,
         "preset": "hope_edu_classrooms_only",
-        "redeploy": true,
-        "commit_classrooms": true,
-        "top_n": 5
-      },
-      "output": {
-        "scenario_id": "sc_1216782932",
-        "inputs": {
-          "level": "lga",
-          "budget_ngn_million": 120000,
-          "max_classrooms": 13000,
-          "max_new_teachers": 0,
-          "redeploy": true,
-          "commit_classrooms": true,
-          "overrides": {}
-        },
-        "metrics": {
-          "places_created": 953045,
-          "expected_enrolment": {
-            "low": 476522,
-            "base": 667132,
-            "high": 857740
-          },
-          "learners_to_target": 164627,
-          "new_teachers": 0.0,
-          "new_classrooms": 13000,
-          "teachers_redeployed": 8407,
-          "idle_seats_used": 498695,
-          "ltr_before": 48.66,
-          "ltr_after": 50.57,
-          "cost_capital": 107900,
-          "cost_recurring": 0.0,
-          "cost_redeploy": 2102,
-          "cost_total": 110002,
-          "cost_per_place": 0.12,
-          "cost_per_expected_child": 0.16,
-          "waste_avoided": 153992,
-          "units_receiving_resources": 198
-        },
-        "top_allocations": [
-          {
-            "unit_id": "NG024008",
-            "unit_name": "Ilorin West",
-            "state_name": "Kwara",
-            "new_teachers": 0.0,
-            "new_classrooms": 641,
-            "net_redeployed": 798,
-            "places": 22427,
-            "learners_to_target": 5503,
-            "ltr_before": 49.99,
-            "ltr_after": 35.01,
-            "is_modelled": true
-          },
-          {
-            "unit_id": "NG015002",
-            "unit_name": "Abuja Municipal",
-            "state_name": "FCT",
-            "new_teachers": 0.0,
-            "new_classrooms": 732,
-            "net_redeployed": 0.0,
-            "places": 25609,
-            "learners_to_target": 0.0,
-            "ltr_before": 24.23,
-            "ltr_after": 31.36,
-            "is_modelled": true
-          },
-          {
-            "unit_id": "NG028007",
-            "unit_name": "Ifo",
-            "state_name": "Ogun",
-            "new_teachers": 0.0,
-            "new_classrooms": 0.0,
-            "net_redeployed": 614,
-            "places": 0.0,
-            "learners_to_target": 21482,
-            "ltr_before": 65.21,
-            "ltr_after": 34.99,
-            "is_modelled": true
-          },
-          {
-            "unit_id": "NG026008",
-            "unit_name": "Lafia",
-            "state_name": "Nasarawa",
-            "new_teachers": 0.0,
-            "new_classrooms": 317,
-            "net_redeployed": 0.0,
-            "places": 16499,
-            "learners_to_target": 0.0,
-            "ltr_before": 24.15,
-            "ltr_after": 33.04,
-            "is_modelled": true
-          },
-          {
-            "unit_id": "NG032005",
-            "unit_name": "Jos North",
-            "state_name": "Plateau",
-            "new_teachers": 0.0,
-            "new_classrooms": 0.0,
-            "net_redeployed": 447,
-            "places": 0.0,
-            "learners_to_target": 15641,
-            "ltr_before": 66.99,
-            "ltr_after": 35.0,
-            "is_modelled": true
-          }
-        ],
-        "units_receiving_resources": 198,
-        "redeployment_flows": [
-          {
-            "teachers_moved": 218,
-            "FROM_surplus_unit": "Gbako",
-            "from_state": "Niger",
-            "from_learners_per_teacher_before": 20.66,
-            "TO_receiving_unit": "Suleja",
-            "to_learners_per_teacher_before": 67.24
-          },
-          {
-            "teachers_moved": 176,
-            "FROM_surplus_unit": "Ifelodun",
-            "from_state": "Kwara",
-            "from_learners_per_teacher_before": 13.63,
-            "TO_receiving_unit": "Ilorin West",
-            "to_learners_per_teacher_before": 49.99
-          },
-          {
-            "teachers_moved": 160,
-            "FROM_surplus_unit": "Baruten",
-            "from_state": "Kwara",
-            "from_learners_per_teacher_before": 18.05,
-            "TO_receiving_unit": "Ilorin West",
-            "to_learners_per_teacher_before": 49.99
-          },
-          {
-            "teachers_moved": 156,
-            "FROM_surplus_unit": "Lapai",
-            "from_state": "Niger",
-            "from_learners_per_teacher_before": 22.02,
-            "TO_receiving_unit": "Lavun",
-            "to_learners_per_teacher_before": 42.43
-          },
-          {
-            "teachers_moved": 150,
-            "FROM_surplus_unit": "Paikoro",
-            "from_state": "Niger",
-            "from_learners_per_teacher_before": 23.09,
-            "TO_receiving_unit": "Bida",
-            "to_learners_per_teacher_before": 48.25
-          }
-        ],
-        "notes": [
-          "Redeployment results rest on modelled LGA teacher counts and are illustrative."
-        ],
-        "assumptions_used": [
-          {
-            "key": "target_ltr",
-            "value": 35,
-            "unit": "learners/teacher",
-            "status": "SOURCED"
-          },
-          {
-            "key": "target_lcr",
-            "value": 35,
-            "unit": "learners/classroom",
-            "status": "SOURCED"
-          },
-          {
-            "key": "uptake",
-            "value": 0.7,
-            "unit": "share",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "horizon_years",
-            "value": 3,
-            "unit": "years",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "cost_classroom",
-            "value": 8.3,
-            "unit": "NGN million",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "cost_teacher_year",
-            "value": 1.5,
-            "unit": "NGN million/year",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "cost_redeploy",
-            "value": 0.25,
-            "unit": "NGN million",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "max_redeploy_share",
-            "value": 0.3,
-            "unit": "share",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "equity_weight",
-            "value": 0.0,
-            "unit": "weight",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_cost",
-            "value": 0.2,
-            "unit": "NGN million",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_learners",
-            "value": 40,
-            "unit": "learners",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_reuse_years",
-            "value": 4,
-            "unit": "years",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "learning_weight",
-            "value": 0.0,
-            "unit": "weight",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "quality_weight",
-            "value": 0.5,
-            "unit": "weight",
-            "status": "ASSUMPTION"
-          }
-        ],
-        "solver_status": "optimal",
-        "how_to_read": "Every place is staffed at the target learner-teacher ratio and has a classroom seat, using new, redeployed, or existing SPARE teachers/classrooms in the same unit (units already below the target ratio). Places therefore never add to overcrowded classes. The national learners-per-teacher figure can rise when spare capacity is used, because more children are enrolled with the same teachers. metrics.idle_seats_used counts places that use existing empty classroom seats.",
-        "reminder": "Scenario under stated assumptions, not a prediction. Costs in NGN million."
-      },
-      "is_error": false
-    },
-    {
-      "name": "run_scenario",
-      "input": {
-        "budget_ngn_million": 120000,
-        "preset": "hope_edu_classrooms_only",
+        "max_new_teachers": 0,
         "redeploy": false,
-        "commit_classrooms": true,
-        "top_n": 5
+        "commit_classrooms": true
       },
       "output": {
-        "scenario_id": "sc_2b1bd4c647",
+        "scenario_id": "sc_60261aeb25",
         "inputs": {
           "level": "lga",
-          "budget_ngn_million": 120000,
+          "budget_ngn_million": 1000000,
           "max_classrooms": 13000,
           "max_new_teachers": 0,
           "redeploy": false,
@@ -631,6 +112,71 @@
             "ltr_before": 23.78,
             "ltr_after": 33.27,
             "is_modelled": true
+          },
+          {
+            "unit_id": "NG027001",
+            "unit_name": "Agaie",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 366,
+            "net_redeployed": 0.0,
+            "places": 12810,
+            "learners_to_target": 0.0,
+            "ltr_before": 24.42,
+            "ltr_after": 34.59,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG024003",
+            "unit_name": "Edu",
+            "state_name": "Kwara",
+            "new_teachers": 0.0,
+            "new_classrooms": 157,
+            "net_redeployed": 0.0,
+            "places": 12242,
+            "learners_to_target": 0.0,
+            "ltr_before": 20.28,
+            "ltr_after": 31.63,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG004001",
+            "unit_name": "Aguata",
+            "state_name": "Anambra",
+            "new_teachers": 0.0,
+            "new_classrooms": 173,
+            "net_redeployed": 0.0,
+            "places": 11443,
+            "learners_to_target": 0.0,
+            "ltr_before": 20.79,
+            "ltr_after": 35.0,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG027008",
+            "unit_name": "Gbako",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 202,
+            "net_redeployed": 0.0,
+            "places": 11058,
+            "learners_to_target": 0.0,
+            "ltr_before": 20.66,
+            "ltr_after": 26.89,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG027012",
+            "unit_name": "Lapai",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 279,
+            "net_redeployed": 0.0,
+            "places": 11023,
+            "learners_to_target": 0.0,
+            "ltr_before": 22.02,
+            "ltr_after": 29.68,
+            "is_modelled": true
           }
         ],
         "units_receiving_resources": 134,
@@ -710,6 +256,371 @@
             "status": "ASSUMPTION"
           },
           {
+            "key": "retention_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "learning_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "quality_weight",
+            "value": 0.5,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          }
+        ],
+        "solver_status": "optimal",
+        "how_to_read": "Every place is staffed at the target learner-teacher ratio and has a classroom seat, using new, redeployed, or existing SPARE teachers/classrooms in the same unit (units already below the target ratio). Places therefore never add to overcrowded classes. The national learners-per-teacher figure can rise when spare capacity is used, because more children are enrolled with the same teachers. metrics.idle_seats_used counts places that use existing empty classroom seats.",
+        "reminder": "Scenario under stated assumptions, not a prediction. Costs in NGN million."
+      },
+      "is_error": false
+    },
+    {
+      "name": "run_scenario",
+      "input": {
+        "budget_ngn_million": 1000000,
+        "preset": "hope_edu_classrooms_only",
+        "max_new_teachers": 0,
+        "redeploy": true,
+        "commit_classrooms": true
+      },
+      "output": {
+        "scenario_id": "sc_c77695b1da",
+        "inputs": {
+          "level": "lga",
+          "budget_ngn_million": 1000000,
+          "max_classrooms": 13000,
+          "max_new_teachers": 0,
+          "redeploy": true,
+          "commit_classrooms": true,
+          "overrides": {}
+        },
+        "metrics": {
+          "places_created": 953110,
+          "expected_enrolment": {
+            "low": 476555,
+            "base": 667177,
+            "high": 857799
+          },
+          "learners_to_target": 164594,
+          "new_teachers": 0.0,
+          "new_classrooms": 13000,
+          "teachers_redeployed": 8023,
+          "idle_seats_used": 498704,
+          "ltr_before": 48.66,
+          "ltr_after": 50.57,
+          "cost_capital": 107900,
+          "cost_recurring": 0.0,
+          "cost_redeploy": 2006,
+          "cost_total": 109906,
+          "cost_per_place": 0.12,
+          "cost_per_expected_child": 0.16,
+          "waste_avoided": 152362,
+          "units_receiving_resources": 198
+        },
+        "top_allocations": [
+          {
+            "unit_id": "NG024008",
+            "unit_name": "Ilorin West",
+            "state_name": "Kwara",
+            "new_teachers": 0.0,
+            "new_classrooms": 641,
+            "net_redeployed": 798,
+            "places": 22427,
+            "learners_to_target": 5503,
+            "ltr_before": 49.99,
+            "ltr_after": 35.01,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG015002",
+            "unit_name": "Abuja Municipal",
+            "state_name": "FCT",
+            "new_teachers": 0.0,
+            "new_classrooms": 732,
+            "net_redeployed": 0.0,
+            "places": 25609,
+            "learners_to_target": 0.0,
+            "ltr_before": 24.23,
+            "ltr_after": 31.36,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG028007",
+            "unit_name": "Ifo",
+            "state_name": "Ogun",
+            "new_teachers": 0.0,
+            "new_classrooms": 0.0,
+            "net_redeployed": 613,
+            "places": 0.0,
+            "learners_to_target": 21455,
+            "ltr_before": 65.21,
+            "ltr_after": 35.02,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG004010",
+            "unit_name": "Idemili North",
+            "state_name": "Anambra",
+            "new_teachers": 0.0,
+            "new_classrooms": 535,
+            "net_redeployed": 387,
+            "places": 19421,
+            "learners_to_target": 0.0,
+            "ltr_before": 26.42,
+            "ltr_after": 35.0,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG026008",
+            "unit_name": "Lafia",
+            "state_name": "Nasarawa",
+            "new_teachers": 0.0,
+            "new_classrooms": 317,
+            "net_redeployed": 0.0,
+            "places": 16499,
+            "learners_to_target": 0.0,
+            "ltr_before": 24.15,
+            "ltr_after": 33.04,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG032005",
+            "unit_name": "Jos North",
+            "state_name": "Plateau",
+            "new_teachers": 0.0,
+            "new_classrooms": 0.0,
+            "net_redeployed": 447,
+            "places": 0.0,
+            "learners_to_target": 15641,
+            "ltr_before": 66.99,
+            "ltr_after": 35.0,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG027023",
+            "unit_name": "Suleja",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 0.0,
+            "net_redeployed": 408,
+            "places": 0.0,
+            "learners_to_target": 14280,
+            "ltr_before": 67.24,
+            "ltr_after": 35.04,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG027019",
+            "unit_name": "Paikoro",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 391,
+            "net_redeployed": -139,
+            "places": 13679,
+            "learners_to_target": 0.0,
+            "ltr_before": 23.09,
+            "ltr_after": 34.99,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG026004",
+            "unit_name": "Karu",
+            "state_name": "Nasarawa",
+            "new_teachers": 0.0,
+            "new_classrooms": 258,
+            "net_redeployed": 0.0,
+            "places": 12974,
+            "learners_to_target": 0.0,
+            "ltr_before": 24.34,
+            "ltr_after": 33.37,
+            "is_modelled": true
+          },
+          {
+            "unit_id": "NG027001",
+            "unit_name": "Agaie",
+            "state_name": "Niger",
+            "new_teachers": 0.0,
+            "new_classrooms": 366,
+            "net_redeployed": -14.0,
+            "places": 12810,
+            "learners_to_target": 0.0,
+            "ltr_before": 24.42,
+            "ltr_after": 34.98,
+            "is_modelled": true
+          }
+        ],
+        "units_receiving_resources": 198,
+        "redeployment_flows": [
+          {
+            "teachers_moved": 244,
+            "FROM_surplus_unit": "Moro",
+            "from_state": "Kwara",
+            "from_learners_per_teacher_before": 11.84,
+            "TO_receiving_unit": "Ilorin West",
+            "to_learners_per_teacher_before": 49.99
+          },
+          {
+            "teachers_moved": 205,
+            "FROM_surplus_unit": "Asa",
+            "from_state": "Kwara",
+            "from_learners_per_teacher_before": 13.63,
+            "TO_receiving_unit": "Ilorin West",
+            "to_learners_per_teacher_before": 49.99
+          },
+          {
+            "teachers_moved": 160,
+            "FROM_surplus_unit": "Baruten",
+            "from_state": "Kwara",
+            "from_learners_per_teacher_before": 18.05,
+            "TO_receiving_unit": "Ilorin West",
+            "to_learners_per_teacher_before": 49.99
+          },
+          {
+            "teachers_moved": 156,
+            "FROM_surplus_unit": "Gbako",
+            "from_state": "Niger",
+            "from_learners_per_teacher_before": 20.66,
+            "TO_receiving_unit": "Lavun",
+            "to_learners_per_teacher_before": 42.43
+          },
+          {
+            "teachers_moved": 140,
+            "FROM_surplus_unit": "Kanam",
+            "from_state": "Plateau",
+            "from_learners_per_teacher_before": 23.56,
+            "TO_receiving_unit": "Jos North",
+            "to_learners_per_teacher_before": 66.99
+          },
+          {
+            "teachers_moved": 139,
+            "FROM_surplus_unit": "Paikoro",
+            "from_state": "Niger",
+            "from_learners_per_teacher_before": 23.09,
+            "TO_receiving_unit": "Chanchaga",
+            "to_learners_per_teacher_before": 57.6
+          },
+          {
+            "teachers_moved": 138,
+            "FROM_surplus_unit": "Lapai",
+            "from_state": "Niger",
+            "from_learners_per_teacher_before": 22.02,
+            "TO_receiving_unit": "Suleja",
+            "to_learners_per_teacher_before": 67.24
+          },
+          {
+            "teachers_moved": 131,
+            "FROM_surplus_unit": "Katcha",
+            "from_state": "Niger",
+            "from_learners_per_teacher_before": 23.78,
+            "TO_receiving_unit": "Bida",
+            "to_learners_per_teacher_before": 48.25
+          },
+          {
+            "teachers_moved": 118,
+            "FROM_surplus_unit": "Odeda",
+            "from_state": "Ogun",
+            "from_learners_per_teacher_before": 18.57,
+            "TO_receiving_unit": "Ifo",
+            "to_learners_per_teacher_before": 65.21
+          },
+          {
+            "teachers_moved": 113,
+            "FROM_surplus_unit": "Dekina",
+            "from_state": "Kogi",
+            "from_learners_per_teacher_before": 15.73,
+            "TO_receiving_unit": "Lokoja",
+            "to_learners_per_teacher_before": 32.14
+          }
+        ],
+        "notes": [
+          "Redeployment results rest on modelled LGA teacher counts and are illustrative."
+        ],
+        "assumptions_used": [
+          {
+            "key": "target_ltr",
+            "value": 35,
+            "unit": "learners/teacher",
+            "status": "SOURCED"
+          },
+          {
+            "key": "target_lcr",
+            "value": 35,
+            "unit": "learners/classroom",
+            "status": "SOURCED"
+          },
+          {
+            "key": "uptake",
+            "value": 0.7,
+            "unit": "share",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "horizon_years",
+            "value": 3,
+            "unit": "years",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "cost_classroom",
+            "value": 8.3,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "cost_teacher_year",
+            "value": 1.5,
+            "unit": "NGN million/year",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "cost_redeploy",
+            "value": 0.25,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "max_redeploy_share",
+            "value": 0.3,
+            "unit": "share",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "equity_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_cost",
+            "value": 0.2,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_learners",
+            "value": 40,
+            "unit": "learners",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_reuse_years",
+            "value": 4,
+            "unit": "years",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "retention_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
+          },
+          {
             "key": "learning_weight",
             "value": 0.0,
             "unit": "weight",
@@ -732,15 +643,15 @@
       "name": "compare_scenarios",
       "input": {
         "scenario_ids": [
-          "sc_2b1bd4c647",
-          "sc_1216782932"
+          "sc_60261aeb25",
+          "sc_c77695b1da"
         ]
       },
       "output": {
         "scenarios": [
           {
-            "scenario_id": "sc_2b1bd4c647",
-            "budget_ngn_million": 120000,
+            "scenario_id": "sc_60261aeb25",
+            "budget_ngn_million": 1000000,
             "new_teachers": 0.0,
             "new_classrooms": 13000,
             "teachers_redeployed": 0.0,
@@ -753,25 +664,25 @@
             "waste_avoided": 109228
           },
           {
-            "scenario_id": "sc_1216782932",
-            "budget_ngn_million": 120000,
+            "scenario_id": "sc_c77695b1da",
+            "budget_ngn_million": 1000000,
             "new_teachers": 0.0,
             "new_classrooms": 13000,
-            "teachers_redeployed": 8407,
-            "places_created": 953045,
-            "expected_enrolment_base": 667132,
-            "learners_to_target": 164627,
+            "teachers_redeployed": 8023,
+            "places_created": 953110,
+            "expected_enrolment_base": 667177,
+            "learners_to_target": 164594,
             "ltr_after": 50.57,
-            "cost_total": 110002,
+            "cost_total": 109906,
             "cost_per_place": 0.12,
-            "waste_avoided": 153992,
+            "waste_avoided": 152362,
             "change_vs_first": {
               "new_teachers": 0.0,
               "new_classrooms": 0,
-              "places_created": 38000,
-              "expected_enrolment_base": 26600,
-              "learners_to_target": 164627,
-              "cost_total": 2102
+              "places_created": 38065,
+              "expected_enrolment_base": 26645,
+              "learners_to_target": 164594,
+              "cost_total": 2006
             }
           }
         ],
@@ -782,5 +693,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "lga",
-  "recorded_at": "2026-11-28T14:14:11+00:00"
+  "recorded_at": "2026-11-28T15:20:37+00:00"
 }

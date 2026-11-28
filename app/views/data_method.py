@@ -16,33 +16,8 @@ from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_
 STATUS = {"SOURCED": "🟢 Sourced", "TO_VERIFY": "🟡 Citation pending", "ASSUMPTION": "🟠 Assumption",
           "PLACEHOLDER": "🔴 Placeholder"}
 
-page_header("Impact & Method", [vintage_chip("2022"), assumption_chip(), modelled_chip("LGA layer modelled")],
-            "What Klasora's allocations achieve, how the numbers are produced, and what is real, modelled or assumed.")
-
-# Same scenarios as docs/IMPACT_ASSESSMENT.md (scripts/impact_summary.py)
-A = run_scenario(ScenarioInput("state", 107_900, 13_000, 0, commit_classrooms=True))
-B = run_scenario(ScenarioInput("state", 500_000, 13_000, 194_876, commit_classrooms=True))
-C = run_scenario(ScenarioInput("lga", 120_000, 13_000, 0, commit_classrooms=True, redeploy=True))
-cmpA = baseline_comparison(A).set_index("strategy")["places_created"]
-floor, greedy = cmpA["No new resources (existing spare capacity only)"], cmpA["Greedy: biggest need first"]
-gain = A.metrics["places_created"] - floor
-
-grid([
-    kpi("Places for out-of-school children", num(A.metrics["places_created"]), "school", glow=True,
-        note=f"<b>What this means:</b> Hope-Edu's 13,000 classrooms, placed where teachers are available, fill every "
-             f"new seat ({num(gain)}) on top of {num(floor)} places existing spare capacity can absorb. Building "
-             f"where the need looks biggest adds {num(greedy - floor)}."),
-    kpi("National learners per teacher", f"{B.metrics['ltr_before']:.1f} → {B.metrics['ltr_after']:.1f}", "groups",
-        note=f"<b>What this means:</b> adding {num(B.metrics['new_teachers'])} teachers within ₦500B brings "
-             f"{num(B.metrics['learners_to_target'])} existing learners to the 35:1 norm, while creating "
-             f"{num(B.metrics['places_created'])} places."),
-    kpi("Teachers redeployed (LGA, modelled)", num(C.metrics["teachers_redeployed"]), "recycling",
-        note=f"<b>What this means:</b> moving surplus teachers within states adds "
-             f"{num(C.metrics['places_created'] - run_scenario(ScenarioInput('lga', 120_000, 13_000, 0, commit_classrooms=True)).metrics['places_created'])}"
-             f" places and brings {num(C.metrics['learners_to_target'])} learners to 35:1 for "
-             f"{naira_m(C.metrics['cost_redeploy'])}, with no new hiring."),
-], cols=3)
-st.caption("Scenarios under stated assumptions, not predictions. Full tables: docs/IMPACT_ASSESSMENT.md.")
+page_header("Data and Method", [vintage_chip("2021–2026"), assumption_chip(), modelled_chip("LGA layer modelled")],
+            "How every number is produced, where the data come from, and what is real, proxy, modelled or assumed.")
 
 st.markdown("#### How Klasora works")
 tabs = st.tabs(["01 · Data", "02 · Model", "03 · Optimiser", "04 · Validation", "05 · Global context"])
@@ -120,14 +95,22 @@ left, right = st.columns([1.6, 1], gap="large")
 with left:
     st.markdown("#### Data sources, vintage & licence")
     st.dataframe(pd.DataFrame([
+        ("PROVIDED · gender_edu_gap (net enrolment by sex)", "1990–2021 used", "Track dataset (OWID/UIS)", "Real"),
+        ("PROVIDED · out_of_school_children (by sex)", "1970–2019", "Track dataset (OWID/UIS)", "Real · Nigeria absent"),
+        ("PROVIDED · learning_adjusted_years (LAYS)", "2010–2020", "Track dataset (OWID/World Bank)", "Real · some carried forward"),
+        ("PROVIDED · basic_edu_share (no formal education)", "2015, 2020", "Track dataset (OWID)", "Real"),
+        ("World Bank country classification (peer groups)", "2026", "CC BY 4.0", "Real"),
         ("UBEC Digest of Basic Education Statistics (public schools)", "2022", "Government publication", "Real"),
         ("UBEC National Personnel Audit (shortage 194,876)", "2022/23", "Government publication", "Real"),
-        ("MICS 2021 primary out-of-school rates (UNICEF fact sheets)", "2021", "© UNICEF, cited", "Real"),
+        ("MICS 2021 out-of-school, completion, foundational learning (UNICEF fact sheets)", "2021", "© UNICEF, cited", "Real"),
+        ("NIHSA Annual Flood Outlook (optional layer)", "2026", "Government, cited", "Real"),
+        ("World Bank WDI (regional context)", "2000–2024", "CC BY 4.0", "Real"),
         ("HDX COD-AB boundaries · COD-PS population (projections)", "2020 / 2022", "CC BY-IGO", "Real"),
         ("GRID3 Nigeria schools (locations)", "see data/SOURCES.md", "CC BY", "Real"),
         ("geoBoundaries state boundaries", "2022", "CC BY 4.0", "Real"),
         ("LGA learners, teachers, classrooms, out-of-school", "2022 (downscaled)", "MIT · this project", "Modelled"),
-        ("Unit costs (classroom, teacher, redeployment)", "–", "Team assumption", "Assumption"),
+        ("Unit costs; textbook price, weight, reuse cycles", "–", "Team assumption", "Assumption"),
+        ("Primary→JSS 'retention' funnel; public enrolment ratios by sex", "2021–2022", "Derived", "Proxy"),
     ], columns=["Dataset", "Vintage", "Licence", "Status"]), hide_index=True, width="stretch",
         column_config={"Dataset": st.column_config.TextColumn(width="large"),
                        "Vintage": st.column_config.TextColumn(width="small")})
@@ -147,6 +130,15 @@ salary scale was obtainable.</p>
 <li>Enrolment uptake is a single assumed share (0.5–0.9 tested).</li>
 <li>Several states report enrolment above their 6–11 population; flagged, not altered.</li>
 </ul>""")
+    st.markdown("#### Data-gap register")
+    st.dataframe(pd.DataFrame([
+        ("Nigeria absent from provided out-of-school file", "Shown as 'No data in source'; MICS 2021 figure beside it"),
+        ("Nigeria primary net enrolment ends 2010; no secondary", "Tagged sparse / missing; in-country data from UBEC"),
+        ("Nigeria LAYS 2018 = 2020 (and 19 other countries)", "Tagged carried forward"),
+        ("Pre-1990 gender rows (4,482) look modelled", "Excluded"),
+        ("61 countries lack a clustering feature", "Left out of clustering, not imputed"),
+        ("No cohort retention data", "Completion rates as a labelled proxy"),
+    ], columns=["Gap", "Handling"]), hide_index=True, width="stretch")
     with st.expander("Metric definitions"):
         st.dataframe(pd.DataFrame([{"Metric": k, "Definition": v} for k, v in METRIC_DEFINITIONS.items()]),
                      hide_index=True, width="stretch")

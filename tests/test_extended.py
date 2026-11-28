@@ -6,7 +6,7 @@ import pytest
 from klasora.agent.tools import ToolContext, ToolError, execute_tool
 from klasora.data import load_units
 from klasora.optimiser.scenarios import ScenarioInput, run_scenario
-from klasora.sustainability import SustainInput, allocate, priority_table
+from klasora.sustainability import Rollout, rollout
 
 
 def test_extended_columns_match_printed_ubec_totals():
@@ -51,16 +51,50 @@ def test_learning_weight_shifts_places_to_low_learning_states():
     assert avg_gap(lw) >= avg_gap(base) - 1e-9
 
 
-def test_sustainability_allocation_respects_budget_and_caps():
-    t, m = allocate(SustainInput(budget_ngn_million=2_000))
-    assert m["cost_total"] <= 2_000 + 1e-9
-    assert (t["kits"] <= t["kit_cap"]).all()
-    # greedy order: no lower-priority state gets kits while a higher-priority one is below its cap
-    funded = t[t["kits"] > 0]
-    assert (t.loc[: funded.index.max() - 1, "kits"] == t.loc[: funded.index.max() - 1, "kit_cap"]).all()
-    assert m["priority_weighted_reach"] >= m["priority_weighted_reach_proportional"]
+def test_sustainability_rollout_budget_waste_and_targeting():
+    t, m = rollout(Rollout())
+    tg = m["targeted"]
+    assert tg["cost_ngn"] <= Rollout().budget_ngn + 1
+    assert (t["learners_targeted"] <= t["cap"]).all()
+    assert tg["states_reached"] <= 10
+    # waste formula: books not printed = learners x books per learner x (cycles - 1)
+    assert tg["textbooks_not_printed"] == pytest.approx(tg["learners_reached"] * 3 * 2)
+    assert tg["paper_avoided_tonnes"] == pytest.approx(tg["textbooks_not_printed"] * 0.25 / 1000)
+    assert m["targeting_gain"] > 0
+    # one reuse cycle avoids nothing
+    assert rollout(Rollout(reuse_cycles=1))[1]["targeted"]["textbooks_not_printed"] == 0
+
+
+def test_scores_are_bounded_and_include_gender():
+    s = load_units("state")
+    from klasora.model.scores import STRESS, retention_risk, stress_score, sustainability_score
+    assert "gender_gap" in STRESS
+    assert stress_score(s).between(0, 1).all()
+    assert retention_risk(s)[0].between(0, 1).all()
+    sc, _ = sustainability_score(s)
+    assert sc.between(0, 100).all()
     with pytest.raises(ValueError):
-        priority_table(0, 0, 0)
+        sustainability_score(s, {"dropout": 0, "pressure": 0, "volume": 0, "flood": 0})
+
+
+def test_retention_target_shifts_places_to_high_risk_states():
+    rr = load_units("state").set_index("unit_name")["retention_risk"]
+    base = run_scenario(ScenarioInput("jss", 300_000, 10_000, 20_000))
+    tgt = run_scenario(ScenarioInput("jss", 300_000, 10_000, 20_000, overrides={"retention_weight": 1.5}))
+
+    def avg(r):
+        a = r.allocation
+        return float((a["places"] * a["unit_name"].map(rr)).sum() / a["places"].sum())
+    assert avg(tgt) > avg(base)
+
+
+def test_global_lens_tags_nigeria_gaps():
+    from klasora.global_lens import benchmark
+    assert benchmark("Nigeria", "Lower-middle income", "lays")["quality"] == "carried_forward"
+    assert benchmark("Nigeria", "Sub-Saharan Africa", "sec_ner")["quality"] == "missing"
+    assert benchmark("Nigeria", "Sub-Saharan Africa", "oos_female_share")["value"] is None
+    b = benchmark("Nigeria", "Sub-Saharan Africa", "pri_gpi")
+    assert b["quality"] == "sparse" and b["year"] == 2010 and b["peers_with_data"] > 30
 
 
 def test_new_tool_metrics_state_only():

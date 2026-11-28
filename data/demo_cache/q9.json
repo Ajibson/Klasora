@@ -1,0 +1,289 @@
+{
+  "id": "q9",
+  "label": "\ud83c\udf0d How does Nigeria compare globally?",
+  "question": "How does Nigeria compare with Sub-Saharan Africa and lower-middle-income countries on learning-adjusted schooling, gender parity and out-of-school children?",
+  "final_text": "**Nigeria is close to the Sub-Saharan Africa median on learning-adjusted schooling. It is well behind lower-middle-income peers. On primary gender parity and enrolment it is near the bottom of both groups, but those figures are from 2010.**\n\n| Indicator | Nigeria | SSA median | Lower-middle-income median |\n|---|---|---|---|\n| Learning-adjusted years (2020, carried forward) | 5.04 | 4.84 | 6.14 |\n| Primary gender parity, girls \u00f7 boys (2010, sparse) | 0.83 | 1.00 | 1.00 |\n| Primary net enrolment (2010, sparse) | 64% | 84% | 89% |\n| No formal education (2020, reported) | 23% | 19.5% | 13.5% |\n\n- **Learning-adjusted years:** Nigeria does better than 56% of SSA countries but better than only 21% of lower-middle-income countries.\n- **Gender parity:** Nigeria does better than only 11% of SSA countries and 5% of lower-middle-income countries. The primary enrolment gap is about 11.8 points against boys.\n- **Out-of-school children:** The provided data has no figure for Nigeria's girls' share of out-of-school children, so I can't compare it. The nearest indicators are primary enrolment and the share with no formal education. On no formal education, Nigeria is better than 45% of SSA countries and 29% of lower-middle-income countries. That share was 28% in 2015.\n- **Secondary:** Nigeria has no secondary enrolment or parity data in the provided file, so I can't compare it.\n\n**Caveat:** Several of these figures are old or carried forward from an earlier year. Treat the gender and enrolment comparisons as indicative, not current.",
+  "tool_calls": [
+    {
+      "name": "global_benchmark",
+      "input": {
+        "country": "Nigeria",
+        "peer_group": "Sub-Saharan Africa",
+        "indicators": [
+          "lays",
+          "pri_gpi",
+          "sec_gpi",
+          "pri_gap_pts",
+          "oos_female_share",
+          "no_formal_2020",
+          "pri_ner",
+          "sec_ner"
+        ]
+      },
+      "output": {
+        "benchmarks": [
+          {
+            "country": "Nigeria",
+            "indicator": "Learning-adjusted years of schooling",
+            "unit": "years",
+            "peer_group": "Sub-Saharan Africa",
+            "value": 5.04,
+            "year": 2020,
+            "quality": "carried_forward",
+            "peers_with_data": 41,
+            "peer_median": 4.84,
+            "peer_p25": 4.34,
+            "peer_p75": 5.6,
+            "share_of_peers_doing_worse": 0.56,
+            "gap_to_median": 0.2
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Gender parity, primary net enrolment (girls \u00f7 boys)",
+            "unit": "ratio",
+            "peer_group": "Sub-Saharan Africa",
+            "value": 0.83,
+            "year": 2010,
+            "quality": "sparse",
+            "peers_with_data": 46,
+            "peer_median": 1.0,
+            "peer_p25": 0.93,
+            "peer_p75": 1.02,
+            "share_of_peers_doing_worse": 0.11,
+            "gap_to_median": -0.17
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Gender parity, secondary net enrolment",
+            "unit": "ratio",
+            "peer_group": "Sub-Saharan Africa",
+            "value": null,
+            "year": null,
+            "quality": "missing",
+            "peers_with_data": 42,
+            "peer_median": 0.98,
+            "peer_p25": 0.79,
+            "peer_p75": 1.08
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Primary enrolment gender gap (girls \u2212 boys)",
+            "unit": "pts",
+            "peer_group": "Sub-Saharan Africa",
+            "value": -11.84,
+            "year": 2010,
+            "quality": "sparse",
+            "peers_with_data": 46,
+            "peer_median": -0.15,
+            "peer_p25": -4.85,
+            "peer_p75": 1.65,
+            "share_of_peers_doing_worse": 0.11,
+            "gap_to_median": -11.69
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Girls' share of out-of-school children",
+            "unit": "share",
+            "peer_group": "Sub-Saharan Africa",
+            "value": null,
+            "year": null,
+            "quality": "missing",
+            "peers_with_data": 41,
+            "peer_median": 0.53,
+            "peer_p25": 0.47,
+            "peer_p75": 0.58
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Population with no formal education, 2020",
+            "unit": "%",
+            "peer_group": "Sub-Saharan Africa",
+            "value": 23.0,
+            "year": null,
+            "quality": "reported",
+            "peers_with_data": 40,
+            "peer_median": 19.5,
+            "peer_p25": 6.75,
+            "peer_p75": 44.0,
+            "share_of_peers_doing_worse": 0.45,
+            "gap_to_median": 3.5,
+            "value_2015": 28.0
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Primary net enrolment (avg of girls and boys)",
+            "unit": "%",
+            "peer_group": "Sub-Saharan Africa",
+            "value": 64.03,
+            "year": 2010,
+            "quality": "sparse",
+            "peers_with_data": 46,
+            "peer_median": 83.89,
+            "peer_p25": 75.56,
+            "peer_p75": 92.83,
+            "share_of_peers_doing_worse": 0.15,
+            "gap_to_median": -19.86
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Secondary net enrolment (avg of girls and boys)",
+            "unit": "%",
+            "peer_group": "Sub-Saharan Africa",
+            "value": null,
+            "year": null,
+            "quality": "missing",
+            "peers_with_data": 42,
+            "peer_median": 35.05,
+            "peer_p25": 23.43,
+            "peer_p75": 47.19
+          }
+        ],
+        "source": "Provided Education Track datasets (OWID compilations of UIS/World Bank data); peer membership from the World Bank country classification.",
+        "how_to_read": "quality: reported | sparse (latest year before 2015) | carried_forward (same value as the previous year) | missing (not in the provided file; never imputed)."
+      },
+      "is_error": false
+    },
+    {
+      "name": "global_benchmark",
+      "input": {
+        "country": "Nigeria",
+        "peer_group": "Lower-middle income",
+        "indicators": [
+          "lays",
+          "pri_gpi",
+          "sec_gpi",
+          "pri_gap_pts",
+          "oos_female_share",
+          "no_formal_2020",
+          "pri_ner",
+          "sec_ner"
+        ]
+      },
+      "output": {
+        "benchmarks": [
+          {
+            "country": "Nigeria",
+            "indicator": "Learning-adjusted years of schooling",
+            "unit": "years",
+            "peer_group": "Lower-middle income",
+            "value": 5.04,
+            "year": 2020,
+            "quality": "carried_forward",
+            "peers_with_data": 42,
+            "peer_median": 6.14,
+            "peer_p25": 5.17,
+            "peer_p75": 6.78,
+            "share_of_peers_doing_worse": 0.21,
+            "gap_to_median": -1.1
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Gender parity, primary net enrolment (girls \u00f7 boys)",
+            "unit": "ratio",
+            "peer_group": "Lower-middle income",
+            "value": 0.83,
+            "year": 2010,
+            "quality": "sparse",
+            "peers_with_data": 44,
+            "peer_median": 1.0,
+            "peer_p25": 0.98,
+            "peer_p75": 1.02,
+            "share_of_peers_doing_worse": 0.05,
+            "gap_to_median": -0.17
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Gender parity, secondary net enrolment",
+            "unit": "ratio",
+            "peer_group": "Lower-middle income",
+            "value": null,
+            "year": null,
+            "quality": "missing",
+            "peers_with_data": 41,
+            "peer_median": 1.02,
+            "peer_p25": 0.92,
+            "peer_p75": 1.1
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Primary enrolment gender gap (girls \u2212 boys)",
+            "unit": "pts",
+            "peer_group": "Lower-middle income",
+            "value": -11.84,
+            "year": 2010,
+            "quality": "sparse",
+            "peers_with_data": 44,
+            "peer_median": 0.06,
+            "peer_p25": -1.57,
+            "peer_p75": 1.51,
+            "share_of_peers_doing_worse": 0.07,
+            "gap_to_median": -11.9
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Girls' share of out-of-school children",
+            "unit": "share",
+            "peer_group": "Lower-middle income",
+            "value": null,
+            "year": null,
+            "quality": "missing",
+            "peers_with_data": 39,
+            "peer_median": 0.5,
+            "peer_p25": 0.45,
+            "peer_p75": 0.57
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Population with no formal education, 2020",
+            "unit": "%",
+            "peer_group": "Lower-middle income",
+            "value": 23.0,
+            "year": null,
+            "quality": "reported",
+            "peers_with_data": 38,
+            "peer_median": 13.5,
+            "peer_p25": 6.0,
+            "peer_p75": 26.5,
+            "share_of_peers_doing_worse": 0.29,
+            "gap_to_median": 9.5,
+            "value_2015": 28.0
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Primary net enrolment (avg of girls and boys)",
+            "unit": "%",
+            "peer_group": "Lower-middle income",
+            "value": 64.03,
+            "year": 2010,
+            "quality": "sparse",
+            "peers_with_data": 44,
+            "peer_median": 88.97,
+            "peer_p25": 80.08,
+            "peer_p75": 92.84,
+            "share_of_peers_doing_worse": 0.02,
+            "gap_to_median": -24.95
+          },
+          {
+            "country": "Nigeria",
+            "indicator": "Secondary net enrolment (avg of girls and boys)",
+            "unit": "%",
+            "peer_group": "Lower-middle income",
+            "value": null,
+            "year": null,
+            "quality": "missing",
+            "peers_with_data": 41,
+            "peer_median": 48.97,
+            "peer_p25": 40.2,
+            "peer_p75": 65.27
+          }
+        ],
+        "source": "Provided Education Track datasets (OWID compilations of UIS/World Bank data); peer membership from the World Bank country classification.",
+        "how_to_read": "quality: reported | sparse (latest year before 2015) | carried_forward (same value as the previous year) | missing (not in the provided file; never imputed)."
+      },
+      "is_error": false
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "level": "state",
+  "recorded_at": "2026-11-28T15:21:23+00:00"
+}

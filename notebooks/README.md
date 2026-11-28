@@ -16,6 +16,7 @@ python scripts/make_notebooks.py
 | [03_gap_model](03_gap_model.ipynb) | Teacher and classroom gaps; **exact reconciliation with UBEC's 194,876 shortage**; surplus/deficit maldistribution; sensitivity to the norm |
 | [04_optimiser_validation](04_optimiser_validation.ipynb) | Constraint checks, solve times, Klasora vs naive allocations with equal resources, redeployment flows, determinism |
 | [05_sensitivity](05_sensitivity.ipynb) | One-at-a-time sweeps over cost, uptake, horizon, norm and policy weight; robustness of Klasora's advantage |
+| [07_global_lens_provided_datasets](07_global_lens_provided_datasets.ipynb) | **The four provided track datasets:** ingest checks, Nigeria data-gap register, peer benchmarks, k-means clustering (silhouette-chosen k), nearest peers |
 | [06_retention_gender_learning_sustainability](06_retention_gender_learning_sustainability.ipynb) | Primary-to-JSS completion drop, JSS out-of-school, gender parity, foundational learning, and sustainability-learning targeting |
 
 The analysis code lives in the `klasora` package, so the notebooks, the app and the AI agent all compute numbers the

@@ -29,7 +29,9 @@ def compute_gaps(units: pd.DataFrame, params: dict[str, Param]) -> pd.DataFrame:
     df["oos_rate"] = np.where(df["primary_age_pop"] > 0, O / df["primary_age_pop"], np.nan)
     gamma = params["learning_weight"].value if "learning_weight" in params else 0.0
     learning_gap = df["learning_gap"].fillna(0.0) if "learning_gap" in df else 0.0
-    df["weight"] = 1.0 + lam * (1.0 - df["access_score"]) + gamma * learning_gap
+    rho = params["retention_weight"].value if "retention_weight" in params else 0.0
+    retention = df["retention_risk"].fillna(0.0) if "retention_risk" in df else 0.0
+    df["weight"] = 1.0 + lam * (1.0 - df["access_score"]) + gamma * learning_gap + rho * retention
     return df
 
 

@@ -497,22 +497,97 @@ ax.set_xlabel("Children 7-14 with foundational reading, % (MICS 2021)"); ax.set_
 ax.set_title("Where children are out of school, those in school are also learning least")
 plt.tight_layout(); plt.show()
 print("Spearman:", round(s.reading_total_pct.corr(s.oos_rate, method="spearman"), 2))'''),
-    md("## Sustainability-learning targeting"),
-    code('''from klasora.sustainability import SustainInput, allocate
-t, m = allocate(SustainInput(budget_ngn_million=2_000))
-print({k: round(v, 2) if isinstance(v, float) else v for k, v in m.items()})
-t.head(10)[["unit_name", "priority", "c_climate", "c_learning", "c_materials", "kits", "learners_reached"]].round(2)'''),
+    md("## Sustainability targeting (core) and resource waste avoided"),
+    code('''from klasora.sustainability import Rollout, rollout
+t, m = rollout(Rollout())
+for k in ("targeted", "even"):
+    print(k, {a: round(b) if isinstance(b, float) else b for a, b in m[k].items()})
+print("targeting gain (score-weighted reach):", f"{m['targeting_gain']:+.0%}")
+t.head(10)[["unit_name", "score", "pts_dropout", "pts_pressure", "pts_volume", "pry_gpi", "learners_targeted"]].round(2)'''),
+    md("### Sensitivity of waste avoided to the assumptions (one at a time)"),
     code('''rows = []
-for name, w_ in {"equal": (1, 1, 1), "flood only": (1, 0, 0), "learning only": (0, 1, 0), "materials only": (0, 0, 1)}.items():
-    top = allocate(SustainInput(2_000, *w_))[0].head(5).unit_name.tolist()
-    rows.append({"weights": name, "top 5 states": ", ".join(top)})
-pd.DataFrame(rows)'''),
+for name, kw in {"base": {}, "2 books/learner": {"books_per_learner": 2}, "5 books/learner": {"books_per_learner": 5},
+                 "2 reuse cycles": {"reuse_cycles": 2}, "5 reuse cycles": {"reuse_cycles": 5},
+                 "₦800 per book": {"cost_per_book_ngn": 800}, "₦3,000 per book": {"cost_per_book_ngn": 3000}}.items():
+    tg = rollout(Rollout(**kw))[1]["targeted"]
+    rows.append({"case": name, "learners": tg["learners_reached"], "books_not_printed": tg["textbooks_not_printed"],
+                 "cost_avoided_bn": tg["cost_avoided_ngn"] / 1e9, "paper_t": tg["paper_avoided_tonnes"]})
+pd.DataFrame(rows).round(2)'''),
     md("""
-Borno and Nasarawa stay in the top five under equal, flood-only and learning-only weights: they combine high flood
-exposure with very low foundational reading. A materials-only weighting picks a different set (southern states with
-large JSS enrolments and few Basic Science books per learner), so **the weights are a real policy choice**, which is
-why the app exposes them as sliders. Reusing each class kit for 4 years avoids printing new copies for 3 later
-cohorts (SDG 12).
+With a fixed budget, cheaper books reach more learners, and more reuse cycles multiply the books not reprinted. The
+waste-avoided estimate is therefore an assumption-driven range, shown as such in the app. **Targeting** changes
+*where* the learners are, not how many, so its benefit is measured as score-weighted reach.
+"""),
+]
+
+
+
+NOTEBOOKS["07_global_lens_provided_datasets.ipynb"] = [
+    md("""
+# 07 · Global Lens on the provided datasets: benchmarking and clustering
+
+Uses the four datasets provided for the Education track (`data/raw/provided/`, unchanged):
+`gender_edu_gap`, `out_of_school_children`, `learning_adjusted_years`, `basic_edu_share`.
+Peer membership: World Bank country classification (external, cited). Processing: `scripts/build_global_lens.py`.
+
+**Rules followed:** no imputation; every value carries its year and a quality tag; gender rows before 1990 excluded
+(they look modelled); **no modelling beyond peer benchmarking and k-means clustering**.
+"""),
+    code(SETUP),
+    code('''P = ROOT / "data/raw/provided"
+for f in ["gender_edu_gap", "out_of_school_children", "learning_adjusted_years", "basic_edu_share"]:
+    d = pd.read_csv(P / f"{f}.csv")
+    print(f"{f:<26} rows {len(d):>5}  entities {d.Entity.nunique():>3}  years {d.Year.min()}–{d.Year.max()}  "
+          f"Nigeria rows {(d.Entity == 'Nigeria').sum()}")
+checks = json.loads((ROOT / "data/processed/global_lens_checks.json").read_text())
+{k: checks[k] for k in ["gender_rows_pre1990_excluded", "countries_in_latest", "coverage", "lays_carried_forward_countries"]}'''),
+    md("## Data-gap register for Nigeria (from the provided files)"),
+    code('''pd.Series(checks["nigeria"]).to_frame("Nigeria")'''),
+    md("""
+* Primary net enrolment by sex exists only to **2010** (tagged *sparse*); there is **no secondary** series (*missing*).
+* LAYS 2018 and 2020 are **identical** (5.04): tagged *carried forward*. The same pattern affects 20 countries.
+* Nigeria is **absent** from `out_of_school_children`: in-country analysis uses MICS 2021 (external, cited).
+"""),
+    md("## Benchmarks: Nigeria against its peer groups"),
+    code('''from klasora.global_lens import benchmark, cluster_profiles, clusters, latest
+rows = []
+for g in ["Sub-Saharan Africa", "Lower-middle income", "Low income"]:
+    for ind in ["lays", "no_formal_2020", "pri_ner", "pri_gpi", "sec_ner"]:
+        b = benchmark("Nigeria", g, ind)
+        rows.append({"peer group": g, "indicator": b["indicator"], "Nigeria": b["value"], "year": b["year"],
+                     "quality": b["quality"], "peer median": b["peer_median"], "n peers": b["peers_with_data"],
+                     "share of peers doing worse": b.get("share_of_peers_doing_worse")})
+pd.DataFrame(rows).round(3)'''),
+    code('''lat = latest()
+ssa = lat[lat.region == "Sub-Saharan Africa"].dropna(subset=["pri_gpi"]).sort_values("pri_gpi")
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.barh(ssa.entity, ssa.pri_gpi, color=[RED if e == "Nigeria" else GRAY for e in ssa.entity], height=0.6)
+ax.axvline(1, color=INK, ls="--", lw=1)
+ax.set_xlabel("Girls ÷ boys, primary net enrolment (latest year ≥ 1990; Nigeria 2010)")
+ax.set_title("Gender parity in primary enrolment, Sub-Saharan Africa")
+plt.tight_layout(); plt.show()'''),
+    md("## Clustering (k-means on standardised indicators; countries with complete data only)"),
+    code('''print("features:", checks["cluster_features"])
+print("clustered:", checks["clustered_countries"], "| left out (incomplete, not imputed):", checks["excluded_from_clustering_incomplete"])
+print("silhouette by k:", {k: round(v, 3) for k, v in checks["silhouette_by_k"].items()}, "-> k =", checks["k_chosen"])
+cluster_profiles().round(2)'''),
+    code('''c = clusters()
+fig, ax = plt.subplots(figsize=(6.8, 4.6))
+cols = {1: RED, 2: "#e8a33d", 3: "#1ba7a0", 4: BLUE}
+for k, d in c.groupby("cluster"):
+    ax.scatter(d.no_formal_2020, d.lays, s=22, color=cols[k], label=f"Cluster {k}", alpha=0.8, edgecolor="white", lw=0.5)
+n = c[c.entity == "Nigeria"].iloc[0]
+ax.scatter([n.no_formal_2020], [n.lays], s=90, color=INK, marker="D", zorder=5)
+ax.annotate("Nigeria", (n.no_formal_2020, n.lays), xytext=(6, 4), textcoords="offset points", fontsize=8)
+ax.set_xlabel("Population with no formal education, 2020 (%)"); ax.set_ylabel("Learning-adjusted years of schooling")
+ax.legend(frameon=False, fontsize=7); ax.set_title("Country clusters on the provided indicators")
+plt.tight_layout(); plt.show()
+peers = lat.set_index("code").loc[n.nearest_peers.split(","), ["entity", "lays", "no_formal_2020", "pri_ner", "pri_gpi"]]
+print("Nigeria: cluster", int(n.cluster)); peers.round(2)'''),
+    md("""
+**Reading this.** Clusters are numbered from lowest to highest learning-adjusted schooling. k = 3 and k = 4 have almost
+equal silhouette scores, so the cluster boundaries are indicative. Nigeria's nearest peers are comparators for policy
+learning, not predictions. Nigeria's figures rest on a 2010 enrolment value and a carried-forward LAYS value, as tagged.
 """),
 ]
 

@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
 from components.common import current_level, gaps  # noqa: E402
 from components.maps import choropleth  # noqa: E402
-from components.ui import (card, grid, icon, kpi, modelled_chip, num, page_header, ratio,  # noqa: E402
+from components.ui import (card, grid, icon, kpi, modelled_chip, num, page_header, quality_chip, ratio,  # noqa: E402
                            source_chip, vintage_chip)
 
 from klasora.config import PARAMS  # noqa: E402
@@ -32,8 +32,8 @@ grid([
         foot=[source_chip("UBEC Digest 2022")]),
     kpi("Teacher shortage at 1:35", num(state["learners"].sum() / tau - state["teachers"].sum()), "person_alert",
         note="Matches UBEC's published shortage exactly", foot=[source_chip("UBEC 2022/23 audit")]),
-    kpi("Learner-classroom ratio", ratio(nat["lcr"]), "meeting_room", note="UBE standard 35:1",
-        foot=[source_chip("UBEC Digest 2022")]),
+    kpi("Completion: primary → JSS", "73% → 68%", "stairs",
+        note="Retention proxy 0.93; senior secondary 54%", foot=[source_chip("MICS 2021"), quality_chip("proxy")]),
 ], cols=4)
 
 # --- Map + priority insight ------------------------------------------------------------------------
@@ -49,6 +49,8 @@ if level == "state":
         "Reading": ("reading_total_pct", ".0f", False),
         "Girls/boy": ("pry_gpi", ".2f", False),
         "Flood risk": ("flood_high_risk_lga_share", ".0%", True),
+        "Gender gap": ("gender_gap", ".2f", True),
+        "Retention risk": ("retention_risk", ".2f", True),
     })
 left, right = st.columns([2.1, 1], gap="large")
 with left:
@@ -69,14 +71,13 @@ with right:
     top_zone, share = zones.index[0], zones.iloc[0] / zones.sum()
     zone_names = {"NW": "North-West", "NE": "North-East", "NC": "North-Central", "SW": "South-West",
                   "SE": "South-East", "SS": "South-South"}
-    pressured = state.assign(pressure=state[["ltr", "lcr", "oos_rate"]].rank(pct=True).mean(axis=1))
-    worst = pressured.nlargest(2, "pressure")
+    worst = state.nlargest(2, "stress_score")
     surplus_states = int((state["teacher_surplus"] > 0).sum())
     card(f"""
 <div class="k-insight"><div class="k-eyebrow">{icon('light_mode')} Priority insight</div>
 <h3>{zone_names[top_zone]} holds {share:.0%} of primary-age out-of-school children.</h3>
 <p style="color:var(--k-muted);margin:0 0 14px 0">{worst.iloc[0]['unit_name']} and {worst.iloc[1]['unit_name']} face
-the most combined pressure: crowded classes and many children out of school. Learners per teacher:</p>
+the highest stress: crowded classes, many children out of school and wide gender gaps. Learners per teacher:</p>
 <div style="display:flex;gap:28px;margin-bottom:12px">
  <div><div class="k-eyebrow" style="color:var(--k-faint)">{worst.iloc[0]['unit_name']}</div>
       <div class="k-mono" style="font-size:30px;font-weight:600">{ratio(worst.iloc[0]['ltr'])}</div></div>
@@ -93,17 +94,18 @@ figure hides.</p></div>""", glow=True)
 
 # --- Five most underserved ---------------------------------------------------------------------------
 st.subheader("5 most underserved states")
-st.caption(f"Ranked by combined pressure (average percentile of learners per teacher, learners per classroom and "
-           f"out-of-school rate). Benchmark {tau:.0f}:1. States flagged for enrolment above population are marked ⚑.")
+st.caption(f"Ranked by stress score: average percentile of learners per teacher, learners per classroom, "
+           f"out-of-school rate and gender gap (distance from girls = boys in enrolment). Benchmark {tau:.0f}:1. "
+           f"⚑ = enrolment above the state's 6–11 population (data note).")
 s = state.copy()
-s["pressure"] = s[["ltr", "lcr", "oos_rate"]].rank(pct=True).mean(axis=1)
+s["pressure"] = s["stress_score"]
 rows = []
 for i, (_, r) in enumerate(s.nlargest(5, "pressure").iterrows(), start=1):
     flag = " ⚑" if r["data_quality_flag"] else ""
     rows.append(f"""<div class="k-rank"><span class="n">{i:02d}</span><span class="name">{r['unit_name']}{flag}</span>
 <span class="ratio">{ratio(r['ltr'])}</span><span class="meta">{num(r['overcrowding_teacher_gap'])} teachers short of
 1:35 · {num(r['classroom_gap_full'])} classrooms needed if all out-of-school children enrolled ·
-{r['oos_rate']:.0%} out of school</span></div>""")
+{r['oos_rate']:.0%} out of school · girls per boy {r['pry_gpi']:.2f}</span></div>""")
 card("".join(rows))
 c1, _ = st.columns([1, 3])
 if c1.button("Open a state drill-down", icon=":material/travel_explore:"):

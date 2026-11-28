@@ -6,8 +6,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parent.parent / "app"
-VIEWS = ["command_centre.py", "scenario_planner.py", "state_drilldown.py", "ask_klasora.py", "impact_method.py",
-         "retention.py", "sustainability.py"]
+VIEWS = ["command_centre.py", "global_lens.py", "retention_gender.py", "scenario_planner.py",
+         "sustainability_targeting.py", "ask_klasora.py", "impact.py", "data_method.py", "state_drilldown.py"]
 
 
 def _run(view: str, level: str = "state", **state) -> AppTest:

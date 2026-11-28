@@ -21,6 +21,7 @@ PRIORITIES = {
     "Balanced: access + class size": {"quality_weight": 0.5, "equity_weight": 0.0},
     "Equity first (low-access areas)": {"quality_weight": 0.5, "equity_weight": 1.0},
     "Learning poverty first": {"quality_weight": 0.5, "equity_weight": 0.0, "learning_weight": 1.0},
+    "Retention target (primary → JSS)": {"quality_weight": 0.5, "equity_weight": 0.0, "retention_weight": 1.5},
 }
 
 chips = [assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else []) + \
@@ -41,6 +42,13 @@ def apply_preset(key: str) -> None:
     budget = float(math.ceil(cost_bn / 10) * 10 + 10) if p.max_new_teachers == 0 else 500.0  # on the slider's ₦10bn grid
     st.session_state.update(sp_classrooms=p.max_classrooms, sp_teachers=p.max_new_teachers,
                             sp_commit=p.commit_classrooms, sp_budget=budget)
+    if key == "retention_target":
+        st.session_state["sp_priority"] = "Retention target (primary → JSS)"
+
+
+def to_retention_target():
+    st.session_state["level"] = "jss"
+    st.session_state["planner_preset"] = "retention_target"
 
 
 if pre := st.session_state.pop("planner_preset", None):
@@ -53,6 +61,9 @@ with controls:
         if st.button("Hope-Edu: 13,000 classrooms", width="stretch", icon=":material/apartment:"):
             apply_preset("hope_edu_classrooms_only")
             st.rerun()
+        st.button("Retention target: JSS seats", width="stretch", icon=":material/stairs:",
+                  on_click=to_retention_target, help="Switches to junior secondary data and weights seats toward "
+                                                      "states where children are lost after primary.")
         if st.button("Hope-Edu + teachers to staff them", width="stretch", icon=":material/group_add:"):
             apply_preset("hope_edu_staffed")
             st.rerun()
@@ -62,7 +73,8 @@ with controls:
         st.toggle("Build all of these classrooms (fixed commitment)", key="sp_commit")
         st.toggle("Redeploy surplus teachers within states", key="sp_redeploy", disabled=level != "lga",
                   help="Teachers are employed by states, so moves stay within a state. Needs the LGA view.")
-        priority = st.radio("Optimiser priority", list(PRIORITIES), index=1, key="sp_priority")
+        st.session_state.setdefault("sp_priority", "Balanced: access + class size")
+        priority = st.radio("Optimiser priority", list(PRIORITIES), key="sp_priority")
         with st.expander("Assumptions (editable)"):
             uptake = st.slider("Enrolment uptake per place", 0.3, 1.0, PARAMS["uptake"].value, 0.05)
             cost_c = st.number_input("Cost per classroom (₦ million)", 0.5, 50.0, PARAMS["cost_classroom"].value)

@@ -1,0 +1,143 @@
+code,entity,region,income,cluster,nearest_peers,lays,no_formal_2020,pri_ner,pri_gpi
+ALB,Albania,Europe & Central Asia,Upper middle income,4,"ECU,QAT,UKR,MUS,LCA",8.953018,1.0,92.020185,1.0372898343382497
+ARE,United Arab Emirates,"Middle East, North Africa, Afghanistan & Pakistan",High income,4,"SVK,UKR,AUT,CZE,ALB",9.645997,6.0,85.60487,1.0293593184016385
+ARG,Argentina,Latin America & Caribbean,Upper middle income,4,"URY,THA,CRI,MEX,GEO",8.41131,2.0,96.17414500000001,0.9965330494809332
+ARM,Armenia,Europe & Central Asia,Upper middle income,4,"VCT,AZE,WSM,PHL,KGZ",7.994621,0.0,90.711825,0.9963461943696952
+AUS,Australia,East Asia & Pacific,High income,4,"LVA,CYP,RUS,NZL,DNK",11.222505,0.0,96.390245,1.0072935227724362
+AUT,Austria,Europe & Central Asia,High income,4,"DEU,CZE,UKR,HRV,EST",10.906205,0.0,88.86394,1.0187889439062356
+AZE,Azerbaijan,Europe & Central Asia,Upper middle income,4,"ARM,VCT,PER,COL,PHL",8.281513,1.0,92.41209,0.9964433823103692
+BDI,Burundi,Sub-Saharan Africa,Low income,3,"BGD,BTN,MAR,GHA,IND",5.1646743,34.0,92.80961500000001,1.028021490867474
+BEL,Belgium,Europe & Central Asia,High income,4,"FRA,DNK,NOR,NZL,GBR",11.183289,2.0,98.7673,1.0021783939645552
+BEN,Benin,Sub-Saharan Africa,Lower middle income,2,"NPL,CIV,ETH,GIN,IRQ",5.6664166,41.0,90.04958,0.8659675765640839
+BFA,Burkina Faso,Sub-Saharan Africa,Low income,1,"MOZ,SLE,ETH,SDN,BTN",4.5330615,64.0,78.62889,0.9764591170962357
+BGD,Bangladesh,South Asia,Lower middle income,3,"TLS,IND,BDI,GHA,NIC",5.989421,25.0,92.588635,1.0235431869690552
+BGR,Bulgaria,Europe & Central Asia,High income,4,"MDA,KAZ,ROU,KGZ,TUR",8.687309,1.0,86.441845,0.9970173597494311
+BHR,Bahrain,"Middle East, North Africa, Afghanistan & Pakistan",High income,4,"MNG,MEX,TTO,THA,CRI",9.286839,5.0,96.70948999999999,0.9823881989987154
+BLR,Belarus,Europe & Central Asia,Upper middle income,4,"LTU,USA,CHE,ITA,RUS",10.784273,0.0,94.92515499999999,0.9974512416477531
+BRA,Brazil,Latin America & Caribbean,Upper middle income,4,"SAU,PSE,MKD,PHL,ARG",7.8728395,6.0,94.72956500000001,0.9989977532537936
+BTN,Bhutan,South Asia,Lower middle income,3,"GHA,BDI,IND,MAR,BGD",6.3267903,39.0,88.03371,1.0116245657383107
+CAF,Central African Republic,Sub-Saharan Africa,Low income,2,"NGA,PAK,TCD,GIN,NPL",2.6961548,21.0,66.269895,0.8012918112307339
+CAN,Canada,North America,High income,4,"GBR,FIN,SWE,IRL,KOR",11.724046,1.0,98.997185,0.9991061318266242
+CHE,Switzerland,Europe & Central Asia,High income,4,"BLR,LTU,USA,POL,ITA",10.933773,0.0,93.69839,0.9973943894210036
+CHL,Chile,Latin America & Caribbean,High income,4,"SRB,LUX,CRI,TTO,MNE",9.40743,2.0,94.74104,1.0004413000234162
+CHN,China,East Asia & Pacific,Upper middle income,4,"TUR,KAZ,KGZ,HUN,BGR",9.270027,5.0,89.31741,0.9790213663841554
+CIV,Cote d'Ivoire,Sub-Saharan Africa,Lower middle income,2,"ETH,BEN,CMR,MOZ,NPL",4.811591,35.0,90.31454500000001,0.9210980231830467
+CMR,Cameroon,Sub-Saharan Africa,Lower middle income,3,"IRQ,TON,IDN,GUY,CIV",5.2868743,12.0,92.84203,0.9149612045263379
+COD,Democratic Republic of Congo,Sub-Saharan Africa,Low income,1,"HTI,SDN,NGA,LBR,MDG",4.5322757,10.0,36.800070000000005,0.9515253687209262
+COG,Congo,Sub-Saharan Africa,Lower middle income,3,"KWT,ZMB,MWI,TZA,UGA",5.2851167,4.0,87.905325,1.088893675811934
+COL,Colombia,Latin America & Caribbean,Upper middle income,4,"PER,PSE,AZE,BRA,MNE",8.622162,5.0,92.92526000000001,1.0051069937634172
+COM,Comoros,Sub-Saharan Africa,Lower middle income,3,"MDG,VUT,GTM,HND,SWZ",5.12939,19.0,80.75269,0.9983934194540026
+CRI,Costa Rica,Latin America & Caribbean,High income,4,"URY,MNE,TTO,MEX,CHL",8.993311,2.0,96.34125499999999,0.9991242273311208
+CYP,Cyprus,Europe & Central Asia,High income,4,"LVA,RUS,DNK,AUS,ESP",10.91709,0.0,97.50329500000001,1.008078277394797
+CZE,Czechia,Europe & Central Asia,High income,4,"AUT,DEU,UKR,EST,SVK",11.116524,0.0,88.152145,1.030750668357574
+DEU,Germany,Europe & Central Asia,High income,4,"AUT,CZE,EST,UKR,HKG",11.03309,1.0,90.442655,1.0196525133987304
+DNK,Denmark,Europe & Central Asia,High income,4,"FRA,BEL,CYP,NZL,NOR",11.098828,0.0,98.375485,1.0025764150893466
+DOM,Dominican Republic,Latin America & Caribbean,Upper middle income,3,"LSO,MKD,GAB,WSM,PHL",6.558533,1.0,92.71313,0.9994918947398275
+DZA,Algeria,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,3,"IRN,SAU,LAO,BRA,TJK",7.0915527,13.0,96.34575,0.9831432591407434
+ECU,Ecuador,Latin America & Caribbean,Upper middle income,4,"QAT,MUS,ALB,LCA,PER",8.69649,5.0,94.560135,1.032415104717266
+EGY,Egypt,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,3,"TUN,TLS,MAR,NIC,IND",6.5293627,23.0,98.5437,1.0046185458293642
+ESP,Spain,Europe & Central Asia,High income,4,"CYP,RUS,LVA,MLT,GRC",10.514696,1.0,97.28333,1.0073602063746567
+EST,Estonia,Europe & Central Asia,High income,4,"HKG,AUS,MAC,POL,LVA",11.719313,0.0,93.69694999999999,1.0112772573699773
+ETH,Ethiopia,Sub-Saharan Africa,Low income,2,"CIV,BEN,MOZ,NPL,CMR",4.3491125,38.0,84.5923,0.9284203682523936
+FIN,Finland,Europe & Central Asia,High income,4,"CAN,GBR,NZL,IRL,SWE",11.738752,0.0,98.63204,1.002401288916391
+FRA,France,Europe & Central Asia,High income,4,"NZL,BEL,DNK,NLD,NOR",11.2687235,1.0,98.828435,1.005875951768504
+GAB,Gabon,Sub-Saharan Africa,Upper middle income,3,"LSO,DOM,ZAF,MMR,PAN",6.024927,5.0,90.90803,0.9983205917759775
+GBR,United Kingdom,Europe & Central Asia,High income,4,"CAN,SWE,NOR,FIN,BEL",11.538006,1.0,99.48865,0.9971953768987063
+GEO,Georgia,Europe & Central Asia,Upper middle income,4,"URY,ARG,LCA,THA,MNE",8.273992,0.0,97.897715,1.0060840683596786
+GHA,Ghana,Sub-Saharan Africa,Lower middle income,3,"GTM,BTN,BGD,IND,TLS",5.9587283,29.0,86.16727,1.0102311104143396
+GIN,Guinea,Sub-Saharan Africa,Lower middle income,2,"TCD,PAK,NER,BEN,NPL",4.56822,58.0,75.96349000000001,0.8270166940911015
+GMB,Gambia,Sub-Saharan Africa,Low income,3,"SEN,KWT,TZA,COG,MWI",5.3754196,31.0,76.84942000000001,1.1036224597403725
+GRC,Greece,Europe & Central Asia,High income,4,"ESP,MLT,ISL,SRB,LUX",9.964251,1.0,98.22718,1.0046843980442388
+GTM,Guatemala,Latin America & Caribbean,Upper middle income,3,"KHM,TLS,LAO,GHA,COM",6.29769,19.0,86.88949,1.0034008903876888
+GUY,Guyana,Latin America & Caribbean,High income,3,"MMR,TJK,DOM,TON,VCT",6.7632494,2.0,91.69435,0.9712396260347363
+HKG,Hong Kong,East Asia & Pacific,High income,4,"EST,MAC,KOR,POL,AUS",11.886783,3.0,93.81873,1.007469591195601
+HND,Honduras,Latin America & Caribbean,Lower middle income,3,"VUT,SLV,TZA,JAM,COM",6.133804,11.0,80.11152999999999,1.0206044243606944
+HRV,Croatia,Europe & Central Asia,High income,4,"HUN,AUT,KAZ,TUR,CHE",10.446162,1.0,87.637055,0.9936316070839543
+HTI,Haiti,Latin America & Caribbean,Lower middle income,1,"MDG,SDN,COD,COM,VUT",6.1498604,16.0,58.104415,0.9749880481513767
+HUN,Hungary,Europe & Central Asia,High income,4,"HRV,CHE,USA,KAZ,ITA",10.271568,0.0,90.81583,0.9844290986340636
+IDN,Indonesia,East Asia & Pacific,Upper middle income,4,"TON,GUY,KGZ,CHN,DZA",7.8277683,5.0,93.42752999999999,0.9486872450532217
+IND,India,South Asia,Lower middle income,3,"BGD,TLS,EGY,KHM,MAR",7.1021705,27.000002,92.29867999999999,1.0159049090825896
+IRL,Ireland,Europe & Central Asia,High income,4,"SWE,KOR,CAN,FIN,MAC",11.594797,0.0,97.521985,0.9957103945908999
+IRN,Iran,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,4,"SAU,DZA,MEX,BRA,MYS",8.192462,12.0,97.92620500000001,0.991616399775388
+IRQ,Iraq,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,2,"CMR,CIV,TON,BEN,IDN",4.0308604,10.0,92.63999,0.8836536703902583
+ISL,Iceland,Europe & Central Asia,High income,4,"DNK,NOR,BEL,RUS,FRA",10.718311,0.0,99.45238,0.9983818417446048
+ITA,Italy,Europe & Central Asia,High income,4,"USA,BLR,LTU,RUS,CHE",10.451879,1.0,95.647605,0.9942087270552097
+JAM,Jamaica,Latin America & Caribbean,Upper middle income,3,"ROU,JOR,PRY,PAN,SLV",7.057986,1.0,81.02247,1.005891725008105
+JOR,Jordan,"Middle East, North Africa, Afghanistan & Pakistan",Upper middle income,3,"ROU,JAM,SLV,PAN,MDA",7.6661263,6.0,80.85594,0.9833131848259357
+KAZ,Kazakhstan,Europe & Central Asia,Upper middle income,4,"KGZ,TUR,CHN,BGR,AZE",9.127437,0.0,89.507495,0.9894701384421908
+KEN,Kenya,Sub-Saharan Africa,Lower middle income,3,"ARE,SVK,SLV,JAM,ROU",8.469239,6.0,79.980015,1.043684841268219
+KGZ,Kyrgyzstan,Europe & Central Asia,Lower middle income,4,"KAZ,ARM,CHN,TUR,AZE",8.652101,0.0,89.61020500000001,0.9827703382572791
+KHM,Cambodia,East Asia & Pacific,Lower middle income,3,"LAO,GTM,TLS,NIC,DZA",6.8439803,17.0,90.263755,0.9984255249384872
+KOR,South Korea,East Asia & Pacific,High income,4,"MAC,IRL,CAN,SWE,PRT",11.684028,2.0,97.252235,0.9980848616961553
+KWT,Kuwait,"Middle East, North Africa, Afghanistan & Pakistan",High income,3,"COG,KEN,ZMB,GMB,MWI",7.382034,8.0,82.90811500000001,1.1002343216641144
+LAO,Laos,East Asia & Pacific,Lower middle income,3,"KHM,GTM,DZA,TLS,MMR",6.252321,17.0,91.4522,0.9825171986546088
+LBR,Liberia,Sub-Saharan Africa,Low income,1,"SDN,MLI,BFA,NER,HTI",2.2065024,65.0,44.258235,1.006453230343987
+LCA,Saint Lucia,Latin America & Caribbean,Upper middle income,4,"MNE,QAT,GEO,URY,PER",8.4803295,1.0,95.406975,1.014289962443839
+LSO,Lesotho,Sub-Saharan Africa,Lower middle income,3,"GAB,DOM,NAM,MKD,TJK",6.314051,6.0,93.31033500000001,1.0016948165386035
+LTU,Lithuania,Europe & Central Asia,High income,4,"BLR,CHE,POL,RUS,USA",10.975232,0.0,95.38760500000001,0.9957899888292376
+LUX,Luxembourg,Europe & Central Asia,High income,4,"SRB,CHL,GRC,ITA,CRI",9.795577,4.0,94.91764,1.0032311664257538
+LVA,Latvia,Europe & Central Asia,High income,4,"AUS,CYP,RUS,ESP,SVN",10.978801,0.0,96.31529,1.0106984324678543
+MAC,Macao,East Asia & Pacific,High income,4,"KOR,POL,IRL,PRT,AUS",11.573814,2.0,96.39543,0.9999377583224125
+MAR,Morocco,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,3,"EGY,IND,BDI,BGD,BTN",6.3176813,34.0,96.89603,1.0013539125283692
+MDA,Moldova,Europe & Central Asia,Upper middle income,4,"BGR,ROU,ARM,KGZ,VCT",8.288821,0.0,86.310195,0.9973125088153113
+MDG,Madagascar,Sub-Saharan Africa,Low income,3,"COM,VUT,HND,TZA,SWZ",4.713441,19.0,77.722095,1.0016540500016289
+MEX,Mexico,Latin America & Caribbean,Upper middle income,4,"THA,CRI,ARG,URY,BHR",8.824254,5.0,96.726395,0.9938733469100974
+MKD,North Macedonia,Europe & Central Asia,Upper middle income,4,"PHL,BRA,TJK,PSE,DOM",7.296405,2.0,94.88748000000001,0.9994843641922856
+MLI,Mali,Sub-Saharan Africa,Low income,1,"NER,SDN,PAK,GIN,BFA",2.5783932,70.0,58.89049,0.8989535527693648
+MLT,Malta,"Middle East, North Africa, Afghanistan & Pakistan",High income,4,"ESP,GRC,CYP,LVA,ISL",10.193024,0.0,98.370025,1.0156193555961852
+MMR,Myanmar,East Asia & Pacific,Lower middle income,3,"PAN,PRY,GAB,GUY,VCT",6.787967,6.0,89.00435999999999,0.9871409255961577
+MNE,Montenegro,Europe & Central Asia,Upper middle income,4,"CRI,LCA,URY,CHL,ARG",8.9080925,1.0,95.73172,1.0073970192168167
+MNG,Mongolia,East Asia & Pacific,Upper middle income,4,"TTO,BHR,CRI,MEX,CHL",9.153257,1.0,95.993145,0.9840371777246575
+MOZ,Mozambique,Sub-Saharan Africa,Low income,3,"SLE,BTN,ETH,CIV,BFA",4.471788,54.000004,93.92827,0.969560266026588
+MUS,Mauritius,Sub-Saharan Africa,Upper middle income,4,"QAT,ECU,MNE,LCA,LUX",9.405725,4.0,96.05368,1.0245956286007387
+MWI,Malawi,Sub-Saharan Africa,Low income,3,"UGA,BGD,TUN,NIC,TLS",5.5056524,18.0,94.518205,1.055872529132302
+MYS,Malaysia,East Asia & Pacific,Upper middle income,4,"THA,MEX,CRI,URY,ARG",8.889285,5.0,99.88997,0.998398120076775
+NAM,Namibia,Sub-Saharan Africa,Lower middle income,3,"LSO,NIC,GAB,TUN,DOM",6.106065,7.0,95.21805,1.0197239993390477
+NER,Niger,Sub-Saharan Africa,Low income,1,"MLI,GIN,PAK,TCD,SDN",2.682462,67.0,65.04503,0.8612910305815884
+NGA,Nigeria,Sub-Saharan Africa,Lower middle income,2,"CAF,PAK,NPL,GIN,TCD",5.0383425,23.0,64.02628,0.8307086552259075
+NIC,Nicaragua,Latin America & Caribbean,Lower middle income,3,"TUN,TLS,NAM,KHM,EGY",6.747723,15.000001,94.92023,1.0222859978871721
+NLD,Netherlands,Europe & Central Asia,High income,4,"FRA,NZL,BEL,SVN,FIN",11.539022,3.0,98.659345,1.0086751685401838
+NOR,Norway,Europe & Central Asia,High income,4,"GBR,DNK,BEL,FRA,ISL",11.233873,0.0,99.82671500000001,0.999268900001422
+NPL,Nepal,South Asia,Lower middle income,2,"BEN,CIV,PAK,ETH,NGA",7.226661,33.0,80.374565,0.8698901847973325
+NZL,New Zealand,East Asia & Pacific,High income,4,"FRA,SVN,DNK,FIN,BEL",11.390235,0.0,98.47855,1.0078541527747096
+PAK,Pakistan,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,2,"NGA,GIN,NPL,NER,TCD",5.079235,43.0,67.367655,0.8414321904594255
+PAN,Panama,Latin America & Caribbean,High income,3,"PRY,MMR,ZAF,GAB,ZWE",6.4808674,4.0,86.23274,0.992462248568808
+PER,Peru,Latin America & Caribbean,Upper middle income,4,"COL,AZE,PSE,LCA,QAT",8.632247,4.0,92.73917,1.006776230329944
+PHL,Philippines,East Asia & Pacific,Upper middle income,4,"MKD,VCT,AZE,BRA,WSM",7.492334,1.0,93.773595,0.9982188895937424
+POL,Poland,Europe & Central Asia,High income,4,"LTU,MAC,IRL,KOR,AUS",11.374183,0.0,95.78037,0.9964952035211385
+PRT,Portugal,Europe & Central Asia,High income,4,"KOR,MAC,IRL,SWE,BEL",11.310053,3.0,97.55648,0.9925328383547409
+PRY,Paraguay,Latin America & Caribbean,Upper middle income,3,"ZWE,PAN,WSM,MMR,VCT",6.976486,3.0,87.19897,1.0015163042299402
+PSE,Palestine,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,4,"BRA,SAU,COL,ARG,PER",8.047291,5.0,94.8472,1.0042116099999694
+QAT,Qatar,"Middle East, North Africa, Afghanistan & Pakistan",High income,4,"ECU,LCA,MUS,PER,MNE",8.77822,3.0,94.12290999999999,1.0224160657209036
+ROU,Romania,Europe & Central Asia,High income,4,"MDA,BGR,JOR,JAM,TUR",8.369189,1.0,82.22312,0.9954297607225405
+RUS,Russia,Europe & Central Asia,High income,4,"CYP,AUS,DNK,LVA,LTU",10.898087,0.0,96.73674,1.002140255334262
+RWA,Rwanda,Sub-Saharan Africa,Low income,3,"UGA,BGD,TLS,BDI,EGY",3.9257712,20.0,94.78945999999999,1.007388987039995
+SAU,Saudi Arabia,"Middle East, North Africa, Afghanistan & Pakistan",High income,4,"BRA,PSE,COL,MKD,IRN",7.8881774,8.0,94.543925,0.9977663938041808
+SDN,Sudan,Sub-Saharan Africa,Low income,1,"MLI,BFA,LBR,HTI,NER",4.301438,50.0,59.99095,0.9648166164716756
+SEN,Senegal,Sub-Saharan Africa,Lower middle income,3,"GMB,BTN,BDI,GHA,KWT",4.838319,47.0,75.43155999999999,1.1167722458536762
+SLE,Sierra Leone,Sub-Saharan Africa,Low income,3,"MOZ,BDI,BTN,MAR,GHA",4.8547077,49.0,95.11886,1.007964613632643
+SLV,El Salvador,Latin America & Caribbean,Upper middle income,3,"HND,JOR,JAM,ROU,VUT",7.6372886,12.0,81.004275,1.0103002597245314
+SRB,Serbia,Europe & Central Asia,Upper middle income,4,"CHL,LUX,ITA,USA,TTO",9.752607,1.0,94.551885,1.0006137138436746
+SVK,Slovakia,Europe & Central Asia,High income,4,"ARE,AUT,CZE,BGR,HRV",9.799783,0.0,83.11681,1.0241322253268061
+SVN,Slovenia,Europe & Central Asia,High income,4,"NZL,FRA,AUS,CYP,NLD",11.370939,0.0,98.16545500000001,1.0134634682626895
+SWE,Sweden,Europe & Central Asia,High income,4,"IRL,GBR,CAN,FIN,KOR",11.580874,0.0,98.42729,0.9937328261662408
+SWZ,Eswatini,Sub-Saharan Africa,Lower middle income,3,"ZAF,VUT,COM,PAN,HND",4.5254297,6.0,82.522735,0.9964503215576828
+TCD,Chad,Sub-Saharan Africa,Low income,2,"GIN,PAK,NER,CAF,NGA",2.830429,56.0,73.134635,0.7794886599764275
+THA,Thailand,East Asia & Pacific,Upper middle income,4,"MEX,URY,ARG,CRI,MYS",8.68309,3.0,98.0766,0.9954390998158
+TJK,Tajikistan,Europe & Central Asia,Lower middle income,4,"MKD,PHL,DOM,LSO,BRA",6.785475,2.0,96.577805,0.9883710181234522
+TLS,East Timor,East Asia & Pacific,Lower middle income,3,"BGD,IND,KHM,NIC,GTM",6.292721,21.0,92.320175,1.013733694475603
+TON,Tonga,East Asia & Pacific,Upper middle income,4,"IDN,GUY,MMR,KGZ,VCT",7.1402106,1.0,90.35718499999999,0.9431918048773354
+TTO,Trinidad and Tobago,Latin America & Caribbean,High income,4,"MNG,CRI,CHL,MEX,URY",9.115808,1.0,95.276685,0.9908580953357072
+TUN,Tunisia,"Middle East, North Africa, Afghanistan & Pakistan",Lower middle income,3,"NIC,EGY,TLS,NAM,BGD",6.494052,16.0,97.57194,1.0214006907471742
+TUR,Turkey,Europe & Central Asia,Upper middle income,4,"CHN,KAZ,KGZ,BGR,MDA",9.227495,5.0,87.88546500000001,0.9842608991814078
+TZA,Tanzania,Sub-Saharan Africa,Lower middle income,3,"ZMB,VUT,HND,MDG,SWZ",4.4849176,12.0,81.34575000000001,1.0375627472489901
+UGA,Uganda,Sub-Saharan Africa,Low income,3,"RWA,MWI,NAM,TUN,BGD",4.335872,15.000001,95.501755,1.0297814475646416
+UKR,Ukraine,Europe & Central Asia,Upper middle income,4,"DEU,AUT,ALB,SRB,MUS",9.874516,0.0,91.69381999999999,1.0212942379422059
+URY,Uruguay,Latin America & Caribbean,High income,4,"ARG,CRI,THA,GEO,MNE",8.551203,1.0,96.628835,0.9995340985925184
+USA,United States,North America,High income,4,"BLR,ITA,CHE,LTU,RUS",10.55677,0.0,94.62534,0.999005834857889
+VCT,Saint Vincent and the Grenadines,Latin America & Caribbean,Upper middle income,4,"ARM,WSM,AZE,PHL,KGZ",7.71073,1.0,90.438185,0.9944431678144574
+VUT,Vanuatu,East Asia & Pacific,Lower middle income,3,"HND,TZA,COM,MDG,ZMB",5.6242585,11.0,79.87032500000001,1.0184863738824546
+WSM,Samoa,East Asia & Pacific,Upper middle income,4,"VCT,ZWE,ARM,PHL,DOM",7.2451687,0.0,90.47291999999999,1.0044889620961754
+ZAF,South Africa,Sub-Saharan Africa,Upper middle income,3,"PAN,GAB,MMR,PRY,SWZ",5.603404,4.0,87.009525,0.9929978988771946
+ZMB,Zambia,Sub-Saharan Africa,Lower middle income,3,"TZA,VUT,HND,SWZ,COG",5.036293,5.0,83.179635,1.0429762497442585
+ZWE,Zimbabwe,Sub-Saharan Africa,Lower middle income,3,"PRY,WSM,VCT,DOM,PAN",7.0066104,3.0,88.941815,1.011019797310344

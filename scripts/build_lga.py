@@ -135,6 +135,8 @@ def build():
         "public_primary_schools_grid3": lga["schools"],
         # state-level MICS 2021 value applied to every LGA in the state (not an LGA measurement)
         "learning_gap": lga["state"].map(states["learning_gap"]) if "learning_gap" in states else 0.0,
+        "retention_risk": lga["state"].map(states["retention_risk"]) if "retention_risk" in states else 0.0,
+        "gender_gap": lga["state"].map(states["gender_gap"]) if "gender_gap" in states else 0.0,
     })
     out = validate_units(out).sort_values(["state_name", "unit_name"]).reset_index(drop=True)
 

@@ -2,7 +2,7 @@
   "id": "q2",
   "label": "\ud83d\udccd Where are the biggest gaps?",
   "question": "Which states have the most out-of-school children, and how short of teachers are they?",
-  "final_text": "Bauchi, Kano and Zamfara have the most out-of-school children. Kano, Bauchi and Katsina have the largest teacher shortfalls once those children are counted. Nationally there are 8.78 million out-of-school primary-age children.\n\n| State | Out-of-school children | Teachers short (current pupils only) | Teachers short (if all out-of-school children enrolled) |\n|---|---|---|---|\n| Bauchi | 975,980 | 12,889 | 40,774 |\n| Kano | 847,424 | 47,629 | 71,841 |\n| Zamfara | 711,588 | 7,521 | 27,852 |\n| Kebbi | 632,924 | not in top 10 | 19,642 |\n| Katsina | 630,937 | 43,015 | 61,042 |\n| Jigawa | 615,221 | 10,405 | 27,983 |\n| Sokoto | 600,758 | not in top 10 | 24,382 |\n| Niger | 463,864 | not in top 10 | 9,272 |\n| Borno | 451,698 | not in top 10 | 19,121 |\n| Gombe | 383,014 | not in top 10 | 14,092 |\n\n- **Current pupils only:** the shortfall is the number of teachers needed to bring today's enrolled pupils to 35 pupils per teacher. Kano and Katsina lead this measure. Kebbi, Sokoto, Niger, Borno and Gombe were outside the top 10 states, so I have no figure for them here.\n- **If all out-of-school children enrolled:** Bauchi's shortfall roughly triples. That is why it ranks third on this measure despite a smaller current-pupil gap.\n\n**Assumptions and data:**\n- The target is 35 pupils per teacher.\n- Teacher, classroom and enrolment figures are from the 2022 UBEC Digest.\n- Out-of-school numbers combine the 2021 MICS rate with 2022 population projections. They are derived estimates, not direct counts.\n- All figures are state-level.\n\nI can run a budgeted scenario for the best places to add teachers.",
+  "final_text": "**Bauchi, Kano and Zamfara have the most out-of-school children. Kano and Katsina are the most short of teachers.** The teacher shortage is not the same as the out-of-school ranking.\n\n| State | Out-of-school children | Extra teachers needed for current pupils (35 pupils per teacher) |\n|---|---|---|\n| Bauchi | 975,980 | 12,889 |\n| Kano | 847,424 | 47,629 |\n| Zamfara | 711,588 | 7,521 |\n| Kebbi | 632,924 | not in the top 10 |\n| Katsina | 630,937 | 43,015 |\n| Jigawa | 615,221 | 10,405 |\n| Sokoto | 600,758 | not in the top 10 |\n| Niger | 463,864 | not in the top 10 |\n| Borno | 451,698 | not in the top 10 |\n| Gombe | 383,014 | not in the top 10 |\n\n- **Teacher shortage:** The teacher figures count only the teachers needed to bring current pupils down to 35 per teacher. They do not cover teachers for children who are out of school today. \"Not in the top 10\" means the state's shortage is below Zamfara's 7,521.\n- **Other states:** Oyo (32,663 teachers short) and Kaduna (25,606) are also among the largest shortages, but they have far fewer out-of-school children.\n- **National picture:** Nigeria has 8,778,483 primary-age out-of-school children, according to this data.\n\n**Assumptions and data:** The 35-to-1 target ratio is an assumption. Out-of-school rates are from MICS 2021, applied to 2022 population estimates. Teacher and pupil counts are from the 2022 UBEC Digest. All state figures are published, not modelled.\n\nI can run an allocation scenario for these states if you give me a budget.",
   "tool_calls": [
     {
       "name": "get_gap_summary",
@@ -24,7 +24,10 @@
             "learners": 1041281,
             "teachers": 16862,
             "classrooms": 13813,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.91,
+            "jss_gpi": 0.98,
+            "gender_gap": 0.05
           },
           {
             "unit_id": "NG-KN",
@@ -35,7 +38,10 @@
             "learners": 3011013,
             "teachers": 38400,
             "classrooms": 31380,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.07,
+            "jss_gpi": 1.13,
+            "gender_gap": 0.1
           },
           {
             "unit_id": "NG-ZA",
@@ -46,7 +52,10 @@
             "learners": 619470,
             "teachers": 10178,
             "classrooms": 8212,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.65,
+            "jss_gpi": 0.71,
+            "gender_gap": 0.32
           },
           {
             "unit_id": "NG-KE",
@@ -57,7 +66,10 @@
             "learners": 628197,
             "teachers": 16390,
             "classrooms": 9103,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.67,
+            "jss_gpi": 0.8,
+            "gender_gap": 0.26
           },
           {
             "unit_id": "NG-KT",
@@ -68,7 +80,10 @@
             "learners": 2422398,
             "teachers": 26196,
             "classrooms": 17767,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.01,
+            "jss_gpi": 0.97,
+            "gender_gap": 0.02
           },
           {
             "unit_id": "NG-JI",
@@ -79,7 +94,10 @@
             "learners": 927085,
             "teachers": 16083,
             "classrooms": 12758,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.0,
+            "jss_gpi": 0.97,
+            "gender_gap": 0.02
           },
           {
             "unit_id": "NG-SO",
@@ -90,7 +108,10 @@
             "learners": 836627,
             "teachers": 16686,
             "classrooms": 11159,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.77,
+            "jss_gpi": 0.72,
+            "gender_gap": 0.25
           },
           {
             "unit_id": "NG-NI",
@@ -101,7 +122,10 @@
             "learners": 741580,
             "teachers": 25169,
             "classrooms": 16469,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.79,
+            "jss_gpi": 0.87,
+            "gender_gap": 0.17
           },
           {
             "unit_id": "NG-BO",
@@ -112,7 +136,10 @@
             "learners": 666960,
             "teachers": 12841,
             "classrooms": 7866,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.99,
+            "jss_gpi": 1.11,
+            "gender_gap": 0.06
           },
           {
             "unit_id": "NG-GO",
@@ -123,7 +150,10 @@
             "learners": 566817,
             "teachers": 13046,
             "classrooms": 8071,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.88,
+            "jss_gpi": 0.94,
+            "gender_gap": 0.09
           }
         ],
         "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos refer to the data level in use (primary by default; junior secondary in the JSS view).",
@@ -223,7 +253,10 @@
             "teachers": 38400,
             "classrooms": 31380,
             "oos": 847424,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.07,
+            "jss_gpi": 1.13,
+            "gender_gap": 0.1
           },
           {
             "unit_id": "NG-KT",
@@ -235,7 +268,10 @@
             "teachers": 26196,
             "classrooms": 17767,
             "oos": 630937,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.01,
+            "jss_gpi": 0.97,
+            "gender_gap": 0.02
           },
           {
             "unit_id": "NG-OY",
@@ -247,7 +283,10 @@
             "teachers": 14567,
             "classrooms": 16400,
             "oos": 98096,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.04,
+            "jss_gpi": 1.03,
+            "gender_gap": 0.04
           },
           {
             "unit_id": "NG-KD",
@@ -259,7 +298,10 @@
             "teachers": 30040,
             "classrooms": 24978,
             "oos": 225411,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.94,
+            "jss_gpi": 1.05,
+            "gender_gap": 0.05
           },
           {
             "unit_id": "NG-IM",
@@ -271,7 +313,10 @@
             "teachers": 8243,
             "classrooms": 12354,
             "oos": 8910,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.94,
+            "jss_gpi": 1.15,
+            "gender_gap": 0.11
           },
           {
             "unit_id": "NG-AK",
@@ -283,7 +328,10 @@
             "teachers": 18738,
             "classrooms": 21134,
             "oos": 20940,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.06,
+            "jss_gpi": 1.1,
+            "gender_gap": 0.08
           },
           {
             "unit_id": "NG-BA",
@@ -295,7 +343,10 @@
             "teachers": 16862,
             "classrooms": 13813,
             "oos": 975980,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.91,
+            "jss_gpi": 0.98,
+            "gender_gap": 0.05
           },
           {
             "unit_id": "NG-JI",
@@ -307,7 +358,10 @@
             "teachers": 16083,
             "classrooms": 12758,
             "oos": 615221,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.0,
+            "jss_gpi": 0.97,
+            "gender_gap": 0.02
           },
           {
             "unit_id": "NG-YO",
@@ -319,7 +373,10 @@
             "teachers": 8019,
             "classrooms": 6668,
             "oos": 370331,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 1.0,
+            "jss_gpi": 1.01,
+            "gender_gap": 0.01
           },
           {
             "unit_id": "NG-ZA",
@@ -331,7 +388,10 @@
             "teachers": 10178,
             "classrooms": 8212,
             "oos": 711588,
-            "is_modelled": false
+            "is_modelled": false,
+            "pry_gpi": 0.65,
+            "jss_gpi": 0.71,
+            "gender_gap": 0.32
           }
         ],
         "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos refer to the data level in use (primary by default; junior secondary in the JSS view).",
@@ -409,277 +469,9 @@
         }
       },
       "is_error": false
-    },
-    {
-      "name": "get_gap_summary",
-      "input": {
-        "metric": "teacher_gap_full",
-        "top_n": 15
-      },
-      "output": {
-        "metric": "teacher_gap_full",
-        "metric_label": "Teachers needed if all out-of-school children enrolled",
-        "level": "state",
-        "rows": [
-          {
-            "unit_id": "NG-KN",
-            "unit_name": "Kano",
-            "state_name": "Kano",
-            "zone": "NW",
-            "teacher_gap_full": 71841,
-            "learners": 3011013,
-            "teachers": 38400,
-            "classrooms": 31380,
-            "oos": 847424,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-KT",
-            "unit_name": "Katsina",
-            "state_name": "Katsina",
-            "zone": "NW",
-            "teacher_gap_full": 61042,
-            "learners": 2422398,
-            "teachers": 26196,
-            "classrooms": 17767,
-            "oos": 630937,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-BA",
-            "unit_name": "Bauchi",
-            "state_name": "Bauchi",
-            "zone": "NE",
-            "teacher_gap_full": 40774,
-            "learners": 1041281,
-            "teachers": 16862,
-            "classrooms": 13813,
-            "oos": 975980,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-OY",
-            "unit_name": "Oyo",
-            "state_name": "Oyo",
-            "zone": "SW",
-            "teacher_gap_full": 35466,
-            "learners": 1653049,
-            "teachers": 14567,
-            "classrooms": 16400,
-            "oos": 98096,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-KD",
-            "unit_name": "Kaduna",
-            "state_name": "Kaduna",
-            "zone": "NW",
-            "teacher_gap_full": 32047,
-            "learners": 1947622,
-            "teachers": 30040,
-            "classrooms": 24978,
-            "oos": 225411,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-JI",
-            "unit_name": "Jigawa",
-            "state_name": "Jigawa",
-            "zone": "NW",
-            "teacher_gap_full": 27983,
-            "learners": 927085,
-            "teachers": 16083,
-            "classrooms": 12758,
-            "oos": 615221,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-ZA",
-            "unit_name": "Zamfara",
-            "state_name": "Zamfara",
-            "zone": "NW",
-            "teacher_gap_full": 27852,
-            "learners": 619470,
-            "teachers": 10178,
-            "classrooms": 8212,
-            "oos": 711588,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-SO",
-            "unit_name": "Sokoto",
-            "state_name": "Sokoto",
-            "zone": "NW",
-            "teacher_gap_full": 24382,
-            "learners": 836627,
-            "teachers": 16686,
-            "classrooms": 11159,
-            "oos": 600758,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-YO",
-            "unit_name": "Yobe",
-            "state_name": "Yobe",
-            "zone": "NE",
-            "teacher_gap_full": 20782,
-            "learners": 637706,
-            "teachers": 8019,
-            "classrooms": 6668,
-            "oos": 370331,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-KE",
-            "unit_name": "Kebbi",
-            "state_name": "Kebbi",
-            "zone": "NW",
-            "teacher_gap_full": 19642,
-            "learners": 628197,
-            "teachers": 16390,
-            "classrooms": 9103,
-            "oos": 632924,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-AK",
-            "unit_name": "Akwa Ibom",
-            "state_name": "Akwa Ibom",
-            "zone": "SS",
-            "teacher_gap_full": 19173,
-            "learners": 1305930,
-            "teachers": 18738,
-            "classrooms": 21134,
-            "oos": 20940,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-BO",
-            "unit_name": "Borno",
-            "state_name": "Borno",
-            "zone": "NE",
-            "teacher_gap_full": 19121,
-            "learners": 666960,
-            "teachers": 12841,
-            "classrooms": 7866,
-            "oos": 451698,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-IM",
-            "unit_name": "Imo",
-            "state_name": "Imo",
-            "zone": "SE",
-            "teacher_gap_full": 18965,
-            "learners": 943382,
-            "teachers": 8243,
-            "classrooms": 12354,
-            "oos": 8910,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-GO",
-            "unit_name": "Gombe",
-            "state_name": "Gombe",
-            "zone": "NE",
-            "teacher_gap_full": 14092,
-            "learners": 566817,
-            "teachers": 13046,
-            "classrooms": 8071,
-            "oos": 383014,
-            "is_modelled": false
-          },
-          {
-            "unit_id": "NG-NI",
-            "unit_name": "Niger",
-            "state_name": "Niger",
-            "zone": "NC",
-            "teacher_gap_full": 9272,
-            "learners": 741580,
-            "teachers": 25169,
-            "classrooms": 16469,
-            "oos": 463864,
-            "is_modelled": false
-          }
-        ],
-        "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos refer to the data level in use (primary by default; junior secondary in the JSS view).",
-        "national": {
-          "units": 37,
-          "learners": 24292746,
-          "teachers": 499202,
-          "classrooms": 408194,
-          "oos": 8778483,
-          "ltr": 48.66,
-          "lcr": 59.51,
-          "overcrowding_teacher_gap": 251587,
-          "teacher_surplus": 56711,
-          "classroom_surplus": 28765,
-          "teacher_gap_full": 471363,
-          "classroom_gap_full": 549268
-        },
-        "data_provenance": {
-          "fields": {
-            "learners": {
-              "sources": [
-                "UBEC_DIGEST_2022:T1.4"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "teachers": {
-              "sources": [
-                "UBEC_DIGEST_2022:T6.9"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "classrooms": {
-              "sources": [
-                "UBEC_DIGEST_2022:T3.2"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "oos": {
-              "sources": [
-                "derived:MICS2021_rate(UNICEF_EDU_FACTSHEETS_2023:Fig38)xUBEC_DIGEST_2022:T1.2"
-              ],
-              "vintages": [
-                "rate 2021; population 2022"
-              ]
-            },
-            "primary_age_pop": {
-              "sources": [
-                "UBEC_DIGEST_2022:T1.2 (NPC projection, ages 6-11)"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "access_score": {
-              "sources": [
-                "derived:UBEC_DIGEST_2022:T2.1 schools per 1k children 6-11 (proxy)"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            }
-          },
-          "rows_modelled": 0,
-          "rows_total": 15
-        },
-        "target_ratios": {
-          "learners_per_teacher": 35,
-          "learners_per_classroom": 35
-        }
-      },
-      "is_error": false
     }
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T14:13:14+00:00"
+  "recorded_at": "2026-11-28T15:19:36+00:00"
 }

@@ -18,7 +18,9 @@ from klasora.impact.metrics import METRIC_DEFINITIONS
 from klasora.model.gaps import compute_gaps, national_summary
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, get_scenario, run_scenario
 from klasora.schema import METRIC_COLUMNS
-from klasora.sustainability import SustainInput, allocate
+from klasora.global_lens import INDICATORS as GL_INDICATORS, PEER_GROUPS, benchmark as gl_benchmark
+from klasora.model.scores import RETENTION, retention_risk
+from klasora.sustainability import Rollout, rollout
 
 
 class ToolError(ValueError):
@@ -47,6 +49,9 @@ GAP_METRICS = {
     "girls_per_boy_primary": ("pry_gpi", "Girls enrolled per boy, public primary (UBEC 2022)"),
     "girls_per_boy_jss": ("jss_gpi", "Girls enrolled per boy, public JSS (UBEC 2022)"),
     "flood_risk": ("flood_high_risk_lga_share", "Share of LGAs at high flood risk (NIHSA 2026)"),
+    "gender_gap": ("gender_gap", "Gender gap: mean |1 - girls/boys| for public primary and JSS enrolment (UBEC 2022)"),
+    "retention_risk": ("retention_risk", "Retention-risk index 0-1 (completion drop, JSS OOS, gender gap, OOS, LTR)"),
+    "stress_score": ("stress_score", "Stress score 0-1 (learners/teacher, learners/classroom, OOS rate, gender gap)"),
 }
 
 TOOL_DEFINITIONS = [
@@ -103,6 +108,12 @@ TOOL_DEFINITIONS = [
                 "horizon_years": {"type": "number", "minimum": 1, "maximum": 10,
                                   "description": "Years of teacher salary counted against the budget."},
                 "top_n": {"type": "integer", "minimum": 1, "maximum": 40, "description": "Allocation rows to return (default 10)."},
+                "retention_weight": {"type": "number", "minimum": 0, "maximum": 2,
+                                     "description": "Extra weight on high primary→JSS retention-risk states."},
+                "learning_weight": {"type": "number", "minimum": 0, "maximum": 2,
+                                    "description": "Extra weight on states with low foundational reading."},
+                "states": {"type": "array", "items": {"type": "string"},
+                           "description": "Optional: restrict the allocation to these states (exact names)."},
             },
             "required": ["budget_ngn_million"],
         },
@@ -128,23 +139,48 @@ TOOL_DEFINITIONS = [
         },
     },
     {
-        "name": "plan_sustainability_kits",
+        "name": "plan_sustainability_rollout",
         "description": (
-            "Rank states for sustainability curricula and reusable learning materials (flood exposure, learning gap, "
-            "materials gap) and allocate a budget for reusable class kits. Returns the ranking, kits per state, "
-            "learners reached, single-use books avoided and the gain over untargeted spreading. Costs in NGN million."),
+            "Sustainability targeting (core SDG 12 tool): rank states by a 0-100 targeting score (dropout risk, "
+            "resource pressure, learner volume; optional flood exposure) and model a reusable-textbook rollout. "
+            "Returns the ranking with component points, learners reached, textbooks not newly printed, cost and paper "
+            "avoided, and targeted (top-N states) vs spread evenly. All rollout inputs are labelled assumptions."),
         "input_schema": {
             "type": "object",
             "properties": {
-                "budget_ngn_million": {"type": "number", "minimum": 0},
-                "weight_flood": {"type": "number", "minimum": 0, "maximum": 2},
-                "weight_learning": {"type": "number", "minimum": 0, "maximum": 2},
-                "weight_materials": {"type": "number", "minimum": 0, "maximum": 2},
-                "max_coverage": {"type": "number", "minimum": 0.05, "maximum": 1,
-                                 "description": "Max share of a state's JSS classes that get a kit (default 0.5)."},
+                "budget_ngn": {"type": "number", "minimum": 0, "description": "Rollout budget in naira (default 1.5e9)."},
+                "books_per_learner": {"type": "number", "minimum": 1, "maximum": 6},
+                "reuse_cycles": {"type": "number", "minimum": 1, "maximum": 6},
+                "cost_per_book_ngn": {"type": "number", "minimum": 100, "maximum": 10000},
                 "top_n": {"type": "integer", "minimum": 1, "maximum": 37},
+                "weight_dropout": {"type": "number", "minimum": 0, "maximum": 2},
+                "weight_pressure": {"type": "number", "minimum": 0, "maximum": 2},
+                "weight_volume": {"type": "number", "minimum": 0, "maximum": 2},
+                "weight_flood": {"type": "number", "minimum": 0, "maximum": 2},
             },
-            "required": ["budget_ngn_million"],
+        },
+    },
+    {
+        "name": "retention_risk_ranking",
+        "description": ("Rank states by primary-to-junior-secondary retention risk (0-100 index of completion drop, "
+                        "JSS out-of-school rate, gender gap, primary out-of-school density and learners per teacher), "
+                        "with each component and gender parity. Completion rates are MICS 2021; the funnel is a proxy."),
+        "input_schema": {"type": "object", "properties": {"top_n": {"type": "integer", "minimum": 1, "maximum": 37}}},
+    },
+    {
+        "name": "global_benchmark",
+        "description": ("Benchmark a country against a peer group on the PROVIDED global datasets (learning-adjusted "
+                        "years, no formal education, primary/secondary net enrolment, gender parity, girls' share of "
+                        "out-of-school). Returns value, year, data-quality tag, peer median, IQR and share of peers "
+                        "doing worse. Missing data is reported as missing, never imputed."),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "country": {"type": "string"},
+                "peer_group": {"type": "string", "enum": list(PEER_GROUPS)},
+                "indicators": {"type": "array", "items": {"type": "string", "enum": list(GL_INDICATORS)}},
+            },
+            "required": ["country"],
         },
     },
     {
@@ -178,7 +214,7 @@ def _records(df: pd.DataFrame, cols: list[str]) -> list[dict]:
     return [_clean(r) for r in df[cols].to_dict(orient="records")]
 
 
-STATE_ONLY_COLS = ["reading_total_pct", "jss_completion_pct", "primary_completion_pct", "completion_drop_pp",
+STATE_ONLY_COLS = ["gender_gap", "pry_gpi", "jss_gpi", "stress_score", "reading_total_pct", "jss_completion_pct", "primary_completion_pct", "completion_drop_pp",
                    "jss_oos", "jss_oos_rate_pct", "pry_gpi", "jss_gpi", "flood_high_risk_lga_share"]
 
 
@@ -231,7 +267,8 @@ def get_gap_summary(ctx: ToolContext, metric: str, top_n: int = 10, state: str |
     return {
         "metric": metric, "metric_label": label, "level": ctx.level,
         "rows": _records(ranked, ["unit_id", "unit_name", "state_name", "zone", col, "learners", "teachers",
-                                  "classrooms", "oos", "is_modelled"]),
+                                  "classrooms", "oos", "is_modelled"]
+                         + [c for c in ("pry_gpi", "jss_gpi", "gender_gap") if c in ranked]),
         "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos "
                        "refer to the data level in use (primary by default; junior secondary in the JSS view).",
         "national": _clean(national_summary(df)),
@@ -298,7 +335,9 @@ def run_scenario_tool(ctx: ToolContext, budget_ngn_million: float, preset: str |
                       max_classrooms: int | None = None, max_new_teachers: int | None = None,
                       commit_classrooms: bool | None = None, redeploy: bool = False,
                       quality_weight: float | None = None, equity_weight: float | None = None,
-                      uptake: float | None = None, horizon_years: float | None = None, top_n: int = 10) -> dict:
+                      uptake: float | None = None, horizon_years: float | None = None, top_n: int = 10,
+                      states: list[str] | None = None, retention_weight: float | None = None,
+                      learning_weight: float | None = None) -> dict:
     if preset:
         if preset not in PRESETS:
             raise ToolError(f"Unknown preset '{preset}'.")
@@ -306,12 +345,16 @@ def run_scenario_tool(ctx: ToolContext, budget_ngn_million: float, preset: str |
         max_classrooms = p.max_classrooms if max_classrooms is None else max_classrooms
         max_new_teachers = p.max_new_teachers if max_new_teachers is None else max_new_teachers
         commit_classrooms = p.commit_classrooms if commit_classrooms is None else commit_classrooms
+        if preset == "retention_target" and retention_weight is None:
+            retention_weight = 1.5  # same as the app's "Retention target" priority
     overrides = {k: v for k, v in {"quality_weight": quality_weight, "equity_weight": equity_weight,
-                                   "uptake": uptake, "horizon_years": horizon_years}.items() if v is not None}
+                                   "uptake": uptake, "horizon_years": horizon_years,
+                                   "retention_weight": retention_weight, "learning_weight": learning_weight}.items()
+                 if v is not None}
     inp = ScenarioInput(level=ctx.level, budget_ngn_million=float(budget_ngn_million),
                         max_classrooms=max_classrooms, max_new_teachers=max_new_teachers,
                         redeploy=bool(redeploy), commit_classrooms=bool(commit_classrooms),
-                        overrides=overrides)
+                        overrides=overrides, states=tuple(sorted(states)) if states else None)
     try:
         res = run_scenario(inp)
     except ValueError as e:
@@ -361,31 +404,59 @@ def compare_to_baselines(ctx: ToolContext, scenario_id: str) -> dict:
                      "not redeploy. All are scored by the same rules."}
 
 
-def plan_sustainability_kits(ctx: ToolContext, budget_ngn_million: float, weight_flood: float = 1.0,
-                             weight_learning: float = 1.0, weight_materials: float = 1.0, max_coverage: float = 0.5,
-                             top_n: int = 10) -> dict:
+def plan_sustainability_rollout(ctx: ToolContext, budget_ngn: float = 1.5e9, books_per_learner: float = 3,
+                                reuse_cycles: float = 3, cost_per_book_ngn: float = 1_500, top_n: int = 10,
+                                weight_dropout: float = 1.0, weight_pressure: float = 1.0, weight_volume: float = 1.0,
+                                weight_flood: float = 0.0) -> dict:
+    r = Rollout(budget_ngn=float(budget_ngn), books_per_learner=books_per_learner, reuse_cycles=reuse_cycles,
+                cost_per_book_ngn=cost_per_book_ngn, top_n=int(top_n), w_dropout=weight_dropout,
+                w_pressure=weight_pressure, w_volume=weight_volume, w_flood=weight_flood)
     try:
-        t, m = allocate(SustainInput(float(budget_ngn_million), weight_flood, weight_learning, weight_materials,
-                                     max_coverage))
+        t, m = rollout(r)
     except ValueError as e:
         raise ToolError(str(e)) from e
-    uplift = (m["priority_weighted_reach"] / m["priority_weighted_reach_proportional"] - 1
-              if m["priority_weighted_reach_proportional"] else None)
     return {
-        "ranking": _records(t.head(int(top_n)), ["unit_name", "priority", "c_climate", "c_learning", "c_materials",
-                                                 "high_risk_lgas_n", "lgas_n", "reading_total_pct", "kits",
-                                                 "learners_reached"]),
-        "inputs": _clean({"budget_ngn_million": budget_ngn_million, "weight_flood": weight_flood,
-                          "weight_learning": weight_learning, "weight_materials": weight_materials,
-                          "max_coverage": max_coverage}),
-        "metrics": _clean({**m, "targeting_gain_vs_proportional_pct": None if uplift is None else uplift * 100}),
-        "assumptions_used": [{"key": k, "value": PARAMS[k].value, "unit": PARAMS[k].unit, "status": PARAMS[k].status}
-                             for k in ("kit_cost", "kit_learners", "kit_reuse_years")],
-        "how_to_read": "c_climate = share of LGAs at high flood risk (NIHSA 2026); c_learning = share of children "
-                       "7-14 without foundational reading (MICS 2021); c_materials = share of JSS learners without a "
-                       "Basic Science textbook (UBEC 2022). priority = weighted mean. Kits fill highest-priority states "
-                       "first up to max_coverage. single_use_books_avoided = kits x learners per kit x (reuse years-1).",
+        "inputs": _clean(r.__dict__),
+        "ranking": _records(t.head(max(int(top_n), 10)), ["unit_name", "score", "pts_dropout", "pts_pressure",
+                                                          "pts_volume", "pts_flood", "pry_gpi", "jss_gpi",
+                                                          "learners_targeted", "learners_even"]),
+        "targeted_top_n": _clean(m["targeted"]), "spread_evenly": _clean(m["even"]),
+        "targeting_gain_pct": None if m["targeting_gain"] is None else round(m["targeting_gain"] * 100, 1),
+        "how_to_read": "score 0-100 = weighted mean of component scores; pts_* = points each component adds. "
+                       "learners_reached = first cycle; textbooks_not_printed = learners x books per learner x "
+                       "(reuse cycles - 1); cost_avoided_ngn and paper_avoided_tonnes follow from it. Costs in NAIRA "
+                       "(not millions). All rollout inputs are ASSUMPTIONS (no official textbook price or weight).",
     }
+
+
+def retention_risk_ranking(ctx: ToolContext, top_n: int = 10) -> dict:
+    s = load_units("state")
+    idx, comp = retention_risk(s)
+    t = s[["unit_name", "primary_completion_pct", "jss_completion_pct", "completion_drop_pp", "jss_oos_rate_pct",
+           "pry_gpi", "jss_gpi"]].copy()
+    t["retention_risk_0_100"] = idx * 100
+    for c in comp:
+        t[f"pct_{c}"] = comp[c]
+    t = t.sort_values("retention_risk_0_100", ascending=False).head(int(top_n))
+    return {"rows": _records(t, list(t.columns)), "components": RETENTION,
+            "national": {"primary_completion_pct": 73, "jss_completion_pct": 68, "senior_secondary_completion_pct": 54,
+                         "source": "MICS 2021 (UNICEF Education Fact Sheets 2023, p.8)"},
+            "scale": "retention_risk_0_100 runs from 0 (lowest risk) to 100 (highest risk)",
+            "how_to_read": "Index = mean percentile rank across the 37 states of the listed components. Completion "
+                           "rates are for different age cohorts, so the primary→JSS 'retention' is a PROXY."}
+
+
+def global_benchmark(ctx: ToolContext, country: str, peer_group: str = "Sub-Saharan Africa",
+                     indicators: list[str] | None = None) -> dict:
+    inds = indicators or ["lays", "no_formal_2020", "pri_ner", "pri_gpi", "sec_ner", "oos_female_share"]
+    try:
+        rows = [gl_benchmark(country, peer_group, i) for i in inds]
+    except KeyError as e:
+        raise ToolError(str(e)) from e
+    return {"benchmarks": [_clean(r) for r in rows], "source": "Provided Education Track datasets (OWID compilations "
+            "of UIS/World Bank data); peer membership from the World Bank country classification.",
+            "how_to_read": "quality: reported | sparse (latest year before 2015) | carried_forward (same value as the "
+                           "previous year) | missing (not in the provided file; never imputed)."}
 
 
 def explain_assumptions(ctx: ToolContext) -> dict:
@@ -407,7 +478,9 @@ _DISPATCH = {
     "run_scenario": run_scenario_tool,
     "compare_scenarios": compare_scenarios,
     "compare_to_baselines": compare_to_baselines,
-    "plan_sustainability_kits": plan_sustainability_kits,
+    "plan_sustainability_rollout": plan_sustainability_rollout,
+    "retention_risk_ranking": retention_risk_ranking,
+    "global_benchmark": global_benchmark,
     "explain_assumptions": explain_assumptions,
 }
 

@@ -88,6 +88,12 @@ def add_extended(out: pd.DataFrame) -> pd.DataFrame:
     e["flood_high_risk_lga_share"] = (e["high_risk_lgas_n"] / e["lgas_n"]).round(3)
     e["jss_basic_sci_books_per_learner"] = (e["jss_basic_sci_books"] / e["jss_enrol"]).round(3)
     e["jss_social_studies_books_per_learner"] = (e["jss_social_studies_books"] / e["jss_enrol"]).round(3)
+    # Composite indices (klasora/model/scores.py): percentile-based, documented components
+    from klasora.model.scores import add_derived, retention_risk, stress_score
+    d = add_derived(e)
+    e["gender_gap"] = d["gender_gap"].round(4)
+    e["retention_risk"] = retention_risk(e)[0].round(4)
+    e["stress_score"] = stress_score(e).round(4)
     return e
 
 
@@ -107,6 +113,7 @@ def write_jss_master(state: pd.DataFrame) -> pd.DataFrame:
         "access_score": state["access_score"], "access_score_source": state["access_score_source"],
         "access_score_vintage": "2022", "is_modelled": False,
         "learning_gap": state["learning_gap"], "jss_completion_pct": state["jss_completion_pct"],
+        "retention_risk": state["retention_risk"], "gender_gap": state["gender_gap"],
         "data_quality_flag": "",
     })
     j = validate_units(j)

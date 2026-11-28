@@ -240,3 +240,26 @@ All files are in `data/raw/manual/` and joined into `data/processed/state_master
 - **Derived:**
   - JSS-age out-of-school children = JSS rate × UBEC T1.3 population aged 12–14. This gives 3.98M; MICS publishes 3.917M.
   - Learning gap = 1 − reading share.
+
+---
+
+## 10. Datasets provided by the organisers (10Alytics Education track), added Sat 28 Nov 2026
+
+**Location and handling:** `data/raw/provided/`, unchanged, downloaded from the organisers' "Education Track" Google Drive folder. They are processed by `scripts/build_global_lens.py` into `data/processed/global_lens_*.csv`. Values are never imputed.
+
+| source_id | File | Content | Coverage | Known issues (handling) |
+|---|---|---|---|---|
+| PROVIDED_GENDER_EDU_GAP | gender_edu_gap.csv | Primary and secondary net enrolment by sex; tertiary gross enrolment by sex | 9,228 rows, 227 entities, 1820–2021 | Pre-1990 rows look modelled, so the **4,482 rows before 1990 are excluded**. Nigeria: primary 1999–2010 only (*sparse*), no secondary (*missing*). |
+| PROVIDED_OOS_CHILDREN | out_of_school_children.csv | Out-of-school children, adolescents and youth of primary and secondary age, male and female (number) | 2,580 rows, 192 entities, 1970–2019 | **Nigeria absent** (*missing*); the MICS 2021 figure is shown beside it, labelled external. |
+| PROVIDED_LAYS | learning_adjusted_years.csv | Learning-adjusted years of schooling | 637 rows, 185 entities, 2010–2020 | Nigeria 2018 = 2020 = 5.04, tagged *carried forward*. The same pattern holds for 20 countries, tagged by rule. |
+| PROVIDED_BASIC_EDU_SHARE | basic_edu_share.csv | Share of population with no or some formal education | 468 rows, 175 entities; countries have 2015 and 2020 | Two-point change only; no interpolation. |
+
+The files appear to be Our World in Data compilations of UNESCO UIS / World Bank series. Aggregate rows (for example "Sub-Saharan Africa (WB)", "Low-income countries") are used as provided, as peer benchmarks.
+
+### WB_CLASS: World Bank country classification (region, income group)
+- **API:** https://api.worldbank.org/v2/country?format=json&per_page=400. Accessed 28 Nov 2026.
+- **Files:**
+  - raw response: `data/raw/wb_class/countries.json`;
+  - table: `data/raw/manual/wb_country_classification.csv`. Labels are whitespace-stripped; the API pads some, for example "Sub-Saharan Africa ".
+- **Licence:** CC BY 4.0.
+- **Used for:** peer-group membership only: Sub-Saharan Africa, Low income, Lower middle income.
