@@ -1,0 +1,32 @@
+# Secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+*.egg-info/
+
+# Large raw data (fetched by scripts/fetch_data.py; see data/README.md)
+data/raw/**/*.tif
+data/raw/**/*.tiff
+data/raw/**/*.zip
+data/raw/**/*.shp
+data/raw/**/*.shx
+data/raw/**/*.dbf
+data/raw/**/*.gpkg
+data/raw/**/*.large.*
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Video sources (only the compressed submission file is committed)
+docs/demo/raw/

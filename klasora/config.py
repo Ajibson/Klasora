@@ -1,0 +1,112 @@
+"""Single source of truth for every model parameter.
+
+Each parameter carries a status so the UI and docs can label it honestly:
+  SOURCED      value taken from a cited source (source_id points into data/SOURCES.md)
+  TO_VERIFY    believed correct, citation still being checked; shown with a warning
+  ASSUMPTION   a modelling choice by the team, not a fact; user-editable
+  PLACEHOLDER  temporary value so the code runs; must be replaced or removed before submission
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field, replace
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+DATA_DIR = ROOT / "data"
+PROCESSED_DIR = DATA_DIR / "processed"
+SYNTHETIC_DIR = DATA_DIR / "synthetic"
+FIXTURES_DIR = DATA_DIR / "fixtures"
+DEMO_CACHE_DIR = DATA_DIR / "demo_cache"
+
+STATUSES = ("SOURCED", "TO_VERIFY", "ASSUMPTION", "PLACEHOLDER")
+
+
+@dataclass(frozen=True)
+class Param:
+    key: str
+    label: str
+    value: float
+    unit: str
+    status: str
+    low: float | None = None
+    high: float | None = None
+    source_id: str | None = None
+    note: str = ""
+
+    def __post_init__(self) -> None:
+        if self.status not in STATUSES:
+            raise ValueError(f"{self.key}: unknown status {self.status}")
+        if self.status == "SOURCED" and not self.source_id:
+            raise ValueError(f"{self.key}: SOURCED params need a source_id")
+
+
+# --- Parameters -------------------------------------------------------------
+# Cost values are PLACEHOLDERS until the data track finds citable figures.
+# They exist only so the optimiser can run on fixtures; the UI flags them.
+_PARAMS = [
+    Param("target_ltr", "Target learners per teacher (primary)", 35, "learners/teacher",
+          "TO_VERIFY", low=30, high=40,
+          note="National Policy on Education primary norm, believed 35:1; citation pending."),
+    Param("target_lcr", "Target learners per classroom (primary)", 40, "learners/classroom",
+          "PLACEHOLDER", low=35, high=50, note="Awaiting policy norm citation."),
+    Param("uptake", "Enrolment uptake per place created", 0.7, "share",
+          "ASSUMPTION", low=0.5, high=0.9,
+          note="Share of new places in high-OOS areas that are actually filled. Team assumption; varied in sensitivity analysis."),
+    Param("horizon_years", "Planning horizon", 3, "years", "ASSUMPTION", low=1, high=5,
+          note="Years of teacher salary counted against the budget."),
+    Param("cost_classroom", "Cost per classroom built", 1.0, "NGN million",
+          "PLACEHOLDER", note="Unit cost not yet sourced."),
+    Param("cost_teacher_year", "Annual cost per new teacher", 1.0, "NGN million/year",
+          "PLACEHOLDER", note="Salary cost not yet sourced."),
+    Param("cost_redeploy", "One-off cost per teacher redeployed", 0.1, "NGN million",
+          "PLACEHOLDER", note="Relocation/incentive cost not yet sourced."),
+    Param("max_redeploy_share", "Max share of surplus teachers that can move", 0.3, "share",
+          "ASSUMPTION", low=0.1, high=0.5),
+    Param("equity_weight", "Equity weight toward low-access areas (λ)", 0.0, "weight",
+          "ASSUMPTION", low=0.0, high=2.0, note="Policy choice, not data."),
+    Param("quality_weight", "Quality weight: relieving overcrowding (μ)", 0.5, "weight",
+          "ASSUMPTION", low=0.0, high=1.0, note="Policy choice, not data."),
+]
+
+PARAMS: dict[str, Param] = {p.key: p for p in _PARAMS}
+
+
+def param(key: str) -> float:
+    return PARAMS[key].value
+
+
+def with_overrides(overrides: dict[str, float] | None) -> dict[str, Param]:
+    """Return a copy of PARAMS with user overrides applied (overridden values become ASSUMPTION)."""
+    out = dict(PARAMS)
+    for k, v in (overrides or {}).items():
+        if k not in out:
+            raise KeyError(f"Unknown parameter: {k}")
+        out[k] = replace(out[k], value=float(v), status="ASSUMPTION",
+                         note=f"User override (default {PARAMS[k].value}).")
+    return out
+
+
+# --- Scenario presets ---------------------------------------------------------
+@dataclass(frozen=True)
+class Preset:
+    key: str
+    label: str
+    max_classrooms: int | None
+    max_new_teachers: int | None
+    description: str
+    source_ids: tuple[str, ...] = field(default_factory=tuple)
+
+
+PRESETS = {
+    "hope_edu_classrooms_only": Preset(
+        "hope_edu_classrooms_only", "Hope-Edu: 13,000 classrooms, no new teachers",
+        13_000, 0,
+        "Classroom target alone. Shows that buildings without teachers reach few children.",
+        ("TO_VERIFY:hope_edu",)),
+    "hope_edu_staffed": Preset(
+        "hope_edu_staffed", "Hope-Edu classrooms + teachers to staff them",
+        13_000, 194_876,
+        "13,000 classrooms with new-teacher cap equal to the UBEC primary teacher shortage.",
+        ("TO_VERIFY:hope_edu", "TO_VERIFY:ubec_npa_2022")),
+}

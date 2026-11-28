@@ -1,0 +1,28 @@
+"""Loaders for processed unit tables."""
+
+from __future__ import annotations
+
+from functools import lru_cache
+
+import pandas as pd
+
+from klasora.config import FIXTURES_DIR, PROCESSED_DIR
+from klasora.schema import validate_units
+
+DATASETS = {
+    "state": PROCESSED_DIR / "state_master.csv",
+    "lga": PROCESSED_DIR / "lga_master.csv",
+    "fixture": FIXTURES_DIR / "units_fixture.csv",
+}
+
+
+def available_levels() -> list[str]:
+    return [k for k, p in DATASETS.items() if p.exists() and k != "fixture"]
+
+
+@lru_cache(maxsize=4)
+def load_units(level: str = "state") -> pd.DataFrame:
+    path = DATASETS[level]
+    if not path.exists():
+        raise FileNotFoundError(f"No processed table for level '{level}' at {path}")
+    return validate_units(pd.read_csv(path))

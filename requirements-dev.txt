@@ -1,0 +1,9 @@
+# Data pipeline, notebooks and tests (not needed to run the app)
+-r requirements.txt
+pytest>=8
+jupyter>=1.0
+matplotlib>=3.8
+geopandas>=1.0
+shapely>=2.0
+pdfplumber>=0.11
+openpyxl>=3.1
