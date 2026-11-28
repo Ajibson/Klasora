@@ -10,7 +10,7 @@ from components import common  # noqa: E402,F401
 from components.agent_mode import MAX_LIVE_CALLS, export_key_to_env, resolve_mode  # noqa: E402
 from components.common import current_level  # noqa: E402
 from components.maps import choropleth  # noqa: E402
-from components.ui import chip, grid, icon, kpi, modelled_chip, num, page_header, ratio, verified_chip  # noqa: E402
+from components.ui import chip, compact, grid, icon, kpi, modelled_chip, num, page_header, ratio, verified_chip  # noqa: E402
 
 from klasora.agent.loop import AgentUnavailable, run_agent  # noqa: E402
 from klasora.agent.replay import load_cache, match_question, replay  # noqa: E402
@@ -187,8 +187,11 @@ div[data-testid="stColumn"]:has(.k-live-anchor) {
         st.plotly_chart(choropleth(d, "places_show", res.inputs.level, "Places for out-of-school children", height=360, amount=True,
                                    hover_cols={"add": "Klasora adds"}), width="stretch",
                         config={"displayModeBar": False})
-        grid([kpi("Places for out-of-school children", num(m["places_created"]), "school", small=True, glow=True),
-              kpi("Learners per teacher", f"{m['ltr_before']:.1f} → {m['ltr_after']:.1f}", "groups", small=True)],
-             cols=2)
+        # auto-fit: two tiles side by side when there is room, stacked when the column is narrow
+        st.html('<div class="k-grid" style="grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));">'
+                + kpi("Places for out-of-school children", compact(m["places_created"]), "school", small=True,
+                      glow=True, note=f"{num(m['places_created'])} exactly")
+                + kpi("Learners per teacher", f"{m['ltr_before']:.1f} → {m['ltr_after']:.1f}", "groups",
+                      small=True, note="before → after") + "</div>")
         st.caption(f"Scenario `{res.scenario_id}` · {num(m['new_classrooms'])} classrooms · "
                    f"{num(m['new_teachers'])} teachers · {num(m['teachers_redeployed'])} redeployed")

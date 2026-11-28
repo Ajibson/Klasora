@@ -78,7 +78,8 @@ def inject_css() -> None:
              margin:0 0 10px 0; padding:0; display:flex; justify-content:space-between; align-items:center; }}
 .k-kpi .k-val {{ font-family:'JetBrains Mono',monospace; font-variant-numeric: tabular-nums; font-size: 40px;
                  line-height: 46px; font-weight: 600; letter-spacing:-.75px; color: var(--k-ink); }}
-.k-kpi .k-val.sm {{ font-size: 30px; line-height: 36px; }}
+.k-kpi .k-val.sm {{ font-size: clamp(20px, 2vw, 30px); line-height: 1.2; }}
+.k-kpi {{ min-width: 0; }}
 .k-kpi .k-note {{ color: var(--k-muted); font-size: 13.5px; margin-top: 6px; min-height: 18px; }}
 .k-kpi .k-foot {{ margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--k-line); display:flex; gap:6px; flex-wrap:wrap; }}
 .k-delta-up {{ color: var(--k-teal); }} .k-delta-down {{ color: var(--k-coral); }}
