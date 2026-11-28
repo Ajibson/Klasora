@@ -21,9 +21,9 @@ def test_every_tool_runs_on_fixture():
     c = execute_tool("compare_scenarios", {"scenario_ids": [a["scenario_id"], b["scenario_id"]]}, CTX)
     assert len(c["scenarios"]) == 2
     d = execute_tool("compare_to_baselines", {"scenario_id": a["scenario_id"]}, CTX)
-    assert len(d["comparison"]) == 3
+    assert len(d["comparison"]) == 4
     e = execute_tool("explain_assumptions", {}, CTX)
-    assert any(p["status"] == "PLACEHOLDER" for p in e["parameters"])
+    assert {p["status"] for p in e["parameters"]} <= {"SOURCED", "TO_VERIFY", "ASSUMPTION"}
     json.dumps([s, p, a, c, d, e])  # all JSON-serialisable
     assert {t["name"] for t in TOOL_DEFINITIONS} == {"get_gap_summary", "get_unit_profile", "run_scenario",
                                                      "compare_scenarios", "compare_to_baselines", "explain_assumptions"}

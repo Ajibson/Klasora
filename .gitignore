@@ -14,14 +14,10 @@ venv/
 *.egg-info/
 
 # Large raw data (fetched by scripts/fetch_data.py; see data/README.md)
-data/raw/**/*.tif
-data/raw/**/*.tiff
-data/raw/**/*.zip
-data/raw/**/*.shp
-data/raw/**/*.shx
-data/raw/**/*.dbf
-data/raw/**/*.gpkg
-data/raw/**/*.large.*
+# Everything under data/raw is re-downloadable except our hand transcriptions and small metadata.
+data/raw/*
+!data/raw/manual/
+!data/raw/README.md
 
 # OS / editor
 .DS_Store

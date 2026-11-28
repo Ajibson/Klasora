@@ -1,0 +1,47 @@
+{
+  "states": 37,
+  "sum_matches_printed_national": {
+    "learners": true,
+    "teachers": true,
+    "classrooms": true,
+    "primary_age_pop": true
+  },
+  "national_learners_per_teacher": 48.66,
+  "national_learners_per_classroom": 59.51,
+  "oos_total_derived": 8778483,
+  "oos_mics_published_national": 8978000,
+  "oos_ratio_derived_to_published": 0.978,
+  "teacher_shortage_national_net_at_35": 194876,
+  "teacher_shortage_ubec_quoted": 194876,
+  "teacher_deficit_sum_of_state_deficits_at_35": 251587,
+  "teacher_surplus_sum_of_state_surpluses_at_35": 56711,
+  "states_with_teacher_surplus_at_35": [
+    "Abia",
+    "Anambra",
+    "Bayelsa",
+    "Benue",
+    "Cross River",
+    "Delta",
+    "Ebonyi",
+    "Ekiti",
+    "Enugu",
+    "FCT",
+    "Kogi",
+    "Kwara",
+    "Nasarawa",
+    "Niger",
+    "Ogun",
+    "Osun",
+    "Plateau",
+    "Taraba"
+  ],
+  "data_quality_flags": [
+    "Akwa Ibom",
+    "Imo",
+    "Kaduna",
+    "Kano",
+    "Katsina",
+    "Oyo",
+    "Taraba"
+  ]
+}

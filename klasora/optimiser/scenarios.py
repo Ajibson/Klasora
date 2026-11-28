@@ -110,7 +110,9 @@ def baseline_comparison(res: ScenarioResult, units: pd.DataFrame | None = None) 
     T = int(res.metrics["new_teachers"])
     C = int(res.metrics["new_classrooms"])
     rows = [{"strategy": "Klasora (optimised)", **_summ(res.metrics)}]
+    zeros = [0.0] * len(gaps)
     for name, (t, c) in {
+        "No new resources (existing spare capacity only)": (zeros, zeros),
         "Proportional to population": baselines.proportional(gaps, T, C),
         "Greedy: biggest need first": baselines.greedy_need(gaps, T, C, pv["target_ltr"], pv["target_lcr"]),
     }.items():
