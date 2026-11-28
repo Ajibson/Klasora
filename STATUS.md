@@ -14,7 +14,9 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay |
 | M4b Demo cache recording | ✅ done (Sat 12:25) | 6 sessions (5 state, 1 LGA) recorded with claude-sonnet-5-5; all replay fresh with zero ungrounded numbers (tested) |
 | LGA layer (gate Sat 15:00) | ✅ GO (Sat 12:05) | 774 LGAs modelled from state totals (data/synthetic/), totals preserved exactly; redeploy solves in 0.6s with 5,917 within-state pairs |
-| M5 Impact + compare | ⏳ | |
+| M5a Compare page | ✅ done (Sat 12:35) | 2–3 scenarios side by side with deltas vs option A |
+| Notebooks 01–05 | ✅ done (Sat 12:45) | Executed with outputs; weighted-impact advantage positive in all 18 sensitivity runs |
+| M5b Impact assessment + project docs | ⏳ next | |
 | M6 Hardening + docs | ⏳ | |
 | M7 Deck + video | ⏳ | |
 
@@ -37,6 +39,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 
 ## Links
 - Repo: https://github.com/Ajibson/Klasora (public)
+- App: https://klasora-n7fgddtnoc6ncfpxfaat7k.streamlit.app/ (**currently private: set Sharing to public**)
 
 ## Manual data fetches (optional improvements, see data/SOURCES.md §6)
 1. MICS 2021 Survey Findings Report (state OOS rates to 1 decimal)
