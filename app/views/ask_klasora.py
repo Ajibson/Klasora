@@ -112,6 +112,17 @@ with chat_col:
         st.rerun()
 
 with live_col:
+    # Keep this panel fixed in view while the conversation column scrolls (sticky column; scoped by the marker).
+    st.html("""<span class="k-live-anchor"></span><style>
+div[data-testid="stHorizontalBlock"]:has(.k-live-anchor) { align-items: flex-start; }
+div[data-testid="stColumn"]:has(.k-live-anchor) {
+  position: sticky; top: 4.2rem; align-self: flex-start; z-index: 2;
+  max-height: calc(100vh - 5.5rem); overflow-y: auto; overscroll-behavior: contain;
+}
+@media (max-width: 640px) {  /* stacked columns on phones: no sticky */
+  div[data-testid="stColumn"]:has(.k-live-anchor) { position: static; max-height: none; overflow: visible; }
+}
+</style>""")
     st.markdown("#### Live allocation results")
     last = next((c for t in reversed(state["turns"]) for c in reversed(t.tool_calls)
                  if c.name == "run_scenario" and not c.is_error), None)
