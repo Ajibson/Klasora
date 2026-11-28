@@ -47,6 +47,9 @@ borderColor = "#C7C4D7"
 
 [server]
 headless = true
+# Also watch the analysis package (outside app/): Streamlit Cloud hot-reloads on each push without restarting,
+# and without this the klasora package would keep running the previous version of the code.
+folderWatchList = ["klasora"]
 
 [browser]
 gatherUsageStats = false
