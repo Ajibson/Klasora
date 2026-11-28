@@ -28,5 +28,3 @@ data/raw/*
 # Video sources (only the compressed submission file is committed)
 docs/demo/raw/
 
-# Design export archive (the extracted folder is committed)
-stitch_klasora_education_decision_support.zip

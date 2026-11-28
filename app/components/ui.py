@@ -1,6 +1,6 @@
 """Klasora UI kit: "Dawn Civic-Tech" design system rendered in Streamlit.
 
-Tokens come from stitch_klasora_education_decision_support/klasora_design_system.md. Custom HTML is used only for
+Tokens come from design/stitch/klasora_design_system.md. Custom HTML is used only for
 presentation (KPI tiles, chips, cards); every number passed in comes from the klasora package.
 """
 
