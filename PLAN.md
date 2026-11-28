@@ -1,7 +1,7 @@
 # Klasora: Build Plan (v2, awaiting approval)
 
 *Where every classroom finds its light.*
-**Team Future Imagined** · 10Alytics Global Hackathon 2026 · SDG 12 · Education track
+**Team Future Imagined** · 10Analytics Global Hackathon 2026 · SDG 12 · Education track
 Hard deadline: **Sun 29 Nov 2026, 22:00 WAT** (portal auto-locks). Code freeze Sun 18:00. Submit by Sun 20:00.
 
 ---

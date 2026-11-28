@@ -39,7 +39,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 
 ## Links
 - Repo: https://github.com/Ajibson/Klasora (public)
-- App: https://klasora-n7fgddtnoc6ncfpxfaat7k.streamlit.app/ (**currently private: set Sharing to public**)
+- App: https://klasora-n7fgddtnoc6ncfpxfaat7k.streamlit.app/ (public)
 
 ## Manual data fetches (optional improvements, see data/SOURCES.md §6)
 1. MICS 2021 Survey Findings Report (state OOS rates to 1 decimal)

@@ -42,4 +42,4 @@ with left2:
 with right2:
     st.page_link("pages/6_Methodology_and_Data.py", label="Methodology, assumptions and data sources", icon="📐")
 
-st.caption("10Alytics Global Hackathon 2026 · SDG 12 Responsible Consumption and Production · Team Future Imagined")
+st.caption("10Analytics Global Hackathon 2026 · SDG 12 Responsible Consumption and Production · Team Future Imagined")

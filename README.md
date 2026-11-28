@@ -2,7 +2,7 @@
 
 *Where every classroom finds its light.*
 
-**Team Future Imagined** · 10Alytics Global Hackathon 2026 · SDG 12 (Responsible Consumption and Production) · Education track
+**Team Future Imagined** · 10Analytics Global Hackathon 2026 · SDG 12 (Responsible Consumption and Production) · Education track
 
 Klasora is a decision-support tool for Nigerian education planners. It finds where out-of-school children are and where public primary teachers and classrooms are scarce or idle. It then recommends where to deploy new teachers and classrooms, and where to redeploy existing ones, to reach the most children per naira. Officials can ask questions in plain English. An AI agent answers by calling a deterministic optimiser and shows every step of its working.
 

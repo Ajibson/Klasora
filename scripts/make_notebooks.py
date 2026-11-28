@@ -51,7 +51,7 @@ NOTEBOOKS["01_data_cleaning.ipynb"] = [
     md("""
 # 01 · Data cleaning and the processed tables
 
-**Klasora** · Team Future Imagined · 10Alytics Global Hackathon 2026
+**Klasora** · Team Future Imagined · 10Analytics Global Hackathon 2026
 
 This notebook rebuilds the two tables the app uses and shows every integrity check.
 
