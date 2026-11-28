@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 40" role="img" aria-label="Klasora">
+  <defs>
+    <linearGradient id="dawn" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#4338CA"/>
+      <stop offset="0.55" stop-color="#F5B544"/>
+      <stop offset="1" stop-color="#FCBB49"/>
+    </linearGradient>
+  </defs>
+  <!-- window frame -->
+  <rect x="3" y="5" width="30" height="30" rx="7" fill="none" stroke="url(#dawn)" stroke-width="2.2"/>
+  <!-- rising sun on the horizon -->
+  <path d="M10 27 a8 8 0 0 1 16 0 z" fill="url(#dawn)"/>
+  <line x1="7" y1="27" x2="29" y2="27" stroke="#F5B544" stroke-width="1.6" stroke-linecap="round"/>
+  <!-- rays (compass points) -->
+  <g stroke="#F5B544" stroke-width="1.5" stroke-linecap="round">
+    <line x1="18" y1="10" x2="18" y2="14"/>
+    <line x1="10.5" y1="13.5" x2="12.8" y2="16"/>
+    <line x1="25.5" y1="13.5" x2="23.2" y2="16"/>
+  </g>
+  <text x="42" y="27" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="19" font-weight="700"
+        fill="#F5B544" letter-spacing="-0.3">Klasora</text>
+</svg>

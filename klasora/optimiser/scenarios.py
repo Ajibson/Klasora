@@ -26,9 +26,17 @@ class ScenarioInput:
     redeploy: bool = False
     commit_classrooms: bool = False  # build exactly max_classrooms (policy commitment); optimiser picks where
     overrides: dict = field(default_factory=dict)
+    state: str | None = None  # optional scope: only units in this state (e.g. one state's LGAs)
+
+    def as_dict(self) -> dict:
+        """Inputs as a dict; `state` is omitted when unset so IDs of national scenarios stay stable."""
+        d = asdict(self)
+        if d.get("state") is None:
+            d.pop("state", None)
+        return d
 
     def scenario_id(self) -> str:
-        blob = json.dumps(asdict(self), sort_keys=True, default=str)
+        blob = json.dumps(self.as_dict(), sort_keys=True, default=str)
         return "sc_" + hashlib.sha256(blob.encode()).hexdigest()[:10]
 
 
@@ -52,6 +60,16 @@ class ScenarioResult:
 _REGISTRY: dict[str, ScenarioResult] = {}
 
 
+def scoped_units(inp: ScenarioInput) -> pd.DataFrame:
+    """Units for a scenario: the whole level, or only one state's units when `inp.state` is set."""
+    units = load_units(inp.level)
+    if inp.state:
+        units = units[units["state_name"] == inp.state]
+        if units.empty:
+            raise ValueError(f"No units for state '{inp.state}' at level '{inp.level}'.")
+    return units
+
+
 def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> ScenarioResult:
     sid = inp.scenario_id()
     if units is None and sid in _REGISTRY:
@@ -59,7 +77,7 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
 
     params = with_overrides(inp.overrides)
     pv = {k: v.value for k, v in params.items()}
-    units = load_units(inp.level) if units is None else units
+    units = scoped_units(inp) if units is None else units
     gaps = compute_gaps(units, params)
     notes: list[str] = []
 
@@ -105,7 +123,7 @@ def get_scenario(scenario_id: str) -> ScenarioResult:
 def baseline_comparison(res: ScenarioResult, units: pd.DataFrame | None = None) -> pd.DataFrame:
     """Score Klasora against naive strategies given the same totals of new teachers and classrooms."""
     pv = {k: v.value for k, v in res.params.items()}
-    units = load_units(res.inputs.level) if units is None else units
+    units = scoped_units(res.inputs) if units is None else units
     gaps = compute_gaps(units, res.params)
     T = int(res.metrics["new_teachers"])
     C = int(res.metrics["new_classrooms"])

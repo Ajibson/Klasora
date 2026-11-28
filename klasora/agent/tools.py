@@ -232,7 +232,7 @@ def _scenario_payload(res, top_n: int) -> dict:
     top = top.sort_values("impact", ascending=False).head(top_n)
     return {
         "scenario_id": res.scenario_id,
-        "inputs": _clean({k: v for k, v in res.inputs.__dict__.items()}),
+        "inputs": _clean(res.inputs.as_dict()),
         "metrics": _clean(res.metrics),
         "top_allocations": _records(top, ["unit_id", "unit_name", "state_name", "new_teachers", "new_classrooms",
                                           "net_redeployed", "places", "learners_to_target", "ltr_before",

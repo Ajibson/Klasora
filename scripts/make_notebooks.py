@@ -91,7 +91,7 @@ print("States with enrolment above their 6-11 population:", checks["data_quality
               ROOT / "data/raw/grid3_nga_education_facilities/Nigeria_Schools_points.csv"]
 if all(p.exists() for p in raw_needed):
     import build_lga
-    lga, _geo, lga_checks = build_lga.build()
+    lga, _geo, lga_checks, _schools = build_lga.build()
     print("rebuilt from raw files")
 else:
     lga = load_units("lga")

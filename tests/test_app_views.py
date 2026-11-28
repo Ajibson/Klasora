@@ -1,0 +1,61 @@
+"""Headless tests for the redesigned app: every screen renders at both levels; key interactions work."""
+
+from pathlib import Path
+
+import pytest
+from streamlit.testing.v1 import AppTest
+
+APP = Path(__file__).resolve().parent.parent / "app"
+VIEWS = ["command_centre.py", "scenario_planner.py", "state_drilldown.py", "ask_klasora.py", "impact_method.py"]
+
+
+def _run(view: str, level: str = "state", **state) -> AppTest:
+    at = AppTest.from_file(str(APP / "views" / view), default_timeout=120)
+    at.session_state["level"] = level
+    for k, v in state.items():
+        at.session_state[k] = v
+    return at.run()
+
+
+@pytest.fixture(autouse=True)
+def offline(monkeypatch):
+    monkeypatch.setenv("KLASORA_MODE", "offline")
+
+
+def test_router_renders():
+    at = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=120).run()
+    assert not at.exception, [e.value for e in at.exception]
+
+
+@pytest.mark.parametrize("level", ["state", "lga"])
+@pytest.mark.parametrize("view", VIEWS)
+def test_view_renders(view, level):
+    at = _run(view, level)
+    assert not at.exception, [e.value for e in at.exception]
+
+
+@pytest.mark.parametrize("state_name", ["Kano", "Lagos", "FCT", "Imo", "Bayelsa"])
+def test_drilldown_states(state_name):
+    at = _run("state_drilldown.py", focus_state=state_name)
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.selectbox[0].value == state_name
+
+
+def test_planner_preset_and_save_to_compare():
+    at = _run("scenario_planner.py")
+    hope = next(b for b in at.button if b.label.startswith("Hope-Edu"))
+    hope.click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.session_state["sp_classrooms"] == 13_000 and at.session_state["sp_teachers"] == 0
+    assert at.session_state["sp_commit"] is True
+    save = next(b for b in at.button if b.label == "Save to compare")
+    save.click().run()
+    assert len(at.session_state["saved_scenarios"]) == 1
+
+
+def test_ask_replays_a_suggested_question():
+    at = _run("ask_klasora.py")
+    at.button(key="ask_q_q1").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert len(at.session_state["chat"]["turns"]) == 1
+    assert at.session_state["chat"]["turns"][0].unmatched_numbers == []

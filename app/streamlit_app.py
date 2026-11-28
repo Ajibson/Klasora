@@ -1,45 +1,46 @@
-"""Klasora: Streamlit entry point (overview page)."""
+"""Klasora: Streamlit entry point and router (navigation, sidebar, theme)."""
 
-import streamlit as st
-from components.common import fmt_int, page
+import sys
+from pathlib import Path
 
-from klasora.config import PARAMS
-from klasora.data import load_units
-from klasora.model.gaps import compute_gaps, national_summary
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-level = page("Klasora")
+import streamlit as st  # noqa: E402
+from components import common  # noqa: E402,F401  (sets import paths)
+from components.common import LEVEL_LABELS  # noqa: E402
+from components.ui import STATIC, chip, inject_css  # noqa: E402
 
-st.markdown(
-    "#### Where should the next teachers and classrooms go to reach the most out-of-school children?\n"
-    "Klasora finds where out-of-school children are and where teachers and classrooms are scarce or idle. "
-    "It then recommends where new teachers and classrooms should go, and where existing teachers can be moved, "
-    "for the most impact per naira."
-)
+from klasora.data import available_levels  # noqa: E402
 
-gaps = compute_gaps(load_units(level), PARAMS)
-s = national_summary(gaps)
+st.set_page_config(page_title="Klasora", page_icon=str(STATIC / "klasora-icon.svg"), layout="wide",
+                   initial_sidebar_state="expanded")
+st.logo(str(STATIC / "klasora-mark.svg"), size="large", icon_image=str(STATIC / "klasora-icon.svg"))
+inject_css()
 
-c1, c2, c3, c4 = st.columns(4)
-c1.metric("Out-of-school children (primary age)", fmt_int(s["oos"]))
-c2.metric("Learners per teacher", f"{s['ltr']:.1f}", help=f"Target {PARAMS['target_ltr'].value:.0f}")
-c3.metric("Teachers short of target ratio", fmt_int(s["overcrowding_teacher_gap"]),
-          help="Teachers needed to bring current learners to the target ratio, summed across units with a gap.")
-c4.metric("Surplus teachers (idle capacity)", fmt_int(s["teacher_surplus"]),
-          help="Teachers above what current learners need at the target ratio, in units with a surplus.")
+VIEWS = Path(__file__).resolve().parent / "views"
+pages = {
+    "Plan": [
+        st.Page(VIEWS / "command_centre.py", title="Command Centre", icon=":material/dashboard:", default=True),
+        st.Page(VIEWS / "scenario_planner.py", title="Scenario Planner", icon=":material/tune:"),
+        st.Page(VIEWS / "state_drilldown.py", title="State drill-down", icon=":material/travel_explore:"),
+        st.Page(VIEWS / "ask_klasora.py", title="Ask Klasora", icon=":material/auto_awesome:"),
+    ],
+    "Evidence": [
+        st.Page(VIEWS / "impact_method.py", title="Impact & Method", icon=":material/verified_user:"),
+    ],
+}
+nav = st.navigation(pages)
 
-st.divider()
-left, right = st.columns(2)
-with left:
-    st.markdown("**🧮 Scenario Builder**: set a budget and policy limits; see where resources go and what they achieve.")
-    st.page_link("pages/2_Scenario_Builder.py", label="Open Scenario Builder", icon="🧮")
-with right:
-    st.markdown("**💬 Ask Klasora**: ask in plain English; the AI agent runs the optimiser and shows its working.")
-    st.page_link("pages/4_Ask_Klasora.py", label="Ask Klasora", icon="💬")
-left2, right2 = st.columns(2)
-with left2:
-    st.page_link("pages/1_Map_and_Gaps.py", label="Map of the gaps", icon="🗺️")
-    st.page_link("pages/3_Compare.py", label="Compare scenarios side by side", icon="⚖️")
-with right2:
-    st.page_link("pages/6_Methodology_and_Data.py", label="Methodology, assumptions and data sources", icon="📐")
+with st.sidebar:
+    st.html('<div class="k-brand-tag">UBEC · SUBEB decision support</div>')
+    levels = available_levels()
+    if "lga" in levels:
+        st.radio("Geography", levels, format_func=lambda k: LEVEL_LABELS.get(k, k), key="level",
+                 help="State figures are published (UBEC 2022). LGA figures are modelled by downscaling state totals.")
+    st.html(f'<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">'
+            f'{chip("Data vintage: 2022", icon_name="calendar_month")}'
+            f'{chip("Public primary schools", icon_name="school")}</div>')
+    st.caption("*Where every classroom finds its light.*  \n10Analytics Global Hackathon 2026 · SDG 12 · "
+               "Team Future Imagined")
 
-st.caption("10Analytics Global Hackathon 2026 · SDG 12 Responsible Consumption and Production · Team Future Imagined")
+nav.run()

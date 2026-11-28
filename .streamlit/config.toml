@@ -1,9 +1,49 @@
+# Klasora · "Dawn Civic-Tech" design system (stitch_klasora_education_decision_support/klasora_design_system.md)
+# Dark "pre-dawn navy" is the default; light "warm paper" is available from the app's Settings → Theme.
+
 [theme]
-primaryColor = "#E8A33D"
-backgroundColor = "#FFFDF8"
-secondaryBackgroundColor = "#F3EEE3"
-textColor = "#1F2A37"
-font = "sans serif"
+base = "dark"
+font = "Inter:https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap, sans-serif"
+headingFont = "Plus Jakarta Sans:https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700&display=swap, sans-serif"
+codeFont = "JetBrains Mono:https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;600;700&display=swap, monospace"
+baseFontSize = 16
+baseRadius = "0.75rem"
+buttonRadius = "0.5rem"
+showWidgetBorder = true
+
+[theme.dark]
+primaryColor = "#F5B544"
+backgroundColor = "#0B1220"
+secondaryBackgroundColor = "#162138"
+textColor = "#D9E2FD"
+borderColor = "#303D57"
+linkColor = "#C3C0FF"
+codeBackgroundColor = "#111B2E"
+dataframeHeaderBackgroundColor = "#111B2E"
+chartCategoricalColors = ["#F5B544", "#4CBCAF", "#C3C0FF", "#E05252", "#E8C589"]
+chartSequentialColors = ["#0D9488", "#4CBCAF", "#E8C589", "#F5B544", "#E05252"]
+
+[theme.dark.sidebar]
+backgroundColor = "#111B2E"
+secondaryBackgroundColor = "#162138"
+borderColor = "#303D57"
+
+[theme.light]
+primaryColor = "#4338CA"
+backgroundColor = "#FAF7F2"
+secondaryBackgroundColor = "#EFEAE0"
+textColor = "#111B2E"
+borderColor = "#C7C4D7"
+linkColor = "#2A14B4"
+codeBackgroundColor = "#F5F1EA"
+dataframeHeaderBackgroundColor = "#F5F1EA"
+chartCategoricalColors = ["#4338CA", "#0D9488", "#BF8612", "#AF2E32", "#7C5800"]
+chartSequentialColors = ["#0D9488", "#4CBCAF", "#E8C589", "#F5B544", "#E05252"]
+
+[theme.light.sidebar]
+backgroundColor = "#F5F1EA"
+secondaryBackgroundColor = "#EFEAE0"
+borderColor = "#C7C4D7"
 
 [server]
 headless = true

@@ -42,6 +42,7 @@ STATE = ROOT / "data" / "processed" / "state_master.csv"
 OUT = ROOT / "data" / "synthetic" / "synthetic_lga_master.csv"
 GEO_OUT = ROOT / "data" / "processed" / "geo" / "lgas.geojson"
 CHECKS = ROOT / "data" / "synthetic" / "synthetic_lga_checks.json"
+SCHOOLS_OUT = ROOT / "data" / "processed" / "geo" / "public_primary_schools.csv"
 
 NAME_FIX = {"Federal Capital Territory": "FCT"}
 SIMPLIFY_DEG = 0.01  # ~1 km; keeps the map file small
@@ -150,14 +151,21 @@ def build():
 
     geo = lga[["adm2_pcode", "adm2_name", "state", "geometry"]].copy()
     geo["geometry"] = geo.geometry.simplify(SIMPLIFY_DEG, preserve_topology=True)
-    return out, geo, checks
+
+    pts_out = joined.dropna(subset=["adm2_pcode"]).merge(lga[["adm2_pcode", "state"]], on="adm2_pcode")
+    pts_out = pd.DataFrame({"lon": pts_out["longitude"].round(4), "lat": pts_out["latitude"].round(4),
+                            "adm2_pcode": pts_out["adm2_pcode"], "state": pts_out["state"]})
+    return out, geo, checks, pts_out
 
 
 if __name__ == "__main__":
-    df, geo, checks = build()
+    df, geo, checks, schools = build()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT, index=False)
+    schools.to_csv(SCHOOLS_OUT, index=False)  # GRID3 public primary points (CC BY), for the drill-down map
     geo.to_file(GEO_OUT, driver="GeoJSON", COORDINATE_PRECISION=4)
+    import rewind_geojson  # d3/Plotly need clockwise exterior rings
+    rewind_geojson.main([str(GEO_OUT)])
     CHECKS.write_text(json.dumps(checks, indent=2))
     print(f"wrote {OUT} ({len(df)} rows), {GEO_OUT} ({GEO_OUT.stat().st_size / 1e6:.1f} MB)")
     print(json.dumps(checks, indent=2))

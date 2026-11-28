@@ -1,0 +1,193 @@
+import math
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+import pandas as pd  # noqa: E402
+import streamlit as st  # noqa: E402
+from components import common  # noqa: E402,F401
+from components.common import current_level  # noqa: E402
+from components.maps import choropleth  # noqa: E402
+from components.ui import (assumption_chip, card, chip, compact, grid, kpi, modelled_chip, naira_m,  # noqa: E402
+                           num, page_header, ratio, verified_chip)
+
+from klasora.config import PARAMS, PRESETS  # noqa: E402
+from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
+
+level = current_level()
+PRIORITIES = {
+    "Reach most out-of-school children": {"quality_weight": 0.0, "equity_weight": 0.0},
+    "Balanced: access + class size": {"quality_weight": 0.5, "equity_weight": 0.0},
+    "Equity first (low-access areas)": {"quality_weight": 0.5, "equity_weight": 1.0},
+}
+
+chips = [assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else [])
+page_header("Scenario Planner", chips,
+            "Set the budget and limits. Klasora's optimiser decides where new teachers and classrooms go, and where "
+            "surplus teachers can move, to reach the most children per naira.")
+
+# --- Preset handling ---------------------------------------------------------------------------------------------
+DEFAULTS = dict(sp_budget=500.0, sp_teachers=50_000, sp_classrooms=13_000, sp_commit=False, sp_redeploy=False)
+for k, v in DEFAULTS.items():
+    st.session_state.setdefault(k, v)
+
+
+def apply_preset(key: str) -> None:
+    p = PRESETS[key]
+    cost_bn = PARAMS["cost_classroom"].value * (p.max_classrooms or 0) / 1_000
+    budget = float(math.ceil(cost_bn / 10) * 10 + 10) if p.max_new_teachers == 0 else 500.0  # on the slider's ₦10bn grid
+    st.session_state.update(sp_classrooms=p.max_classrooms, sp_teachers=p.max_new_teachers,
+                            sp_commit=p.commit_classrooms, sp_budget=budget)
+
+
+if pre := st.session_state.pop("planner_preset", None):
+    apply_preset(pre)
+
+controls, main = st.columns([1, 2.2], gap="large")
+with controls:
+    with st.container(border=True):
+        st.markdown("#### Scenario controls")
+        if st.button("Hope-Edu: 13,000 classrooms", width="stretch", icon=":material/apartment:"):
+            apply_preset("hope_edu_classrooms_only")
+            st.rerun()
+        if st.button("Hope-Edu + teachers to staff them", width="stretch", icon=":material/group_add:"):
+            apply_preset("hope_edu_staffed")
+            st.rerun()
+        st.slider("Budget ceiling", 10.0, 1_500.0, step=10.0, key="sp_budget", format="₦%.0fB")
+        st.slider("Max new teachers", 0, 200_000, step=1_000, key="sp_teachers", format="%d")
+        st.slider("Max new classrooms", 0, 30_000, step=500, key="sp_classrooms", format="%d")
+        st.toggle("Build all of these classrooms (fixed commitment)", key="sp_commit")
+        st.toggle("Redeploy surplus teachers within states", key="sp_redeploy", disabled=level != "lga",
+                  help="Teachers are employed by states, so moves stay within a state. Needs the LGA view.")
+        priority = st.radio("Optimiser priority", list(PRIORITIES), index=1, key="sp_priority")
+        with st.expander("Assumptions (editable)"):
+            uptake = st.slider("Enrolment uptake per place", 0.3, 1.0, PARAMS["uptake"].value, 0.05)
+            cost_c = st.number_input("Cost per classroom (₦ million)", 0.5, 50.0, PARAMS["cost_classroom"].value)
+            cost_t = st.number_input("Annual cost per teacher (₦ million)", 0.3, 10.0, PARAMS["cost_teacher_year"].value)
+            horizon = st.slider("Years of salary counted", 1, 5, int(PARAMS["horizon_years"].value))
+            st.caption("Defaults are labelled assumptions; no official unit cost was obtainable. See Impact & Method.")
+
+overrides = {**PRIORITIES[priority], "uptake": uptake, "cost_classroom": cost_c, "cost_teacher_year": cost_t,
+             "horizon_years": horizon}
+overrides = {k: v for k, v in overrides.items() if v != PARAMS[k].value}
+inp = ScenarioInput(level=level, budget_ngn_million=st.session_state.sp_budget * 1_000,
+                    max_classrooms=int(st.session_state.sp_classrooms),
+                    max_new_teachers=int(st.session_state.sp_teachers),
+                    commit_classrooms=bool(st.session_state.sp_commit),
+                    redeploy=bool(st.session_state.sp_redeploy) and level == "lga", overrides=overrides)
+try:
+    res = run_scenario(inp)
+except (ValueError, RuntimeError) as e:
+    main.error(str(e))
+    st.stop()
+m, a = res.metrics, res.allocation
+cmp = baseline_comparison(res).set_index("strategy")
+floor = cmp.loc["No new resources (existing spare capacity only)", "places_created"]
+greedy = cmp.loc["Greedy: biggest need first", "places_created"]
+
+with main:
+    head_l, head_r = st.columns([3, 1])
+    head_l.markdown("#### Resource allocation map")
+    view = head_r.segmented_control("View", ["Before", "After"], default="After", label_visibility="collapsed",
+                                    key="sp_view") or "After"
+    d = a.assign(ltr_show=(a["ltr_before"] if view == "Before" else a["ltr_after"]).clip(upper=150),
+                 add=a["new_teachers"].map(num) + " teachers · " + a["new_classrooms"].map(num) + " classrooms",
+                 placed=a["places"].map(num))
+    st.plotly_chart(choropleth(d, "ltr_show", level, f"Learners per teacher ({view.lower()})", fmt=".1f",
+                               height=430, zmin=20, zmax=110,
+                               hover_cols={"add": "Klasora adds", "placed": "Places for OOS children"}),
+                    width="stretch", config={"displayModeBar": False})
+    recv = a[(a["new_classrooms"] > 0) | (a["new_teachers"] > 0) | (a["net_redeployed"] > 0)]
+    with st.expander("Why this allocation?", icon=":material/help_outline:"):
+        top_c = recv.nlargest(4, "new_classrooms")
+        top_t = recv.nlargest(3, "new_teachers")
+        share_c = top_c["new_classrooms"].sum() / max(m["new_classrooms"], 1)
+        st.markdown(
+            f"- Under **{priority.lower()}**, {share_c:.0%} of new classrooms go to "
+            f"**{', '.join(top_c['unit_name'])}**: places where teachers are available to staff them.\n"
+            + (f"- New teachers go mainly to **{', '.join(top_t['unit_name'])}**, the most crowded units.\n"
+               if m["new_teachers"] > 0 else "")
+            + f"- Existing spare classrooms and teachers could absorb **{num(floor)}** children with no spending; "
+              f"Klasora adds **{num(m['places_created'] - floor)}** places on top. Building where the need looks "
+              f"biggest would add **{num(greedy - floor)}**.\n"
+            + "".join(f"- {n}\n" for n in res.notes))
+
+    st.markdown("#### Projected impact " + " ".join([verified_chip("Optimal solution") if res.solver_status ==
+                                                     "optimal" else chip(res.solver_status)]), unsafe_allow_html=True)
+    ee = m["expected_enrolment"]
+    grid([
+        kpi("Places for out-of-school children", num(m["places_created"]), "school", glow=True,
+            note=f"Expected enrolment {compact(ee['low'])}–{compact(ee['high'])} (uptake {PARAMS['uptake'].low}–"
+                 f"{PARAMS['uptake'].high})"),
+        kpi("Learners per teacher", f"{m['ltr_before']:.1f} → {m['ltr_after']:.1f}", "groups", small=True,
+            note=f"{num(m['learners_to_target'])} existing learners brought to 35:1"),
+        kpi("Cost per place above floor", naira_m(m["cost_total"] / (m["places_created"] - floor))
+            if m["places_created"] > floor else "–", "payments", small=True,
+            note=f"Total {naira_m(m['cost_total'])} · {num(m['new_teachers'])} teachers · "
+                 f"{num(m['new_classrooms'])} classrooms"),
+        kpi("Idle capacity put to use", num(m["teachers_redeployed"]) if level == "lga" else num(m["idle_seats_used"]),
+            "recycling", small=True,
+            note=("teachers redeployed" if level == "lga" else "idle classroom seats used")
+                 + f" · waste avoided {naira_m(m['waste_avoided'])}"),
+    ], cols=2)
+
+    if st.button("Save to compare", icon=":material/bookmark_add:"):
+        saved = st.session_state.setdefault("saved_scenarios", [])
+        if res.scenario_id not in [x["id"] for x in saved]:
+            saved.append({"id": res.scenario_id, "name": f"{len(saved) + 1}. {priority.split(':')[0].split(' (')[0]}",
+                          "budget": m["cost_total"], "places": m["places_created"], "ltr": m["ltr_after"],
+                          "lt": m["learners_to_target"], "teachers": m["new_teachers"],
+                          "classrooms": m["new_classrooms"], "level": level})
+            st.session_state["saved_scenarios"] = saved[-3:]
+
+# --- Compare saved scenarios ------------------------------------------------------------------------------------
+st.markdown("#### Compare scenarios (up to 3)")
+saved = st.session_state.get("saved_scenarios", [])
+cols = st.columns(3)
+for i in range(3):
+    with cols[i]:
+        if i < len(saved):
+            sv = saved[i]
+            base = saved[0]
+            delta = "" if i == 0 else f' <span class="k-delta-up">({sv["places"] - base["places"]:+,.0f})</span>'
+            card(f"""<div class="k-eyebrow">{sv['name']} · {sv['level']}</div>
+<div class="k-mono" style="font-size:15px;color:var(--k-muted);margin:4px 0 10px 0">{naira_m(sv['budget'])} ·
+{num(sv['teachers'])} teachers · {num(sv['classrooms'])} classrooms</div>
+<div style="display:flex;justify-content:space-between"><span>Places</span><span class="k-mono">{num(sv['places'])}{delta}</span></div>
+<div style="display:flex;justify-content:space-between"><span>Learners to 35:1</span><span class="k-mono">{num(sv['lt'])}</span></div>
+<div style="display:flex;justify-content:space-between"><span>New ratio</span><span class="k-mono">{ratio(sv['ltr'])}</span></div>""")
+            if st.button("Remove", key=f"rm_{sv['id']}", icon=":material/close:"):
+                st.session_state["saved_scenarios"] = [x for x in saved if x["id"] != sv["id"]]
+                st.rerun()
+        else:
+            st.html('<div class="k-card" style="border-style:dashed;color:var(--k-faint);min-height:150px">'
+                    f'Slot {i + 1}: click <b>Save to compare</b> to pin the current scenario.</div>')
+
+# --- Detail ------------------------------------------------------------------------------------------------------
+with st.expander("Klasora vs naive allocation (same new teachers and classrooms)"):
+    st.dataframe(cmp.reset_index()[["strategy", "places_created", "learners_to_target", "ltr_after"]]
+                 .rename(columns={"strategy": "Strategy", "places_created": "Places", "learners_to_target":
+                                  "Learners to 35:1", "ltr_after": "Learners/teacher after"}),
+                 hide_index=True, width="stretch",
+                 column_config={"Places": st.column_config.NumberColumn(format="%,.0f"),
+                                "Learners to 35:1": st.column_config.NumberColumn(format="%,.0f"),
+                                "Learners/teacher after": st.column_config.NumberColumn(format="%.1f")})
+with st.expander(f"Full allocation ({len(recv)} of {len(a)} units receive resources)"):
+    cols_map = {"unit_name": "Unit", "state_name": "State", "new_teachers": "New teachers",
+                "new_classrooms": "New classrooms", "net_redeployed": "Redeployed (net)", "places": "Places",
+                "learners_to_target": "Learners to 35:1", "ltr_before": "Ratio before", "ltr_after": "Ratio after"}
+    if level != "lga":
+        cols_map.pop("net_redeployed")
+    table = recv.sort_values("places", ascending=False)[list(cols_map)].rename(columns=cols_map)
+    st.dataframe(table, hide_index=True, width="stretch",
+                 column_config={"Ratio before": st.column_config.NumberColumn(format="%.1f"),
+                                "Ratio after": st.column_config.NumberColumn(format="%.1f")})
+    st.download_button("Download allocation (CSV)", table.to_csv(index=False).encode(),
+                       f"klasora_{res.scenario_id}.csv", "text/csv", icon=":material/download:")
+    if len(res.flows):
+        names = a.set_index("unit_id")["unit_name"]
+        st.dataframe(pd.DataFrame({"From": res.flows["from_unit"].map(names), "To": res.flows["to_unit"].map(names),
+                                   "Teachers": res.flows["teachers"]}).sort_values("Teachers", ascending=False),
+                     hide_index=True, width="stretch")
+st.caption(f"Scenario `{res.scenario_id}` · scenarios under stated assumptions, not predictions.")

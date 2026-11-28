@@ -1,0 +1,667 @@
+<!DOCTYPE html><html lang="en" class="dark"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Scenario Planner — Klasora</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'pre-dawn-navy': '#0B1220',
+        'pre-dawn-surface': '#111B2E',
+        'dawn-indigo': '#4338CA',
+        'dawn-gold': '#F5B544',
+        'warm-paper': '#FAF7F2',
+        'scale-well-served': '#0D9488',
+        'scale-moderate': '#4CBCAF',
+        'scale-sand': '#E8C589',
+        'scale-underserved': '#F5B544',
+        'scale-critical': '#E05252',
+        'light-primary': '#2A14B4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#4338CA',
+        'light-on-primary-container': '#C1BEFF',
+        'light-secondary': '#7F5700',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFBE4C',
+        'light-on-secondary-container': '#724D00',
+        'light-tertiary': '#00423C',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#005C54',
+        'light-on-tertiary-container': '#69D6C9',
+        'light-error': '#AF2E32',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#8D131D',
+        'light-background': '#FAF7F2',
+        'light-on-background': '#111B2E',
+        'light-surface': '#FAF7F2',
+        'light-surface-dim': '#E8E2D5',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F1EA',
+        'light-surface-container': '#EFEAE0',
+        'light-surface-container-high': '#E8E2D5',
+        'light-surface-container-highest': '#DFD8C8',
+        'light-on-surface': '#111B2E',
+        'light-surface-variant': '#E4E0F3',
+        'light-on-surface-variant': '#464554',
+        'light-outline': '#777586',
+        'light-outline-variant': '#C7C4D7',
+        'light-inverse-surface': '#273044',
+        'light-inverse-on-surface': '#EDF0FF',
+        'light-inverse-primary': '#C3C0FF',
+        'light-sand': '#7C5800',
+        'light-on-sand': '#FFFFFF',
+        'light-sand-container': '#FFDEA7',
+        'light-on-sand-container': '#271900',
+        'dark-primary': '#C3C0FF',
+        'dark-on-primary': '#1F00A4',
+        'dark-primary-container': '#4338CA',
+        'dark-on-primary-container': '#C1BEFF',
+        'dark-secondary': '#FCBB49',
+        'dark-on-secondary': '#432C00',
+        'dark-secondary-container': '#BF8612',
+        'dark-on-secondary-container': '#2C1C00',
+        'dark-tertiary': '#6BD8CB',
+        'dark-on-tertiary': '#003732',
+        'dark-tertiary-container': '#005C54',
+        'dark-on-tertiary-container': '#69D6C9',
+        'dark-error': '#FFB3AF',
+        'dark-on-error': '#68000E',
+        'dark-error-container': '#8D131D',
+        'dark-on-error-container': '#FFDAD7',
+        'dark-background': '#0B1220',
+        'dark-on-background': '#D9E2FD',
+        'dark-surface': '#0B1220',
+        'dark-surface-dim': '#070D18',
+        'dark-surface-bright': '#263452',
+        'dark-surface-container-lowest': '#060B14',
+        'dark-surface-container-low': '#111B2E',
+        'dark-surface-container': '#162138',
+        'dark-surface-container-high': '#1D2A45',
+        'dark-surface-container-highest': '#263452',
+        'dark-on-surface': '#D9E2FD',
+        'dark-surface-variant': '#464554',
+        'dark-on-surface-variant': '#C7C4D7',
+        'dark-outline': '#918FA0',
+        'dark-outline-variant': '#303D57',
+        'dark-inverse-surface': '#D9E2FD',
+        'dark-inverse-on-surface': '#273044',
+        'dark-inverse-primary': '#5148D7',
+        'dark-sand': '#F7BD48',
+        'dark-on-sand': '#412D00',
+        'dark-sand-container': '#5E4200',
+        'dark-on-sand-container': '#FFDEA7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'metric': ['"JetBrains Mono"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '50px', letterSpacing: '-0.75px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-xl': ['48px', { lineHeight: '54px', letterSpacing: '-1px', fontWeight: '700' }],
+        'metric-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'metric-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.75px', fontWeight: '600' }],
+        'metric-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['18px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '280ms',
+        'metric-countup': '600ms',
+        'map-reveal': '350ms',
+        'sunrise-glow': '6000ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'metric-countup': '80ms',
+        'map-reveal': '40ms',
+        'sunrise-glow': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'metric-countup': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'map-reveal': 'ease-out',
+        'sunrise-glow': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@300,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    @keyframes sunrisePulse {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 0.85; transform: scale(1.08); }
+    }
+    .sunrise-aura {
+      animation: sunrisePulse 6000ms ease-in-out infinite;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .sunrise-aura { animation: none; opacity: 0.65; }
+    }
+    .alloc-bubble {
+      transition: transform 250ms ease-out, opacity 250ms ease-out;
+      transform-box: fill-box;
+      transform-origin: center;
+      cursor: pointer;
+    }
+    .alloc-bubble:hover {
+      transform: scale(1.12);
+    }
+  </style>
+</head>
+<body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased">
+
+  <div class="min-h-[1024px] flex flex-col lg:flex-row" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Slim Left Navigation (verbatim shell) -->
+    <aside aria-label="Primary navigation" class="w-full lg:w-56 shrink-0 min-h-0 lg:min-h-[1024px] bg-light-surface-container-low dark:bg-dark-surface-container-low border-b lg:border-b-0 lg:border-r border-light-outline-variant dark:border-dark-outline-variant flex flex-col justify-between p-gutter-md" data-stitch-vh="lg:min-h-[1024px]===lg:min-h-screen">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center gap-gutter-sm px-gutter-xs py-gutter-xs">
+          <div class="relative w-10 h-10 flex items-center justify-center shrink-0">
+            <div class="absolute inset-0 rounded-full bg-dawn-gold/20 blur-md sunrise-aura" aria-hidden="true"></div>
+            <svg width="36" height="36" viewBox="0 0 36 36" fill="none" aria-hidden="true" class="relative z-10">
+              <rect x="6" y="14" width="24" height="16" rx="2" stroke="currentColor" stroke-width="1.5" class="text-light-on-surface dark:text-dark-on-surface"></rect>
+              <line x1="18" y1="14" x2="18" y2="30" stroke="currentColor" stroke-width="1.5" class="text-light-outline dark:text-dark-outline"></line>
+              <line x1="6" y1="22" x2="30" y2="22" stroke="currentColor" stroke-width="1.5" class="text-light-outline dark:text-dark-outline"></line>
+              <path d="M10 14C10 9.58172 13.5817 6 18 6C22.4183 6 26 9.58172 26 14" stroke="#F5B544" stroke-width="1.5" stroke-linecap="round"></path>
+              <path d="M18 3L20.5 11L18 9.5L15.5 11L18 3Z" fill="#F5B544"></path>
+            </svg>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface tracking-tight" data-design-text-token="title-md">Klasora</span>
+            <span class="font-label text-label-md text-light-outline dark:text-dark-outline whitespace-nowrap" data-design-text-token="label-md">UBEC · SUBEB</span>
+          </div>
+        </div>
+
+        <nav class="flex flex-row lg:flex-col gap-gutter-xs overflow-x-auto lg:overflow-visible pb-gutter-xs lg:pb-0">
+          <a href="#command-centre" class="min-h-11 px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Command Centre</span>
+          </a>
+
+          <a href="#scenario-planner" aria-current="page" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-light-primary-container/15 dark:bg-dark-surface-container-high border border-dawn-gold/40 text-light-on-surface dark:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px] text-dawn-gold" aria-hidden="true">tune</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Scenario Planner</span>
+          </a>
+
+          <a href="#ask-klasora" class="min-h-11 px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">auto_awesome</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Ask Klasora</span>
+          </a>
+
+          <a href="#impact" class="min-h-11 px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Impact</span>
+          </a>
+
+          <a href="#data-method" class="min-h-11 px-gutter-md py-gutter-sm rounded text-light-on-surface-variant dark:text-dark-on-surface-variant hover:bg-light-surface-container dark:hover:bg-dark-surface-container hover:text-light-on-surface dark:hover:text-dark-on-surface flex items-center gap-gutter-sm shrink-0 transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">verified_user</span>
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Data &amp; Method</span>
+          </a>
+        </nav>
+      </div>
+
+      <div class="hidden lg:flex flex-col gap-gutter-xs pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <span class="font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums" data-design-text-token="mono-sm">Data vintage: 2022</span>
+        <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Where every classroom finds its light.</span>
+      </div>
+    </aside>
+
+    <!-- Main Workspace -->
+    <div class="flex-1 flex flex-col min-w-0">
+      <!-- Top Bar (verbatim shell) -->
+      <header class="bg-light-surface-container-low dark:bg-dark-surface-container-low border-b border-light-outline-variant dark:border-dark-outline-variant px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <h1 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Scenario Planner</h1>
+          <span data-component-id="badge-synthetic" data-component-type="badge" data-component-variant="warning" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-light-sand-container dark:bg-dark-sand-container border border-dawn-gold/50 text-light-on-sand-container dark:text-dark-on-sand-container">
+            <span class="material-symbols-outlined text-[15px]" aria-hidden="true">science</span>
+            <span class="font-label text-label-md" data-design-text-token="label-md">Synthetic data in use</span>
+          </span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <label for="state-selector" class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant sr-only">Select state</label>
+            <select id="state-selector" aria-label="Filter by state" class="min-h-11 pl-gutter-md pr-gutter-xl py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface dark:text-dark-on-surface font-label text-label-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+              <option value="all">All Nigeria (36 states + FCT)</option>
+              <option value="kano">Kano State (88.0:1)</option>
+              <option value="katsina">Katsina State (87.4:1)</option>
+              <option value="jigawa">Jigawa State (79.2:1)</option>
+              <option value="borno">Borno State (76.5:1)</option>
+              <option value="zamfara">Zamfara State (74.1:1)</option>
+            </select>
+          </div>
+
+          <button id="theme-toggle" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Toggle light paper mode for printing and presenting" class="w-11 h-11 rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center justify-center">
+            <span id="theme-icon" class="material-symbols-outlined text-[20px]" aria-hidden="true">light_mode</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main 3-Column Planner + Bottom Compare Strip -->
+      <main class="flex-1 p-gutter-lg flex flex-col gap-gutter-lg max-w-7xl w-full mx-auto">
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-md items-stretch">
+          <!-- LEFT COLUMN: Controls (3 cols) -->
+          <section aria-label="Allocation controls" class="lg:col-span-3 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex flex-col items-start gap-gutter-sm">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Scenario controls</h2>
+                <button id="preset-hope" type="button" class="w-full min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-sand-container dark:bg-dark-sand-container border border-dawn-gold/50 text-light-on-sand-container dark:text-dark-on-sand-container hover:border-dawn-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                  <span class="font-label text-label-md whitespace-nowrap" data-design-text-token="label-md">Hope-Edu: 13,000 classrooms</span>
+                </button>
+              </div>
+
+              <!-- Budget in Naira -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">Budget ceiling</span>
+                  <span id="val-budget" class="font-mono text-mono-md tabular-nums text-dawn-gold" data-design-text-token="mono-md">₦68.4B</span>
+                </div>
+                <input id="input-budget" type="range" min="20" max="150" value="68.4" step="0.5" class="w-full min-h-11 accent-dawn-gold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums">
+                  <span data-design-text-token="mono-sm">₦20B</span>
+                  <span data-design-text-token="mono-sm">₦150B</span>
+                </div>
+              </label>
+
+              <!-- New Teachers -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">New teachers</span>
+                  <span id="val-teachers" class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">18,500</span>
+                </div>
+                <input id="input-teachers" type="range" min="0" max="40000" value="18500" step="500" class="w-full min-h-11 accent-scale-well-served cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums">
+                  <span data-design-text-token="mono-sm">0</span>
+                  <span data-design-text-token="mono-sm">40,000</span>
+                </div>
+              </label>
+
+              <!-- New Classrooms -->
+              <label data-component-id="slider-continuous" data-component-type="slider" data-component-variant="continuous" class="flex flex-col gap-gutter-xs">
+                <div class="flex items-center justify-between gap-gutter-sm">
+                  <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="label-md">New classrooms</span>
+                  <span id="val-classrooms" class="font-mono text-mono-md tabular-nums text-dawn-gold" data-design-text-token="mono-md">13,000</span>
+                </div>
+                <input id="input-classrooms" type="range" min="0" max="25000" value="13000" step="500" class="w-full min-h-11 accent-dawn-gold cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                <div class="flex justify-between font-mono text-mono-sm text-light-outline dark:text-dark-outline tabular-nums">
+                  <span data-design-text-token="mono-sm">0</span>
+                  <span data-design-text-token="mono-sm">25,000</span>
+                </div>
+              </label>
+
+              <!-- Toggle: Redeploy surplus teachers -->
+              <div class="flex items-center justify-between gap-gutter-sm py-gutter-xs px-gutter-sm rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant min-h-11">
+                <label for="toggle-redeploy" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface cursor-pointer whitespace-nowrap" data-design-text-token="label-md">Redeploy surplus teachers</label>
+                <input id="toggle-redeploy" type="checkbox" checked class="w-5 h-5 rounded accent-scale-well-served bg-light-surface-container-high dark:bg-dark-surface-container-high border-light-outline-variant dark:border-dark-outline-variant focus:ring-2 focus:ring-dawn-gold cursor-pointer shrink-0">
+              </div>
+
+              <!-- Priority Selector -->
+              <fieldset class="flex flex-col gap-gutter-xs">
+                <legend class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface mb-gutter-xs" data-design-text-token="label-md">Optimiser priority</legend>
+                <div class="grid grid-cols-1 gap-gutter-xs" role="radiogroup" aria-label="Optimiser priority">
+                  <button type="button" data-priority="reach" class="priority-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-dawn-indigo text-light-on-primary border border-dawn-gold/50 text-left flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Reach most children</span>
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">check_circle</span>
+                  </button>
+                  <button type="button" data-priority="cost" class="priority-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/50 text-left flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Lowest cost per child</span>
+                    <span class="material-symbols-outlined text-[18px] opacity-0" aria-hidden="true">check_circle</span>
+                  </button>
+                  <button type="button" data-priority="equity" class="priority-btn min-h-11 px-gutter-sm py-gutter-xs rounded bg-light-surface-container-high dark:bg-dark-surface-container-high text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/50 text-left flex items-center justify-between focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                    <span class="font-label text-label-md" data-design-text-token="label-md">Equity first</span>
+                    <span class="material-symbols-outlined text-[18px] opacity-0" aria-hidden="true">check_circle</span>
+                  </button>
+                </div>
+              </fieldset>
+            </div>
+          </section>
+
+          <!-- CENTRE: Allocation Map + Before/After Toggle + "Why this allocation?" (5 cols) -->
+          <section aria-label="Allocation map and explanation" class="lg:col-span-5 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-md flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">Resource allocation map</h2>
+              <!-- Before / After Toggle -->
+              <div class="inline-flex rounded bg-light-surface-container dark:bg-dark-surface-container p-gutter-xs border border-light-outline-variant dark:border-dark-outline-variant" role="group" aria-label="Before and after map view">
+                <button id="btn-before" type="button" class="min-h-11 px-gutter-md rounded-sm font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                  <span data-design-text-token="label-md">Before</span>
+                </button>
+                <button id="btn-after" type="button" class="min-h-11 px-gutter-md rounded-sm font-label text-label-md bg-dawn-indigo text-light-on-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                  <span data-design-text-token="label-md">After</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Nigeria Map with Proportional Allocation Bubbles -->
+            <div class="relative flex-1 min-h-[320px] flex items-center justify-center bg-light-surface-container dark:bg-dark-surface-container rounded-md border border-light-outline-variant dark:border-dark-outline-variant p-gutter-sm overflow-hidden">
+              <svg viewBox="0 0 680 460" class="w-full h-auto" role="img" aria-label="Nigeria map showing allocated teachers and classrooms with proportional bubbles">
+                <g class="stroke-light-surface dark:stroke-dark-surface" stroke-width="2.5">
+                  <path d="M95,48 L175,40 L185,95 L110,110 Z" class="map-state fill-scale-sand" data-before="fill-scale-underserved" data-after="fill-scale-sand"></path>
+                  <path d="M55,105 L110,110 L125,180 L65,175 Z" class="map-state fill-scale-sand" data-before="fill-scale-underserved" data-after="fill-scale-sand"></path>
+                  <path d="M175,40 L245,55 L235,125 L165,120 L185,95 Z" class="map-state fill-scale-underserved" data-before="fill-scale-critical" data-after="fill-scale-underserved"></path>
+                  <path d="M245,55 L320,48 L315,125 L235,125 Z" class="map-state fill-scale-underserved" data-before="fill-scale-critical" data-after="fill-scale-underserved"></path>
+                  <path d="M315,70 L385,78 L375,145 L305,135 Z" class="map-state fill-scale-underserved" data-before="fill-scale-critical" data-after="fill-scale-underserved"></path>
+                  <path d="M385,62 L465,68 L445,130 L375,125 Z" class="map-state fill-scale-sand" data-before="fill-scale-critical" data-after="fill-scale-sand"></path>
+                  <path d="M465,68 L545,60 L535,135 L455,130 Z" class="map-state fill-scale-sand" data-before="fill-scale-underserved" data-after="fill-scale-sand"></path>
+                  <path d="M545,60 L628,75 L610,185 L535,155 L535,135 Z" class="map-state fill-scale-sand" data-before="fill-scale-critical" data-after="fill-scale-sand"></path>
+
+                  <path d="M110,145 L210,135 L230,225 L125,220 Z" class="map-state fill-scale-moderate" data-before="fill-scale-sand" data-after="fill-scale-moderate"></path>
+                  <path d="M235,125 L320,135 L315,215 L225,205 Z" class="map-state fill-scale-moderate" data-before="fill-scale-underserved" data-after="fill-scale-moderate"></path>
+                  <path d="M375,125 L455,130 L445,205 L365,195 Z" class="map-state fill-scale-sand" data-before="fill-scale-underserved" data-after="fill-scale-sand"></path>
+                  <path d="M455,130 L510,145 L495,205 L445,195 Z" class="map-state fill-scale-moderate" data-before="fill-scale-underserved" data-after="fill-scale-moderate"></path>
+                  <path d="M510,145 L585,175 L555,255 L495,225 Z" class="map-state fill-scale-moderate" data-before="fill-scale-underserved" data-after="fill-scale-moderate"></path>
+                  <path d="M250,215 L295,215 L295,250 L250,250 Z" class="map-state fill-scale-well-served" data-before="fill-scale-moderate" data-after="fill-scale-well-served"></path>
+                  <path d="M320,200 L395,200 L385,260 L315,250 Z" class="map-state fill-scale-moderate" data-before="fill-scale-sand" data-after="fill-scale-moderate"></path>
+                  <path d="M410,215 L495,225 L485,315 L395,285 Z" class="map-state fill-scale-moderate" data-before="fill-scale-sand" data-after="fill-scale-moderate"></path>
+                  <path d="M85,220 L175,220 L170,275 L80,265 Z" class="map-state fill-scale-well-served" data-before="fill-scale-moderate" data-after="fill-scale-well-served"></path>
+                  <path d="M185,245 L265,255 L255,315 L180,300 Z" class="map-state fill-scale-moderate" data-before="fill-scale-sand" data-after="fill-scale-moderate"></path>
+                  <path d="M265,250 L335,255 L325,295 L260,290 Z" class="map-state fill-scale-moderate" data-before="fill-scale-sand" data-after="fill-scale-moderate"></path>
+                  <path d="M325,275 L415,285 L395,345 L315,330 Z" class="map-state fill-scale-moderate" data-before="fill-scale-sand" data-after="fill-scale-moderate"></path>
+
+                  <path d="M70,270 L145,275 L135,345 L65,335 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M65,335 L135,345 L125,385 L60,375 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M60,375 L125,385 L120,408 L55,398 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M135,310 L180,310 L175,355 L130,350 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M175,305 L220,315 L210,385 L165,375 Z" class="map-state fill-scale-well-served" data-before="fill-scale-moderate" data-after="fill-scale-well-served"></path>
+                  <path d="M210,320 L265,320 L255,385 L205,375 Z" class="map-state fill-scale-well-served" data-before="fill-scale-moderate" data-after="fill-scale-well-served"></path>
+                  <path d="M205,375 L265,385 L250,425 L195,415 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M265,330 L325,335 L315,385 L260,375 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M265,375 L325,385 L315,420 L260,410 Z" class="map-state fill-scale-well-served" data-before="fill-scale-well-served" data-after="fill-scale-well-served"></path>
+                  <path d="M235,415 L305,420 L295,448 L225,442 Z" class="map-state fill-scale-well-served" data-before="fill-scale-moderate" data-after="fill-scale-well-served"></path>
+                  <path d="M325,345 L385,355 L365,435 L315,420 Z" class="map-state fill-scale-well-served" data-before="fill-scale-moderate" data-after="fill-scale-well-served"></path>
+                </g>
+
+                <!-- Proportional Allocation Bubbles -->
+                <g id="allocation-bubbles">
+                  <circle cx="348" cy="110" r="24" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Kano: +3,100 classrooms · +4,400 teachers"></circle>
+                  <circle cx="278" cy="95" r="21" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Katsina: +2,600 classrooms · +3,800 teachers"></circle>
+                  <circle cx="418" cy="100" r="16" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Jigawa: +1,750 classrooms · +2,400 teachers"></circle>
+                  <circle cx="580" cy="128" r="17" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Borno: +1,850 classrooms · +2,200 teachers"></circle>
+                  <circle cx="206" cy="88" r="14" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Zamfara: +1,400 classrooms · +1,950 teachers"></circle>
+                  <circle cx="412" cy="168" r="13" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Bauchi: +1,250 classrooms · +1,800 teachers"></circle>
+                  <circle cx="276" cy="170" r="12" class="alloc-bubble fill-dawn-indigo/85 stroke-dawn-gold" stroke-width="2" data-info="Kaduna: +1,050 classrooms · +1,950 teachers"></circle>
+                </g>
+              </svg>
+
+              <div id="bubble-readout" class="absolute bottom-gutter-sm left-gutter-sm bg-light-surface-container-lowest dark:bg-dark-surface-container-high border border-dawn-gold/50 rounded-md px-gutter-md py-gutter-xs">
+                <span class="font-mono text-mono-sm tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-sm">Kano: +3,100 classrooms · +4,400 teachers</span>
+              </div>
+            </div>
+
+            <!-- Expandable "Why this allocation?" plain-language explanation -->
+            <details class="rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md" open>
+              <summary class="min-h-11 flex items-center justify-between cursor-pointer list-none font-title text-title-md text-light-on-surface dark:text-dark-on-surface focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold">
+                <span class="flex items-center gap-gutter-sm">
+                  <span class="material-symbols-outlined text-[20px] text-dawn-gold" aria-hidden="true">help_outline</span>
+                  <span data-design-text-token="title-md">Why this allocation?</span>
+                </span>
+                <span class="material-symbols-outlined text-[20px] text-light-outline dark:text-dark-outline" aria-hidden="true">expand_more</span>
+              </summary>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-gutter-sm text-pretty" data-design-text-token="body-md">
+                Under &#34;Reach most children&#34;, 68% of the 13,000 new classrooms go to Kano, Katsina, Jigawa, and Borno where existing rooms hold over 75 pupils. Redeploying 4,280 surplus urban teachers cuts hiring costs by ₦7.8B.
+              </p>
+            </details>
+          </section>
+
+          <!-- RIGHT COLUMN: Impact Panel (4 cols) -->
+          <section aria-label="Projected impact" class="lg:col-span-4 bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dawn-gold/40 rounded-lg p-gutter-md flex flex-col justify-between gap-gutter-md shadow-[0_0_24px_rgba(245,181,68,0.08)]">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <h2 class="font-headline text-title-md text-light-on-surface dark:text-dark-on-surface whitespace-nowrap" data-design-text-token="title-md">Projected impact</h2>
+                <span class="font-mono text-mono-sm text-light-tertiary dark:text-dark-tertiary min-w-0" data-design-text-token="mono-sm">Verified</span>
+              </div>
+
+              <!-- Metric 1: Children reached -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Children reached</span>
+                <span id="impact-reached" class="font-metric tabular-nums text-metric-lg-mobile md:text-metric-lg text-dawn-gold count-up" data-target="742500" data-design-text-token="metric-lg">742,500</span>
+              </div>
+
+              <!-- Metric 2: Ratio improvement (before to after) -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Ratio improvement</span>
+                <div class="flex items-baseline justify-between gap-gutter-xs">
+                  <span class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error" data-design-text-token="mono-md">53.8:1</span>
+                  <span class="material-symbols-outlined text-[16px] text-light-outline dark:text-dark-outline" aria-hidden="true">arrow_forward</span>
+                  <span id="impact-ratio" class="font-mono text-headline-md tabular-nums text-light-tertiary dark:text-dark-tertiary min-w-0" data-design-text-token="headline-md">43.2:1</span>
+                </div>
+                <div class="w-full h-2.5 rounded-full bg-light-surface-container-high dark:bg-dark-surface-container-high overflow-hidden">
+                  <div class="h-full w-[76%] rounded-full bg-scale-well-served"></div>
+                </div>
+              </div>
+
+              <!-- Metric 3: Cost per additional child enrolled -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Cost per additional child</span>
+                <span id="impact-cost" class="font-metric tabular-nums text-headline-lg text-light-on-surface dark:text-dark-on-surface count-up" data-target="92120" data-prefix="₦" data-design-text-token="headline-lg">₦92,120</span>
+              </div>
+
+              <!-- Metric 4: Idle capacity redeployed -->
+              <div class="p-gutter-md rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-xs">
+                <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant whitespace-nowrap" data-design-text-token="label-md">Idle capacity redeployed</span>
+                <div class="flex items-baseline gap-gutter-xs">
+                  <span id="impact-redeployed" class="font-metric tabular-nums text-headline-lg text-light-tertiary dark:text-dark-tertiary count-up" data-target="4280" data-design-text-token="headline-lg">4,280</span>
+                  <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant min-w-0" data-design-text-token="label-md">teachers</span>
+                </div>
+              </div>
+            </div>
+
+            <button id="btn-save-scenario" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="w-full min-h-11 px-gutter-md py-gutter-sm rounded bg-dawn-indigo text-light-on-primary border border-dawn-gold/50 hover:border-dawn-gold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center justify-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">bookmark_add</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Save to compare</span>
+            </button>
+          </section>
+        </div>
+
+        <!-- BOTTOM: Compare Strip (up to 3 scenarios side by side) -->
+        <section aria-label="Compare saved scenarios" class="bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant rounded-lg p-gutter-lg flex flex-col gap-gutter-md">
+          <header class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <h2 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="headline-md">Compare scenarios (up to 3)</h2>
+            <span class="font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">Side-by-side trade-off view</span>
+          </header>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md items-stretch">
+            <!-- Scenario 1 -->
+            <article class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-dawn-gold/50 p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">1. Hope-Edu 13k</h3>
+                <span class="font-mono text-mono-sm text-dawn-gold" data-design-text-token="mono-sm">₦68.4B</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div>
+                  <span class="block font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">Reached</span>
+                  <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">742,500</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">New ratio</span>
+                  <span class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">43.2:1</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Scenario 2 -->
+            <article class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col justify-between gap-gutter-sm">
+              <div class="flex items-center justify-between gap-gutter-xs">
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface" data-design-text-token="title-md">2. Equity First</h3>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="mono-sm">₦82.0B</span>
+              </div>
+              <div class="grid grid-cols-2 gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant dark:border-dark-outline-variant">
+                <div>
+                  <span class="block font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">Reached</span>
+                  <span class="font-mono text-mono-md tabular-nums text-light-on-surface dark:text-dark-on-surface" data-design-text-token="mono-md">698,200</span>
+                </div>
+                <div>
+                  <span class="block font-label text-label-md text-light-outline dark:text-dark-outline" data-design-text-token="label-md">New ratio</span>
+                  <span class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">41.8:1</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Scenario 3 (Empty / Ready to save) -->
+            <article id="slot-3" class="h-full rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-dashed border-light-outline-variant dark:border-dark-outline-variant p-gutter-md flex flex-col items-center justify-center gap-gutter-xs text-center">
+              <span class="material-symbols-outlined text-[22px] text-light-outline dark:text-dark-outline" aria-hidden="true">add_circle</span>
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Slot 3: Click &#34;Save to compare&#34; to pin current scenario</span>
+            </article>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const toggleBtn = document.getElementById('theme-toggle');
+      const themeIcon = document.getElementById('theme-icon');
+      if (toggleBtn && themeIcon) {
+        toggleBtn.addEventListener('click', function () {
+          const isDark = root.classList.toggle('dark');
+          themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+        });
+      }
+
+      // Before / After map toggle
+      const btnBefore = document.getElementById('btn-before');
+      const btnAfter = document.getElementById('btn-after');
+      const mapStates = document.querySelectorAll('.map-state');
+      const bubbles = document.getElementById('allocation-bubbles');
+
+      function setMapMode(mode) {
+        mapStates.forEach(function (el) {
+          const beforeCls = el.getAttribute('data-before');
+          const afterCls = el.getAttribute('data-after');
+          el.classList.remove(beforeCls, afterCls);
+          el.classList.add(mode === 'before' ? beforeCls : afterCls);
+        });
+        if (bubbles) {
+          bubbles.style.opacity = mode === 'before' ? '0.15' : '1';
+        }
+        if (btnBefore && btnAfter) {
+          if (mode === 'before') {
+            btnBefore.classList.add('bg-dawn-indigo', 'text-light-on-primary');
+            btnAfter.classList.remove('bg-dawn-indigo', 'text-light-on-primary');
+          } else {
+            btnAfter.classList.add('bg-dawn-indigo', 'text-light-on-primary');
+            btnBefore.classList.remove('bg-dawn-indigo', 'text-light-on-primary');
+          }
+        }
+      }
+      if (btnBefore) btnBefore.addEventListener('click', function () { setMapMode('before'); });
+      if (btnAfter) btnAfter.addEventListener('click', function () { setMapMode('after'); });
+
+      // Bubble hover readout
+      const bubbleReadout = document.getElementById('bubble-readout');
+      document.querySelectorAll('.alloc-bubble').forEach(function (b) {
+        b.addEventListener('mouseenter', function () {
+          if (bubbleReadout) {
+            bubbleReadout.querySelector('span').textContent = b.getAttribute('data-info');
+          }
+        });
+      });
+
+      // Sliders & Hope-Edu preset
+      const inputBudget = document.getElementById('input-budget');
+      const inputTeachers = document.getElementById('input-teachers');
+      const inputClassrooms = document.getElementById('input-classrooms');
+      const valBudget = document.getElementById('val-budget');
+      const valTeachers = document.getElementById('val-teachers');
+      const valClassrooms = document.getElementById('val-classrooms');
+      const presetHope = document.getElementById('preset-hope');
+
+      function updateReadouts() {
+        if (valBudget && inputBudget) valBudget.textContent = '₦' + parseFloat(inputBudget.value).toFixed(1) + 'B';
+        if (valTeachers && inputTeachers) valTeachers.textContent = parseInt(inputTeachers.value, 10).toLocaleString();
+        if (valClassrooms && inputClassrooms) valClassrooms.textContent = parseInt(inputClassrooms.value, 10).toLocaleString();
+      }
+      [inputBudget, inputTeachers, inputClassrooms].forEach(function (inp) {
+        if (inp) inp.addEventListener('input', updateReadouts);
+      });
+      if (presetHope && inputClassrooms) {
+        presetHope.addEventListener('click', function () {
+          inputClassrooms.value = '13000';
+          updateReadouts();
+        });
+      }
+
+      // Priority buttons
+      document.querySelectorAll('.priority-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('.priority-btn').forEach(function (b) {
+            b.classList.remove('bg-dawn-indigo', 'text-light-on-primary', 'border-dawn-gold/50');
+            b.classList.add('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+            const ic = b.querySelector('.material-symbols-outlined');
+            if (ic) ic.classList.add('opacity-0');
+          });
+          btn.classList.add('bg-dawn-indigo', 'text-light-on-primary', 'border-dawn-gold/50');
+          btn.classList.remove('bg-light-surface-container-high', 'dark:bg-dark-surface-container-high', 'text-light-on-surface', 'dark:text-dark-on-surface', 'border-light-outline-variant', 'dark:border-dark-outline-variant');
+          const ic = btn.querySelector('.material-symbols-outlined');
+          if (ic) ic.classList.remove('opacity-0');
+        });
+      });
+
+      // Count-up animation on load
+      const prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!prefersReduced) {
+        document.querySelectorAll('.count-up').forEach(function (el) {
+          const target = parseInt(el.getAttribute('data-target'), 10);
+          const prefix = el.getAttribute('data-prefix') || '';
+          const duration = 600;
+          const start = performance.now();
+          function step(now) {
+            const p = Math.min((now - start) / duration, 1);
+            const eased = 1 - Math.pow(1 - p, 3);
+            el.textContent = prefix + Math.round(target * eased).toLocaleString();
+            if (p < 1) requestAnimationFrame(step);
+          }
+          requestAnimationFrame(step);
+        });
+      }
+    })();
+  </script>
+
+
+</body></html>
