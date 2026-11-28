@@ -12,6 +12,7 @@ from klasora.schema import validate_units
 DATASETS = {
     "state": PROCESSED_DIR / "state_master.csv",
     "lga": SYNTHETIC_DIR / "synthetic_lga_master.csv",  # modelled downscaling; see scripts/build_lga.py
+    "jss": PROCESSED_DIR / "jss_master.csv",  # junior secondary, state level (published + derived)
     "fixture": FIXTURES_DIR / "units_fixture.csv",
 }
 

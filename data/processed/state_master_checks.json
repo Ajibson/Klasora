@@ -43,5 +43,14 @@
     "Katsina",
     "Oyo",
     "Taraba"
-  ]
+  ],
+  "jss_oos_total_derived": 3980888,
+  "jss_oos_mics_published_national": 3917000,
+  "jss_enrol_total": 5683514,
+  "jss_teachers_total": 192904,
+  "jss1_2022_per_p6_completer_2021_national": 0.835,
+  "primary_gpi_national": 0.949,
+  "jss_gpi_national": 1.039,
+  "states_with_high_flood_risk_lgas": 34,
+  "high_risk_lgas_total": 266
 }

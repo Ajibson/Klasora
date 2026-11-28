@@ -44,6 +44,12 @@ METRICS = {
     "Learners/room": ("lcr", ".1f", True),
     "Idle teachers": ("teacher_surplus", ",.0f", False),
 }
+if level == "state":
+    METRICS.update({
+        "Reading": ("reading_total_pct", ".0f", False),
+        "Girls/boy": ("pry_gpi", ".2f", False),
+        "Flood risk": ("flood_high_risk_lga_share", ".0%", True),
+    })
 left, right = st.columns([2.1, 1], gap="large")
 with left:
     st.subheader("Classroom stress across Nigeria")

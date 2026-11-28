@@ -43,6 +43,18 @@ grid([
         note=f"{num(len(schools_in_state(sel)) if schools_in_state(sel) is not None else 0)} geolocated (GRID3)",
         foot=[source_chip("UBEC 2022 · GRID3")]),
 ], cols=4)
+grid([
+    kpi("Foundational reading", f"{srow['reading_total_pct']:.0f}%", "menu_book", small=True,
+        note=f"girls {srow['reading_female_pct']:.0f}% · boys {srow['reading_male_pct']:.0f}% (ages 7–14)",
+        foot=[source_chip("MICS 2021")]),
+    kpi("Girls per boy enrolled", f"{srow['pry_gpi']:.2f} · {srow['jss_gpi']:.2f}", "wc", small=True,
+        note="primary · junior secondary", foot=[source_chip("UBEC Digest 2022")]),
+    kpi("Completion: primary → JSS", f"{srow['primary_completion_pct']:.0f}% → {srow['jss_completion_pct']:.0f}%",
+        "stairs", small=True, note=f"{num(srow['jss_oos'])} JSS-age children out of school",
+        foot=[source_chip("MICS 2021")]),
+    kpi("High flood-risk LGAs", f"{srow['high_risk_lgas_n']:.0f} of {srow['lgas_n']:.0f}", "flood", small=True,
+        note="Annual Flood Outlook 2026", foot=[source_chip("NIHSA 2026")]),
+], cols=4)
 
 left, right = st.columns([1.7, 1], gap="large")
 with left:

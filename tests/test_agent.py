@@ -26,7 +26,8 @@ def test_every_tool_runs_on_fixture():
     assert {p["status"] for p in e["parameters"]} <= {"SOURCED", "TO_VERIFY", "ASSUMPTION"}
     json.dumps([s, p, a, c, d, e])  # all JSON-serialisable
     assert {t["name"] for t in TOOL_DEFINITIONS} == {"get_gap_summary", "get_unit_profile", "run_scenario",
-                                                     "compare_scenarios", "compare_to_baselines", "explain_assumptions"}
+                                                     "compare_scenarios", "compare_to_baselines", "explain_assumptions",
+                                                     "plan_sustainability_kits"}
 
 
 def test_bad_tool_input_raises_tool_error():

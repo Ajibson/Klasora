@@ -34,6 +34,11 @@ QUESTIONS = [
      "Give me a short profile of Kano: its gaps and what Klasora would prioritise there."),
     ("q5", "state", "📐 How are these numbers made?",
      "How do you calculate these numbers, and what are the main assumptions I should know about?"),
+    ("q7", "state", "🌱 Where should sustainability kits go?",
+     "With ₦2 billion, where should reusable sustainability-learning kits go first, and why?"),
+    ("q8", "jss", "🪜 Junior secondary: where are children lost?",
+     "Where do the most children drop out between primary and junior secondary, and what would 10,000 new JSS "
+     "classrooms achieve?"),
     ("q6", "lga", "🔁 Redeploy surplus teachers (LGA)",
      "Without hiring anyone, how many more children could we reach by redeploying surplus teachers "
      "within states, alongside the 13,000 Hope-Edu classrooms?"),

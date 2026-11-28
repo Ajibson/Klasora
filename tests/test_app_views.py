@@ -6,7 +6,8 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parent.parent / "app"
-VIEWS = ["command_centre.py", "scenario_planner.py", "state_drilldown.py", "ask_klasora.py", "impact_method.py"]
+VIEWS = ["command_centre.py", "scenario_planner.py", "state_drilldown.py", "ask_klasora.py", "impact_method.py",
+         "retention.py", "sustainability.py"]
 
 
 def _run(view: str, level: str = "state", **state) -> AppTest:
@@ -27,7 +28,7 @@ def test_router_renders():
     assert not at.exception, [e.value for e in at.exception]
 
 
-@pytest.mark.parametrize("level", ["state", "lga"])
+@pytest.mark.parametrize("level", ["state", "lga", "jss"])
 @pytest.mark.parametrize("view", VIEWS)
 def test_view_renders(view, level):
     at = _run(view, level)

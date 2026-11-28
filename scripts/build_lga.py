@@ -133,6 +133,8 @@ def build():
         "access_score_vintage": "GRID3 (see SOURCES)",
         "is_modelled": True,
         "public_primary_schools_grid3": lga["schools"],
+        # state-level MICS 2021 value applied to every LGA in the state (not an LGA measurement)
+        "learning_gap": lga["state"].map(states["learning_gap"]) if "learning_gap" in states else 0.0,
     })
     out = validate_units(out).sort_values(["state_name", "unit_name"]).reset_index(drop=True)
 

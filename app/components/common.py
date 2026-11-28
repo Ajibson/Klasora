@@ -18,7 +18,8 @@ from klasora.config import PARAMS  # noqa: E402
 from klasora.data import available_levels, load_units  # noqa: E402
 from klasora.model.gaps import compute_gaps  # noqa: E402
 
-LEVEL_LABELS = {"state": "States · published data", "lga": "LGAs · modelled drill-down"}
+LEVEL_LABELS = {"state": "Primary · states (published)", "lga": "Primary · LGAs (modelled)",
+                "jss": "Junior secondary · states (published)"}
 
 
 def current_level() -> str:

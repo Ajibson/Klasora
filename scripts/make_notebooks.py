@@ -397,6 +397,126 @@ print("Expected enrolment = places x uptake, so it is always reported as a low/b
 ]
 
 
+NOTEBOOKS["00_global_context.ipynb"] = [
+    md("""
+# 00 · Global context: why Nigeria, why primary-to-secondary
+
+The track asks us to analyse global trends in basic education access, learning quality, out-of-school populations
+and gender parity. This notebook uses World Bank WDI aggregates (CC BY 4.0; `data/processed/global_wdi.csv`, built by
+`scripts/build_global.py`) for the world, Sub-Saharan Africa, South Asia and lower-middle-income countries.
+Nigeria's own WDI completion series stops in 2010, so Nigeria figures come from MICS 2021 (household survey,
+UNICEF fact sheets 2023) and are **not strictly comparable** with the WDI series.
+"""),
+    code(SETUP),
+    code('''w = pd.read_csv(ROOT / "data/processed/global_wdi.csv")
+AREAS = ["World", "South Asia", "Lower-middle income", "Sub-Saharan Africa"]
+COL = {"World": INK, "South Asia": "#1ba7a0", "Lower-middle income": "#7c6fd6", "Sub-Saharan Africa": "#e8a33d"}
+latest = (w[w.area.isin(AREAS)].sort_values("year").groupby(["indicator", "area"]).tail(1)
+          .pivot(index="area", columns="indicator", values="value").round(1))
+latest'''),
+    md("## Completion falls sharply after primary, most of all in Sub-Saharan Africa"),
+    code('''fig, axes = plt.subplots(1, 2, figsize=(10, 3.6), sharey=True)
+for ax, code_, title in [(axes[0], "SE.PRM.CMPT.ZS", "Primary completion"),
+                         (axes[1], "SE.SEC.CMPT.LO.ZS", "Lower-secondary completion")]:
+    for a in AREAS:
+        d = w[(w.indicator_code == code_) & (w.area == a)]
+        ax.plot(d.year, d.value, color=COL[a], lw=2.4 if a == "Sub-Saharan Africa" else 1.6)
+        ax.annotate(f"{a} {d.value.iloc[-1]:.0f}%", (d.year.iloc[-1], d.value.iloc[-1]), xytext=(4, 0),
+                    textcoords="offset points", fontsize=7, color=COL[a], va="center")
+    ax.set_title(title); ax.set_ylim(20, 100); ax.set_xlim(2000, 2031)
+axes[1].scatter([2021], [68], color=RED, marker="D", zorder=5)
+axes[1].annotate("Nigeria 68% (MICS 2021)", (2021, 68), xytext=(4, -10), textcoords="offset points", fontsize=7, color=RED)
+axes[0].set_ylabel("% of cohort")
+plt.tight_layout(); plt.show()'''),
+    md("## Learning poverty and gender parity"),
+    code('''lp = w[(w.indicator_code == "SE.LPV.PRIM") & (w.year == 2019) & w.area.isin(AREAS)].sort_values("value")
+gp = (w[w.indicator_code.isin(["SE.ENR.PRIM.FM.ZS", "SE.ENR.SECO.FM.ZS"]) & w.area.isin(AREAS + ["Nigeria"])]
+      .sort_values("year").groupby(["indicator", "area"]).tail(1).pivot(index="area", columns="indicator", values="value"))
+fig, ax = plt.subplots(figsize=(6, 2.4))
+ax.barh(lp.area, lp.value, color=[COL[a] for a in lp.area], height=0.55)
+for y, v in enumerate(lp.value):
+    ax.text(v + 1, y, f"{v:.0f}%", va="center", fontsize=8)
+ax.set_xlim(0, 100); ax.set_title("Learning poverty, 2019 (share of 10-year-olds who cannot read a simple text)")
+plt.tight_layout(); plt.show()
+gp.round(2)'''),
+    md("""
+**Takeaways for Klasora**
+
+* Sub-Saharan Africa has the lowest lower-secondary completion and the highest learning poverty of the regions shown,
+  so the primary-to-secondary step and learning quality are where resources are most often wasted.
+* Nigeria (MICS 2021): primary completion 73% falls to 68% at junior secondary, and only 27% of children aged 7–14
+  have foundational reading. Klasora therefore covers primary *and* junior secondary allocation, weights by learning
+  poverty, and targets reusable materials (notebook 06).
+* Gender parity in primary enrolment is close to 1 in the aggregates; Sub-Saharan Africa's secondary parity is
+  lower (see table). Within Nigeria, state-level gaps are large (notebook 06).
+"""),
+]
+
+NOTEBOOKS["06_retention_gender_learning_sustainability.ipynb"] = [
+    md("""
+# 06 · Retention, gender, learning and sustainability targeting
+
+Covers the remaining track objectives with published state data:
+
+* **Retention:** MICS 2021 primary vs junior secondary completion; JSS-age out-of-school (MICS rate × UBEC 2022
+  population 12–14); public JSS 1 places per Primary 6 completer (UBEC 2022 Tables 4.8 and 5.1).
+* **Gender:** girls per boy enrolled (UBEC Table 1.4), girls' foundational reading (MICS 2021).
+* **Learning:** foundational reading and numeracy (MICS 2021, ages 7–14).
+* **Sustainability:** where sustainability curricula and reusable materials should go first
+  (`klasora/sustainability.py`): flood exposure (NIHSA 2026), learning gap, JSS Basic Science textbook gap.
+"""),
+    code(SETUP),
+    code('''s = compute_gaps(load_units("state"), PARAMS)
+print(f"Primary completion 73% -> JSS completion 68% nationally (MICS 2021, p.8)")
+print(f"JSS-age children out of school (derived): {s.jss_oos.sum():,.0f} (MICS publishes 3,917,000)")
+print(f"Public JSS1 2022 per P6 completer 2021: {s.jss1_enrol_2022.sum() / s.p6_completed_2021.sum():.3f}")
+print(f"Public JSS: {s.jss_enrol.sum() / s.jss_teachers.sum():.1f} learners per teacher, "
+      f"{s.jss_enrol.sum() / s.jss_classrooms.sum():.1f} per classroom")
+s.nlargest(8, "completion_drop_pp")[["unit_name", "primary_completion_pct", "jss_completion_pct", "completion_drop_pp",
+                                     "jss_oos_rate_pct", "jss_oos"]]'''),
+    code('''d = s.sort_values("jss_completion_pct")
+fig, ax = plt.subplots(figsize=(7, 7))
+ax.hlines(d.unit_name, d.jss_completion_pct, d.primary_completion_pct, color=GRAY, lw=2)
+ax.scatter(d.primary_completion_pct, d.unit_name, color=BLUE, s=22, label="Primary", zorder=3)
+ax.scatter(d.jss_completion_pct, d.unit_name, color=RED, s=22, label="Junior secondary", zorder=3)
+ax.set_xlabel("Completion rate, % (MICS 2021)"); ax.legend(loc="lower right", frameon=False)
+ax.set_title("Completion falls between primary and junior secondary, most in the North")
+plt.tight_layout(); plt.show()'''),
+    md("## Gender"),
+    code('''g = s[["unit_name", "pry_gpi", "jss_gpi", "reading_female_pct", "reading_male_pct"]].copy()
+g["girls_jss1_per_p6"] = s.jss1_enrol_2022_female / s.p6_completed_2021_female
+print(f"National girls per boy enrolled: primary {s.pry_enrol_female.sum() / s.pry_enrol_male.sum():.3f}, "
+      f"JSS {s.jss_enrol_female.sum() / s.jss_enrol_male.sum():.3f}")
+g.sort_values("pry_gpi").head(8).round(2)'''),
+    md("## Learning"),
+    code('''fig, ax = plt.subplots(figsize=(6.5, 4.2))
+ax.scatter(s.reading_total_pct, s.oos_rate * 100, s=26, color=BLUE, edgecolor="white", lw=0.8)
+for _, r in s.nsmallest(5, "reading_total_pct").iterrows():
+    ax.annotate(r.unit_name, (r.reading_total_pct, r.oos_rate * 100), xytext=(4, 2), textcoords="offset points", fontsize=7)
+ax.set_xlabel("Children 7-14 with foundational reading, % (MICS 2021)"); ax.set_ylabel("Primary out-of-school rate, %")
+ax.set_title("Where children are out of school, those in school are also learning least")
+plt.tight_layout(); plt.show()
+print("Spearman:", round(s.reading_total_pct.corr(s.oos_rate, method="spearman"), 2))'''),
+    md("## Sustainability-learning targeting"),
+    code('''from klasora.sustainability import SustainInput, allocate
+t, m = allocate(SustainInput(budget_ngn_million=2_000))
+print({k: round(v, 2) if isinstance(v, float) else v for k, v in m.items()})
+t.head(10)[["unit_name", "priority", "c_climate", "c_learning", "c_materials", "kits", "learners_reached"]].round(2)'''),
+    code('''rows = []
+for name, w_ in {"equal": (1, 1, 1), "flood only": (1, 0, 0), "learning only": (0, 1, 0), "materials only": (0, 0, 1)}.items():
+    top = allocate(SustainInput(2_000, *w_))[0].head(5).unit_name.tolist()
+    rows.append({"weights": name, "top 5 states": ", ".join(top)})
+pd.DataFrame(rows)'''),
+    md("""
+Borno and Nasarawa stay in the top five under equal, flood-only and learning-only weights: they combine high flood
+exposure with very low foundational reading. A materials-only weighting picks a different set (southern states with
+large JSS enrolments and few Basic Science books per learner), so **the weights are a real policy choice**, which is
+why the app exposes them as sliders. Reusing each class kit for 4 years avoids printing new copies for 3 later
+cohorts (SDG 12).
+"""),
+]
+
+
 def main():
     NB_DIR.mkdir(exist_ok=True)
     for name, cells in NOTEBOOKS.items():

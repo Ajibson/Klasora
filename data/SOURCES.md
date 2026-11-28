@@ -153,3 +153,90 @@ Raw files live in `data/raw/<dataset>/`. Hand-transcribed state tables live in `
 3. **UBEC 2023 approved budget / UBEC intervention unit costs** for a classroom unit cost (Budget Office of the Federation, 2023 Appropriation Act, UBEC line items).
 4. **Official SUBEB/CONPSS teacher salary scale** (National Salaries, Incomes and Wages Commission) for an annual teacher cost.
 5. Tribune "Nigeria short of 43,456 classrooms – UBEC report" (https://tribuneonlineng.com/nigeria-short-of-43456-classrooms-ubec-report) returned 403; it may state UBEC's classroom gap and standard.
+
+---
+
+## 7. Climate / flood exposure by state
+
+### NIHSA_AFO_2026: 2026 Annual Flood Outlook, community risk classes
+- **Publisher:** Nigeria Hydrological Services Agency (NIHSA), Federal Ministry of Water Resources and Sanitation. The AFO is the official annual flood-risk outlook.
+- **URL (data):** https://nihsa.gov.ng/papi/api/data/afo_risk. This is the public JSON behind the NIHSA "Flood Outlook atlas" (https://nihsa.gov.ng/atlas/index.html), layer "Annual Flood Outlook — Risk Class", marked `free: true`, `periods: ["2026"]`, 30,815 records. The layer catalogue is at https://nihsa.gov.ng/papi/api/data/catalog.
+- **Files:** `data/raw/nihsa_afo_2026/afo_risk.json` (13.9 MB; one record per community with `state`, `lga`, `place_name`, lat/lng and `risk_level` = HIGH / MEDIUM / LOW FLOOD RISK) and `data/raw/nihsa_afo_2026/catalog.json`.
+- **Licence:** Government data; no licence stated. Cite as NIHSA (2026).
+- **Vintage:** 2026 AFO (launched in Abuja, about mid-April 2026). Forward-looking **risk** (modelled outlook), not observed impact.
+- **Used for:** state-level flood-exposure indicator for prioritising climate and sustainability education.
+- **Transcribed to:** `data/raw/manual/climate_flood_by_state.csv` (37 rows, all states). We aggregated the community records by state. Columns:
+  - `high_risk_lgas_n`: distinct LGAs with at least one High Flood Risk community. **Headline indicator.**
+  - `medium_risk_lgas_n`: distinct LGAs with at least one Medium Flood Risk community.
+  - `lgas_with_any_listed_community_n`: distinct LGAs with any listed community.
+  - `high_risk_communities_n`, `medium_risk_communities_n`, `low_risk_communities_n`: counts of community records.
+  - LGA names were matched case-insensitively within each state. "Fct" was renamed "FCT".
+- **Reconciliation with the official headline:** ThisDay, "FG Unveils 2026 Outlook: 14,000 Communities Across 266 LGAs in 33 States Face High Flood Risk" (Folalumi Alaran and Michael Olugbode, ~Apr 2026, https://www.thisdaylive.com/2026/04/16/fg-unveils-2026-outlook-14000-communities-across-266-lgas-in-33-states-face-high-flood-risk/) gives these figures:
+
+  | Risk class | ThisDay | Our aggregation |
+  |---|---|---|
+  | High | 14,118 communities, 266 LGAs, 33 states + FCT | 14,241 records (14,080 unique state/LGA/place), **266 LGAs exact**, 34 incl. FCT exact |
+  | Medium | 15,597 communities, 405 LGAs | 15,651 records, 407 LGAs |
+  | Low | 923 communities, 77 LGAs | **923, 77 exact** |
+- **Status:** VERIFIED (downloaded and aggregated; LGA totals reconcile with the official launch figures).
+- **Limitations:**
+  - These are counts, not a normalised index. Large states with many LGAs score higher, so divide by the number of LGAs in each state (COD-AB admin2) if you need a share.
+  - The outlook is a modelled hazard for 2026 only. It does not measure vulnerability (poverty, adaptive capacity) or drought and heat.
+  - Akwa Ibom, Ekiti and Katsina have **0** high-risk LGAs. This is a true zero in the source, not missing data.
+  - Some results look counter-intuitive: Rivers has 1 high-risk LGA despite heavy flooding in 2022. Do not treat the outlook as a measure of historical impact.
+  - About 400 records are duplicate state/LGA/place names, so community counts are approximate.
+  - The 2025 AFO PDF (176 high-risk LGAs) with its state list was **not found** online. The 2026 atlas data replaces it.
+
+---
+
+## 8. Global education trends
+
+### WDI_EDU: World Bank World Development Indicators, education series
+- **Publisher:** World Bank. API: `https://api.worldbank.org/v2/country/WLD;SSF;SAS;LMC;NGA/indicator/<CODE>?format=json&per_page=2000&date=2000:2025`. The API reports source 2 (WDI) as last updated 2026-11-11. HD.HCI.LAYS comes from source 63 (Human Capital Index), last updated 2020-09-21.
+- **Licence:** CC BY 4.0.
+- **Files:** `data/raw/wdi/raw/<CODE>.json` (10 raw responses) and `data/raw/wdi/wdi_education.csv` (long format: country_code, country_name, indicator_code, indicator_name, year, value; nulls dropped; 678 rows). The API gives an empty `countryiso3code` for Lower middle income (id `XN`); we recoded it to `LMC`.
+- **Indicators:** SE.PRM.CMPT.ZS, SE.SEC.CMPT.LO.ZS, SE.PRM.UNER.ZS, SE.SEC.UNER.LO.ZS, SE.ENR.PRIM.FM.ZS, SE.ENR.SECO.FM.ZS, SE.LPV.PRIM, HD.HCI.LAYS, SE.PRM.ENRL.TC.ZS, SE.XPD.TOTL.GD.ZS. Every request succeeded.
+- **Coverage gaps:**
+  - SE.PRM.UNER.ZS has values only for NGA and LMC.
+  - SE.SEC.UNER.LO.ZS has values only for LMC.
+  - SE.LPV.PRIM has no NGA value for 2000–2025.
+  - HD.HCI.LAYS covers NGA only (2017, 2018, 2020).
+  - Nigeria's completion rates and pupil-teacher ratio stop at 2010.
+- **Vintage:** 2000 to the latest available year (up to 2025).
+- **Status:** VERIFIED (downloaded).
+
+---
+
+## 9. Extended state tables (retention, gender, learning, materials), added Sat 28 Nov 2026
+
+All files are in `data/raw/manual/` and joined into `data/processed/state_master.csv` by `scripts/build_processed.py`.
+
+### UBEC_DIGEST_2022 (more tables): `ubec_digest_2022_extended.csv`
+- **How:** extracted from the PDF text layer by `scripts/extract_ubec_tables.py`. No manual retyping. The script handles state names that wrap across lines.
+- **Check:** **every column equals the national row printed in the Digest** (the script prints the check).
+- **Tables used:**
+  - T1.3, pp.9–10: population aged 12–14 by sex.
+  - T1.4, pp.11–12: primary and JSS enrolment by sex.
+  - T3.3, p.18: JSS classrooms (total, good, bad).
+  - T4.6, pp.27–28: Primary 6 enrolment.
+  - T4.8, pp.31–32: JSS 1 enrolment by sex. Note: the national row is misspelt "Nationall" in the PDF.
+  - T5.1, pp.34–35: learners who completed Primary 6 in 2021, by sex.
+  - T6.16, pp.68–69: JSS teachers.
+  - T8.3, pp.116–117: JSS learner instructional materials. Basic Science & Technology and Social Studies books are summed over JSS 1–3.
+- **Data note:** T4.8 JSS totals differ slightly from T1.4 for some states (for example Abia: 33,676 vs 33,796). T1.4 is used for enrolment; T4.8 only for JSS 1.
+
+### MICS 2021 state tables from UNICEF_EDU_FACTSHEETS_2023
+- **`mics2021_state_foundational_learning.csv`**
+  - Table "Foundational reading/numeracy skills (7 to 14) by state", printed p.23.
+  - Total, male and female, for reading and numeracy.
+  - Read from the rendered table image.
+- **`mics2021_state_jss_oos_rate.csv`**
+  - Figure 39, printed p.27, read from map labels.
+  - Cross-check: the source text says the same seven states exceed 50% as at primary, with Jigawa replacing Sokoto. ✔
+- **`mics2021_state_completion_rates.csv`**
+  - Figures 5 and 6, printed p.9: primary and junior secondary completion.
+  - Cross-checks: Anambra is highest (99) and Bauchi lowest (30) at primary; Abia, Rivers, Yobe and Gombe show no steep decline from primary to JSS. ✔
+  - National rates are primary 73% and JSS 68% (p.8).
+- **Derived:**
+  - JSS-age out-of-school children = JSS rate × UBEC T1.3 population aged 12–14. This gives 3.98M; MICS publishes 3.917M.
+  - Learning gap = 1 − reading share.

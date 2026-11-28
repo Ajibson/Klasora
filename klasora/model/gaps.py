@@ -27,7 +27,9 @@ def compute_gaps(units: pd.DataFrame, params: dict[str, Param]) -> pd.DataFrame:
     df["teacher_gap_full"] = np.maximum(0.0, (L + O) / tau_t - T)
     df["classroom_gap_full"] = np.maximum(0.0, (L + O) / tau_c - C)
     df["oos_rate"] = np.where(df["primary_age_pop"] > 0, O / df["primary_age_pop"], np.nan)
-    df["weight"] = 1.0 + lam * (1.0 - df["access_score"])
+    gamma = params["learning_weight"].value if "learning_weight" in params else 0.0
+    learning_gap = df["learning_gap"].fillna(0.0) if "learning_gap" in df else 0.0
+    df["weight"] = 1.0 + lam * (1.0 - df["access_score"]) + gamma * learning_gap
     return df
 
 

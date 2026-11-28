@@ -82,7 +82,7 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
     notes: list[str] = []
 
     redeploy = inp.redeploy
-    if redeploy and inp.level == "state":
+    if redeploy and inp.level in ("state", "jss"):
         redeploy = False
         notes.append("Redeployment is only modelled within a state, so it is disabled at state level.")
     if redeploy and gaps["is_modelled"].any():

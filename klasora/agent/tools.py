@@ -18,6 +18,7 @@ from klasora.impact.metrics import METRIC_DEFINITIONS
 from klasora.model.gaps import compute_gaps, national_summary
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, get_scenario, run_scenario
 from klasora.schema import METRIC_COLUMNS
+from klasora.sustainability import SustainInput, allocate
 
 
 class ToolError(ValueError):
@@ -38,6 +39,14 @@ GAP_METRICS = {
     "ltr": ("ltr", "Learners per teacher"),
     "lcr": ("lcr", "Learners per classroom"),
     "teacher_surplus": ("teacher_surplus", "Teachers above what current learners need at the target ratio"),
+    # state level only (published MICS 2021 / UBEC 2022 / NIHSA 2026 columns)
+    "reading": ("reading_total_pct", "% of children 7-14 with foundational reading (MICS 2021)"),
+    "jss_completion": ("jss_completion_pct", "Junior secondary completion rate, % (MICS 2021)"),
+    "completion_drop": ("completion_drop_pp", "Primary minus JSS completion, percentage points (MICS 2021)"),
+    "jss_oos": ("jss_oos", "JSS-age (12-14) children out of school (MICS 2021 rate x UBEC 2022 population)"),
+    "girls_per_boy_primary": ("pry_gpi", "Girls enrolled per boy, public primary (UBEC 2022)"),
+    "girls_per_boy_jss": ("jss_gpi", "Girls enrolled per boy, public JSS (UBEC 2022)"),
+    "flood_risk": ("flood_high_risk_lga_share", "Share of LGAs at high flood risk (NIHSA 2026)"),
 }
 
 TOOL_DEFINITIONS = [
@@ -119,6 +128,26 @@ TOOL_DEFINITIONS = [
         },
     },
     {
+        "name": "plan_sustainability_kits",
+        "description": (
+            "Rank states for sustainability curricula and reusable learning materials (flood exposure, learning gap, "
+            "materials gap) and allocate a budget for reusable class kits. Returns the ranking, kits per state, "
+            "learners reached, single-use books avoided and the gain over untargeted spreading. Costs in NGN million."),
+        "input_schema": {
+            "type": "object",
+            "properties": {
+                "budget_ngn_million": {"type": "number", "minimum": 0},
+                "weight_flood": {"type": "number", "minimum": 0, "maximum": 2},
+                "weight_learning": {"type": "number", "minimum": 0, "maximum": 2},
+                "weight_materials": {"type": "number", "minimum": 0, "maximum": 2},
+                "max_coverage": {"type": "number", "minimum": 0.05, "maximum": 1,
+                                 "description": "Max share of a state's JSS classes that get a kit (default 0.5)."},
+                "top_n": {"type": "integer", "minimum": 1, "maximum": 37},
+            },
+            "required": ["budget_ngn_million"],
+        },
+    },
+    {
         "name": "explain_assumptions",
         "description": "List every model parameter (value, status, note), metric definitions, and the data sources and vintages in use.",
         "input_schema": {"type": "object", "properties": {}},
@@ -149,8 +178,16 @@ def _records(df: pd.DataFrame, cols: list[str]) -> list[dict]:
     return [_clean(r) for r in df[cols].to_dict(orient="records")]
 
 
+STATE_ONLY_COLS = ["reading_total_pct", "jss_completion_pct", "primary_completion_pct", "completion_drop_pp",
+                   "jss_oos", "jss_oos_rate_pct", "pry_gpi", "jss_gpi", "flood_high_risk_lga_share"]
+
+
 def _gaps(ctx: ToolContext) -> pd.DataFrame:
-    return compute_gaps(load_units(ctx.level), PARAMS)
+    df = compute_gaps(load_units(ctx.level), PARAMS)
+    if ctx.level == "jss":  # JSS rows are states: attach the state-level retention/gender/learning measures
+        st = load_units("state").set_index("unit_name")[STATE_ONLY_COLS]
+        df = df.drop(columns=[c for c in STATE_ONLY_COLS if c in df]).join(st, on="unit_name")
+    return df
 
 
 def _find_unit(df: pd.DataFrame, key: str) -> pd.Series:
@@ -183,6 +220,8 @@ def get_gap_summary(ctx: ToolContext, metric: str, top_n: int = 10, state: str |
         raise ToolError(f"Unknown metric '{metric}'. Use one of {list(GAP_METRICS)}.")
     col, label = GAP_METRICS[metric]
     df = _gaps(ctx)
+    if col not in df:
+        raise ToolError(f"Metric '{metric}' is only available at state level (use the state view).")
     if state:
         s = state.strip().lower()
         df = df[(df["state_name"].str.lower() == s) | (df["state_code"].str.lower() == s)]
@@ -193,6 +232,8 @@ def get_gap_summary(ctx: ToolContext, metric: str, top_n: int = 10, state: str |
         "metric": metric, "metric_label": label, "level": ctx.level,
         "rows": _records(ranked, ["unit_id", "unit_name", "state_name", "zone", col, "learners", "teachers",
                                   "classrooms", "oos", "is_modelled"]),
+        "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos "
+                       "refer to the data level in use (primary by default; junior secondary in the JSS view).",
         "national": _clean(national_summary(df)),
         "data_provenance": _data_provenance(ranked),
         "target_ratios": {"learners_per_teacher": PARAMS["target_ltr"].value,
@@ -320,6 +361,33 @@ def compare_to_baselines(ctx: ToolContext, scenario_id: str) -> dict:
                      "not redeploy. All are scored by the same rules."}
 
 
+def plan_sustainability_kits(ctx: ToolContext, budget_ngn_million: float, weight_flood: float = 1.0,
+                             weight_learning: float = 1.0, weight_materials: float = 1.0, max_coverage: float = 0.5,
+                             top_n: int = 10) -> dict:
+    try:
+        t, m = allocate(SustainInput(float(budget_ngn_million), weight_flood, weight_learning, weight_materials,
+                                     max_coverage))
+    except ValueError as e:
+        raise ToolError(str(e)) from e
+    uplift = (m["priority_weighted_reach"] / m["priority_weighted_reach_proportional"] - 1
+              if m["priority_weighted_reach_proportional"] else None)
+    return {
+        "ranking": _records(t.head(int(top_n)), ["unit_name", "priority", "c_climate", "c_learning", "c_materials",
+                                                 "high_risk_lgas_n", "lgas_n", "reading_total_pct", "kits",
+                                                 "learners_reached"]),
+        "inputs": _clean({"budget_ngn_million": budget_ngn_million, "weight_flood": weight_flood,
+                          "weight_learning": weight_learning, "weight_materials": weight_materials,
+                          "max_coverage": max_coverage}),
+        "metrics": _clean({**m, "targeting_gain_vs_proportional_pct": None if uplift is None else uplift * 100}),
+        "assumptions_used": [{"key": k, "value": PARAMS[k].value, "unit": PARAMS[k].unit, "status": PARAMS[k].status}
+                             for k in ("kit_cost", "kit_learners", "kit_reuse_years")],
+        "how_to_read": "c_climate = share of LGAs at high flood risk (NIHSA 2026); c_learning = share of children "
+                       "7-14 without foundational reading (MICS 2021); c_materials = share of JSS learners without a "
+                       "Basic Science textbook (UBEC 2022). priority = weighted mean. Kits fill highest-priority states "
+                       "first up to max_coverage. single_use_books_avoided = kits x learners per kit x (reuse years-1).",
+    }
+
+
 def explain_assumptions(ctx: ToolContext) -> dict:
     return {
         "parameters": [{"key": p.key, "label": p.label, "value": p.value, "unit": p.unit, "status": p.status,
@@ -339,6 +407,7 @@ _DISPATCH = {
     "run_scenario": run_scenario_tool,
     "compare_scenarios": compare_scenarios,
     "compare_to_baselines": compare_to_baselines,
+    "plan_sustainability_kits": plan_sustainability_kits,
     "explain_assumptions": explain_assumptions,
 }
 

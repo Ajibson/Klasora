@@ -45,7 +45,7 @@ grid([
 st.caption("Scenarios under stated assumptions, not predictions. Full tables: docs/IMPACT_ASSESSMENT.md.")
 
 st.markdown("#### How Klasora works")
-tabs = st.tabs(["01 · Data", "02 · Model", "03 · Optimiser", "04 · Validation"])
+tabs = st.tabs(["01 · Data", "02 · Model", "03 · Optimiser", "04 · Validation", "05 · Global context"])
 with tabs[0]:
     st.markdown("""
 Harmonises **UBEC's 2022 Digest** (public primary enrolment, teachers, classrooms, schools and the 6–11 population, all
@@ -69,6 +69,52 @@ with tabs[3]:
 - Klasora is compared with **proportional** and **biggest-need-first** allocation given the same resources.
 - Notebook 05 varies every assumption: Klasora's weighted-impact advantage stays positive in all 18 runs.
 - Recorded AI answers are re-checked: any number not produced by a tool is flagged.""")
+with tabs[4]:
+    import plotly.graph_objects as go
+    from components.ui import tokens
+    from klasora.config import PROCESSED_DIR
+    w = pd.read_csv(PROCESSED_DIR / "global_wdi.csv")
+    tk = tokens()
+    colors = {"World": tk["ink"], "South Asia": "#4CBCAF", "Lower-middle income": "#C3C0FF",
+              "Sub-Saharan Africa": "#F5B544"}
+    g1, g2 = st.columns([1.6, 1], gap="large")
+    with g1:
+        st.markdown("**Lower-secondary completion: Sub-Saharan Africa is furthest behind**")
+        ls = w[(w["indicator_code"] == "SE.SEC.CMPT.LO.ZS") & (w["country_code"] != "NGA")]
+        fig = go.Figure()
+        for area, c in colors.items():
+            d = ls[ls["area"] == area]
+            fig.add_scatter(x=d["year"], y=d["value"], mode="lines", line=dict(color=c, width=2.5 if area ==
+                            "Sub-Saharan Africa" else 1.8), name=area,
+                            hovertemplate=area + " %{x}: %{y:.1f}%<extra></extra>")
+            last = d.iloc[-1]
+            fig.add_annotation(x=last["year"], y=last["value"], text=f"{area} {last['value']:.0f}%", showarrow=False,
+                               xanchor="left", xshift=6, font=dict(color=c, size=12))
+        fig.add_scatter(x=[2021], y=[68], mode="markers", marker=dict(size=10, color="#E05252", symbol="diamond"),
+                        name="Nigeria (MICS 2021)", hovertemplate="Nigeria, MICS 2021 household survey: 68%<extra></extra>")
+        fig.add_annotation(x=2021, y=68, text="Nigeria 68% (MICS 2021)", showarrow=False, yshift=-16,
+                           font=dict(color="#E05252", size=12))
+        fig.update_layout(height=360, showlegend=False, margin=dict(l=0, r=150, t=10, b=0),
+                          paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)",
+                          xaxis=dict(color=tk["muted"], showgrid=False), yaxis=dict(color=tk["muted"], range=[20, 100],
+                          gridcolor=tk["line"], ticksuffix="%"))
+        st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
+    with g2:
+        st.markdown("**Learning poverty, 2019**")
+        lp = w[(w["indicator_code"] == "SE.LPV.PRIM") & (w["year"] == 2019)].sort_values("value")
+        fig2 = go.Figure(go.Bar(x=lp["value"], y=lp["area"], orientation="h", marker_cornerradius=4,
+                                marker_color=[colors.get(a, tk["ink"]) for a in lp["area"]],
+                                text=[f"{v:.0f}%" for v in lp["value"]], textposition="outside",
+                                hovertemplate="%{y}: %{x:.1f}%<extra></extra>"))
+        fig2.update_layout(height=260, margin=dict(l=0, r=40, t=10, b=0), paper_bgcolor="rgba(0,0,0,0)",
+                           plot_bgcolor="rgba(0,0,0,0)", xaxis=dict(visible=False, range=[0, 100]),
+                           yaxis=dict(color=tk["ink"]), font=dict(color=tk["ink"]))
+        st.plotly_chart(fig2, width="stretch", config={"displayModeBar": False})
+        st.caption("Share of 10-year-olds unable to read and understand a simple text. In Nigeria, MICS 2021 finds "
+                   "only 27% of children aged 7–14 have foundational reading.")
+    st.caption("Source: World Bank WDI (CC BY 4.0), regional aggregates. Nigeria's WDI completion series ends in 2010, "
+               "so the Nigeria point uses MICS 2021 (household survey), which is not strictly comparable. "
+               "Full analysis: notebooks/00_global_context.ipynb.")
 
 left, right = st.columns([1.6, 1], gap="large")
 with left:

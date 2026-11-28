@@ -2,7 +2,7 @@
   "id": "q4",
   "label": "\ud83d\udd0e Profile: Kano",
   "question": "Give me a short profile of Kano: its gaps and what Klasora would prioritise there.",
-  "final_text": "**Kano has large gaps in both teachers and classrooms, and about one child in three is out of school.** The figures are published data, not modelled, and are mostly 2022.\n\n| Measure | Kano |\n|---|---|\n| Out-of-school children | 847,424 (rate 0.32) |\n| Learners per teacher | 78.4 (target 35) |\n| Learners per classroom | 96.0 (target 35) |\n| Teacher gap to relieve overcrowding | 47,629 |\n| Teacher gap to reach the full target | 71,841 |\n| Classroom gap to reach the full target | 78,861 |\n| Surplus teachers or classrooms | None |\n\n**What Klasora would prioritise:**\n1. **Hire teachers first.** Classes are about 2.2 times the target size for teachers and about 2.7 times for classrooms. Because Kano has no surplus teachers, redeploying within the state would not help. Teachers have to be hired.\n2. **Build classrooms alongside the teachers.** Classrooms without teachers would reach few children, and Kano has no idle seats to fill.\n3. **Target access.** Kano's access score is a low 0.51, which points to areas with few schools. The out-of-school gap is large there.\n\nI haven't run a Kano-only allocation. The optimiser works across states and can't be limited to one. I can run a national scenario and show Kano's share of it.\n\n**Assumptions and data:**\n- Out-of-school numbers combine a 2021 survey rate with 2022 population projections.\n- The access score is a proxy, based on schools per 1,000 children.\n- The 35:1 targets are sourced from policy.\n- Costs, uptake (0.7) and the 3-year horizon are team assumptions, not official figures.",
+  "final_text": "**Kano has one of the largest gaps, but a national \u20a650bn scenario puts nothing there.**\n\n**Kano's gaps (published 2022 data, with the out-of-school rate from MICS 2021):**\n- Out-of-school children: 847,424, which is 32% of children aged 6\u201311.\n- Learners per teacher: 78 (the target is 35). Learners per classroom: 96 (target 35).\n- Teachers needed to reach the target ratio: 47,629 to relieve overcrowding. The full gap is 71,841.\n- Classrooms needed for the full gap: 78,861.\n- Kano has no spare teachers or classrooms, so there is nothing local to redeploy.\n\n**What Klasora would prioritise:** In the \u20a650bn national scenario, Kano received no teachers or classrooms. The optimiser only funds places that can be fully staffed and seated at the target ratio, and it chooses the cheapest places per child. It picked Benue, Anambra, Osun, Ogun, FCT and Abia instead. Kano's gap is so large that a budget of this size would barely reduce it. Note that this is the national result, not a Kano-specific plan.\n\nIf Kano is a policy priority, I can run a scenario with a higher equity weight, or a Kano-focused budget, to see what it would take to fund Kano.\n\n**Key assumptions:** Uptake is 70%, classrooms cost \u20a68.3m, teachers cost \u20a61.5m a year over 3 years, and the ratio targets are 35. All of these except the targets are placeholders. The access score is only a proxy.",
   "tool_calls": [
     {
       "name": "get_unit_profile",
@@ -61,230 +61,222 @@
       "is_error": false
     },
     {
-      "name": "explain_assumptions",
-      "input": {},
+      "name": "run_scenario",
+      "input": {
+        "budget_ngn_million": 50000,
+        "top_n": 40
+      },
       "output": {
-        "parameters": [
+        "scenario_id": "sc_ad22e4bb0d",
+        "inputs": {
+          "level": "state",
+          "budget_ngn_million": 50000,
+          "max_classrooms": null,
+          "max_new_teachers": null,
+          "redeploy": false,
+          "commit_classrooms": false,
+          "overrides": {}
+        },
+        "metrics": {
+          "places_created": 742551,
+          "expected_enrolment": {
+            "low": 371276,
+            "base": 519786,
+            "high": 668296
+          },
+          "learners_to_target": 0.0,
+          "new_teachers": 1849,
+          "new_classrooms": 5021,
+          "teachers_redeployed": 0.0,
+          "idle_seats_used": 566817,
+          "ltr_before": 48.66,
+          "ltr_after": 49.97,
+          "cost_capital": 41674,
+          "cost_recurring": 8320,
+          "cost_redeploy": 0.0,
+          "cost_total": 49995,
+          "cost_per_place": 0.07,
+          "cost_per_expected_child": 0.1,
+          "waste_avoided": 134417,
+          "units_receiving_resources": 6
+        },
+        "top_allocations": [
+          {
+            "unit_id": "NG-BE",
+            "unit_name": "Benue",
+            "state_name": "Benue",
+            "new_teachers": 1051,
+            "new_classrooms": 0.0,
+            "net_redeployed": 0.0,
+            "places": 125470,
+            "learners_to_target": 0.0,
+            "ltr_before": 28.59,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-AN",
+            "unit_name": "Anambra",
+            "state_name": "Anambra",
+            "new_teachers": 0.0,
+            "new_classrooms": 2006,
+            "net_redeployed": 0.0,
+            "places": 112778,
+            "learners_to_target": 0.0,
+            "ltr_before": 22.91,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-OS",
+            "unit_name": "Osun",
+            "state_name": "Osun",
+            "new_teachers": 798,
+            "new_classrooms": 0.0,
+            "net_redeployed": 0.0,
+            "places": 84283,
+            "learners_to_target": 0.0,
+            "ltr_before": 27.43,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-OG",
+            "unit_name": "Ogun",
+            "state_name": "Ogun",
+            "new_teachers": 0.0,
+            "new_classrooms": 2075,
+            "net_redeployed": 0.0,
+            "places": 72625,
+            "learners_to_target": 0.0,
+            "ltr_before": 28.74,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-FC",
+            "unit_name": "FCT",
+            "state_name": "FCT",
+            "new_teachers": 0.0,
+            "new_classrooms": 727,
+            "net_redeployed": 0.0,
+            "places": 25445,
+            "learners_to_target": 0.0,
+            "ltr_before": 16.46,
+            "ltr_after": 18.5,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-AB",
+            "unit_name": "Abia",
+            "state_name": "Abia",
+            "new_teachers": 0.0,
+            "new_classrooms": 213,
+            "net_redeployed": 0.0,
+            "places": 16340,
+            "learners_to_target": 0.0,
+            "ltr_before": 32.45,
+            "ltr_after": 35.0,
+            "is_modelled": false
+          }
+        ],
+        "units_receiving_resources": 6,
+        "redeployment_flows": [],
+        "notes": [],
+        "assumptions_used": [
           {
             "key": "target_ltr",
-            "label": "Target learners per teacher (primary)",
             "value": 35,
             "unit": "learners/teacher",
-            "status": "SOURCED",
-            "range": [
-              30,
-              40
-            ],
-            "note": "National Policy on Education 2013, s.20 (1:35). UBEC's 194,876 shortage uses the same norm."
+            "status": "SOURCED"
           },
           {
             "key": "target_lcr",
-            "label": "Target learners per classroom (primary)",
             "value": 35,
             "unit": "learners/classroom",
-            "status": "SOURCED",
-            "range": [
-              35,
-              50
-            ],
-            "note": "UBE minimum standard (35), as used by the national school census portal."
+            "status": "SOURCED"
           },
           {
             "key": "uptake",
-            "label": "Enrolment uptake per place created",
             "value": 0.7,
             "unit": "share",
-            "status": "ASSUMPTION",
-            "range": [
-              0.5,
-              0.9
-            ],
-            "note": "Share of new places in high-OOS areas that are actually filled. Team assumption; varied in sensitivity analysis."
+            "status": "ASSUMPTION"
           },
           {
             "key": "horizon_years",
-            "label": "Planning horizon",
             "value": 3,
             "unit": "years",
-            "status": "ASSUMPTION",
-            "range": [
-              1,
-              5
-            ],
-            "note": "Years of teacher salary counted against the budget."
+            "status": "ASSUMPTION"
           },
           {
             "key": "cost_classroom",
-            "label": "Cost per classroom built",
             "value": 8.3,
             "unit": "NGN million",
-            "status": "ASSUMPTION",
-            "range": [
-              3.4,
-              15.0
-            ],
-            "note": "No official unit cost found. Base follows a reported UBEC 2023 budget average (\u2248\u20a68.3m per classroom, source page offline); low follows a reported \u20a613.5m 4-classroom block. Unverified."
+            "status": "ASSUMPTION"
           },
           {
             "key": "cost_teacher_year",
-            "label": "Annual cost per new teacher",
             "value": 1.5,
             "unit": "NGN million/year",
-            "status": "ASSUMPTION",
-            "range": [
-              0.84,
-              2.5
-            ],
-            "note": "No official salary scale obtained. Low = statutory minimum wage floor (\u20a670,000/month, 2024 Act, verified); base and high are team assumptions including employer costs."
+            "status": "ASSUMPTION"
           },
           {
             "key": "cost_redeploy",
-            "label": "One-off cost per teacher redeployed",
             "value": 0.25,
             "unit": "NGN million",
-            "status": "ASSUMPTION",
-            "range": [
-              0.1,
-              0.5
-            ],
-            "note": "Relocation allowance; team assumption."
+            "status": "ASSUMPTION"
           },
           {
             "key": "max_redeploy_share",
-            "label": "Max share of surplus teachers that can move",
             "value": 0.3,
             "unit": "share",
-            "status": "ASSUMPTION",
-            "range": [
-              0.1,
-              0.5
-            ],
-            "note": ""
+            "status": "ASSUMPTION"
           },
           {
             "key": "equity_weight",
-            "label": "Equity weight toward low-access areas (\u03bb)",
             "value": 0.0,
             "unit": "weight",
-            "status": "ASSUMPTION",
-            "range": [
-              0.0,
-              2.0
-            ],
-            "note": "Policy choice, not data."
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_cost",
+            "value": 0.2,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_learners",
+            "value": 40,
+            "unit": "learners",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_reuse_years",
+            "value": 4,
+            "unit": "years",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "learning_weight",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION"
           },
           {
             "key": "quality_weight",
-            "label": "Quality weight: relieving overcrowding (\u03bc)",
             "value": 0.5,
             "unit": "weight",
-            "status": "ASSUMPTION",
-            "range": [
-              0.0,
-              1.0
-            ],
-            "note": "Policy choice, not data."
+            "status": "ASSUMPTION"
           }
         ],
-        "status_meaning": {
-          "SOURCED": "cited source",
-          "TO_VERIFY": "citation being checked",
-          "ASSUMPTION": "team modelling choice",
-          "PLACEHOLDER": "temporary, not sourced"
-        },
-        "metric_definitions": {
-          "places_created": "\u03a3 places filled by out-of-school children (optimiser output; a supply-side measure)",
-          "expected_enrolment": "uptake \u00d7 places_created (low/base/high uptake)",
-          "learners_to_target": "target_ltr \u00d7 teachers assigned to relieve existing overcrowding",
-          "ltr_before": "\u03a3 learners / \u03a3 teachers",
-          "ltr_after": "(\u03a3 learners + places_created) / (\u03a3 teachers + new teachers)",
-          "teachers_redeployed": "\u03a3 teachers moved between units within the same state (modelled LGA layer only)",
-          "idle_seats_used": "\u03a3 min(places, target_lcr \u00d7 classroom surplus)",
-          "cost_capital": "cost_classroom \u00d7 new classrooms",
-          "cost_recurring": "horizon_years \u00d7 cost_teacher_year \u00d7 new teachers",
-          "cost_redeploy": "cost_redeploy \u00d7 teachers redeployed",
-          "cost_per_place": "total cost / places_created",
-          "cost_per_expected_child": "total cost / expected_enrolment (base uptake)",
-          "waste_avoided": "teachers_redeployed \u00d7 (horizon \u00d7 cost_teacher_year \u2212 cost_redeploy) + (idle_seats_used / target_lcr) \u00d7 cost_classroom"
-        },
-        "data": {
-          "fields": {
-            "learners": {
-              "sources": [
-                "UBEC_DIGEST_2022:T1.4"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "teachers": {
-              "sources": [
-                "UBEC_DIGEST_2022:T6.9"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "classrooms": {
-              "sources": [
-                "UBEC_DIGEST_2022:T3.2"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "oos": {
-              "sources": [
-                "derived:MICS2021_rate(UNICEF_EDU_FACTSHEETS_2023:Fig38)xUBEC_DIGEST_2022:T1.2"
-              ],
-              "vintages": [
-                "rate 2021; population 2022"
-              ]
-            },
-            "primary_age_pop": {
-              "sources": [
-                "UBEC_DIGEST_2022:T1.2 (NPC projection, ages 6-11)"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            },
-            "access_score": {
-              "sources": [
-                "derived:UBEC_DIGEST_2022:T2.1 schools per 1k children 6-11 (proxy)"
-              ],
-              "vintages": [
-                "2022"
-              ]
-            }
-          },
-          "rows_modelled": 0,
-          "rows_total": 37
-        },
-        "presets": {
-          "hope_edu_classrooms_only": {
-            "label": "Hope-Edu: 13,000 classrooms, no new teachers",
-            "max_classrooms": 13000,
-            "max_new_teachers": 0,
-            "sources": [
-              "EV_HOPE_EDU"
-            ]
-          },
-          "hope_edu_staffed": {
-            "label": "Hope-Edu classrooms + teachers to staff them",
-            "max_classrooms": 13000,
-            "max_new_teachers": 194876,
-            "sources": [
-              "EV_HOPE_EDU",
-              "EV_UBEC_SHORTAGE"
-            ]
-          }
-        }
+        "solver_status": "optimal",
+        "how_to_read": "Every place is staffed at the target learner-teacher ratio and has a classroom seat, using new, redeployed, or existing SPARE teachers/classrooms in the same unit (units already below the target ratio). Places therefore never add to overcrowded classes. The national learners-per-teacher figure can rise when spare capacity is used, because more children are enrolled with the same teachers. metrics.idle_seats_used counts places that use existing empty classroom seats.",
+        "reminder": "Scenario under stated assumptions, not a prediction. Costs in NGN million."
       },
       "is_error": false
     }
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T11:06:23+00:00"
+  "recorded_at": "2026-11-28T14:13:29+00:00"
 }

@@ -12,7 +12,8 @@ from components.ui import AMOUNT, SCALE, SCALE_REVERSED, theme_type, tokens
 from klasora.config import PROCESSED_DIR
 
 GEO = {"state": (PROCESSED_DIR / "geo" / "states.geojson", "properties.shapeISO"),
-       "lga": (PROCESSED_DIR / "geo" / "lgas.geojson", "properties.adm2_pcode")}
+       "lga": (PROCESSED_DIR / "geo" / "lgas.geojson", "properties.adm2_pcode"),
+       "jss": (PROCESSED_DIR / "geo" / "states.geojson", "properties.shapeISO")}
 SCHOOLS = PROCESSED_DIR / "geo" / "public_primary_schools.csv"
 
 
@@ -33,11 +34,12 @@ def choropleth(df: pd.DataFrame, value: str, level: str, label: str, fmt: str = 
     for i, lab in enumerate(hover_cols.values(), start=1):
         hover += f"<br>{lab}: %{{customdata[{i}]}}"
     fig = go.Figure(go.Choropleth(
-        geojson=_geojson(level), featureidkey=GEO[level][1], locations=df["unit_id"], z=df[value],
+        geojson=_geojson(level), featureidkey=GEO[level][1], z=df[value],
+        locations=df["unit_id"].str.replace("-JSS", "", regex=False),
         zmin=zmin, zmax=zmax, customdata=custom, hovertemplate=hover + "<extra></extra>",
         colorscale=[[i / 4, c] for i, c in enumerate(
             AMOUNT[theme_type()] if amount else (SCALE if higher_is_worse else SCALE_REVERSED))],
-        marker_line_color=t["bg"], marker_line_width=0.8 if level == "state" else 0.25,
+        marker_line_color=t["bg"], marker_line_width=0.25 if level == "lga" else 0.8,
         colorbar=dict(title=None, thickness=10, len=0.6, tickformat=fmt, outlinewidth=0,
                       tickfont=dict(color=t["muted"], family="JetBrains Mono", size=11)),
     ))

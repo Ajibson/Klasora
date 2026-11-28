@@ -2,7 +2,7 @@
   "id": "q5",
   "label": "\ud83d\udcd0 How are these numbers made?",
   "question": "How do you calculate these numbers, and what are the main assumptions I should know about?",
-  "final_text": "**How it works:** The optimiser picks where to put new teachers and classrooms so that it places as many out-of-school children as possible and relieves as much overcrowding as possible within your budget. Results are scenarios, not predictions.\n\n**Data (all state-level, 2022 unless noted):**\n- Learners, teachers and classrooms come from the UBEC Digest 2022.\n- Out-of-school children are modelled. They combine the 2021 MICS out-of-school rate (UNICEF factsheets) with the 2022 UBEC child population (ages 6\u201311).\n- The access score is a proxy based on schools per 1,000 children.\n\n**Sourced standards:**\n- 35 learners per teacher (National Policy on Education).\n- 35 learners per classroom (UBE minimum standard).\n\n**Assumptions to treat with caution (team choices, not official figures):**\n- **Uptake:** 70% of new places are filled (tested range 50\u201390%). \"Expected enrolment\" is places multiplied by uptake.\n- **Classroom cost:** \u20a68.3m each. No official unit cost was found, so this is unverified (range \u20a63.4\u201315m).\n- **Teacher cost:** \u20a61.5m per year (range \u20a60.84\u20132.5m). Only the low end, the minimum wage, is verified.\n- **Planning horizon:** 3 years of salary counted against the budget.\n- **Redeployment:** \u20a60.25m per teacher moved. At most 30% of surplus teachers can move, and only within a state.\n- **Policy weights:** equity weight 0 and quality weight 0.5. These are your policy choices, not data.\n\n**Main caveats:**\n- Costs are the weakest inputs. Changing them could change the rankings and the number of children reached.\n- The 2022 and 2021 vintages are not current.\n- Classrooms built without teachers may reach few children.\n\nTell me a budget and I can run a scenario and test it against different cost or uptake assumptions.",
+  "final_text": "**How the numbers are produced**\n\nKlasora takes state-level data on learners, teachers, classrooms and out-of-school (OOS) children. It then runs an optimiser that chooses where new teachers and classrooms do the most good within your budget. It aims to place out-of-school children and relieve overcrowding. It produces scenarios, not predictions.\n\n- **Targets:** 35 learners per teacher and 35 per classroom (National Policy on Education and UBE standards). These are sourced.\n- **Places vs. enrolment:** \"Places created\" is the supply of seats. Expected enrolment is places \u00d7 uptake.\n- **Cost:** classrooms built \u00d7 unit cost, plus teachers \u00d7 annual cost \u00d7 horizon years, plus redeployment costs.\n- **Redeployment:** this is modelled at LGA level only. Teachers move within a state, and only from surplus areas.\n\n**Main assumptions (team choices, not data)**\n\n| Assumption | Base value | Range |\n|---|---|---|\n| Uptake of new places | 70% | 50\u201390% |\n| Cost per classroom | \u20a68.3m (unverified) | \u20a63.4\u201315m |\n| Cost per teacher per year | \u20a61.5m | \u20a60.84\u20132.5m |\n| Planning horizon | 3 years | 1\u20135 |\n| Redeployment cost | \u20a60.25m per teacher | \u20a60.1\u20130.5m |\n| Max surplus teachers who can move | 30% | 10\u201350% |\n| Quality weight (overcrowding vs. OOS) | 0.5 | 0\u20131 |\n| Equity weight | 0 | 0\u20132 |\n\nThe classroom cost is the weakest input. No official unit cost was found, and the source page was offline. Salary figures have no official scale behind them either, except for the minimum-wage floor.\n\n**Data vintage**\n- Learners, teachers and classrooms come from the 2022 UBEC Digest.\n- OOS rates come from MICS 2021 and are applied to 2022 population projections.\n- State figures are published data. LGA figures are modelled.\n\nChanging the cost or uptake assumptions can shift the results noticeably. I can re-run any scenario at the low and high ends of those ranges.",
   "tool_calls": [
     {
       "name": "explain_assumptions",
@@ -118,6 +118,54 @@
             "note": "Policy choice, not data."
           },
           {
+            "key": "kit_cost",
+            "label": "Cost of one reusable sustainability-learning kit",
+            "value": 0.2,
+            "unit": "NGN million",
+            "status": "ASSUMPTION",
+            "range": [
+              0.12,
+              0.35
+            ],
+            "note": "A class set of reusable climate/resource-use readers for one class plus a teacher guide. No official price; team assumption."
+          },
+          {
+            "key": "kit_learners",
+            "label": "Learners served by one kit (one class)",
+            "value": 40,
+            "unit": "learners",
+            "status": "ASSUMPTION",
+            "range": [
+              35,
+              50
+            ],
+            "note": "One shared class set; in line with the 35-per-classroom UBE standard and actual JSS class sizes."
+          },
+          {
+            "key": "kit_reuse_years",
+            "label": "Years a reusable kit stays in use",
+            "value": 4,
+            "unit": "years",
+            "status": "ASSUMPTION",
+            "range": [
+              3,
+              5
+            ],
+            "note": "Each year's cohort reuses the same set instead of new single-use copies."
+          },
+          {
+            "key": "learning_weight",
+            "label": "Learning-poverty weight (\u03b3)",
+            "value": 0.0,
+            "unit": "weight",
+            "status": "ASSUMPTION",
+            "range": [
+              0.0,
+              2.0
+            ],
+            "note": "Extra weight on places where fewer children have foundational reading (MICS 2021). Policy choice."
+          },
+          {
             "key": "quality_weight",
             "label": "Quality weight: relieving overcrowding (\u03bc)",
             "value": 0.5,
@@ -230,5 +278,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T11:06:31+00:00"
+  "recorded_at": "2026-11-28T14:13:36+00:00"
 }

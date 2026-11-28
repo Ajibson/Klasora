@@ -1,0 +1,427 @@
+area,country_code,indicator,indicator_code,year,value,source_id
+Nigeria,NGA,Learning-adjusted years of schooling,HD.HCI.LAYS,2017,4.25,WDI_EDU
+Nigeria,NGA,Learning-adjusted years of schooling,HD.HCI.LAYS,2018,5.03834247589111,WDI_EDU
+Nigeria,NGA,Learning-adjusted years of schooling,HD.HCI.LAYS,2020,5.03834247589111,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2000,0.890309989452362,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2001,0.898209989070892,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2002,0.904879987239838,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2003,0.948480010032654,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2004,0.95058000087738,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2005,0.95278000831604,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2006,0.958459973335266,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2007,0.964789986610413,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2008,0.978760004043579,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2009,0.985010027885437,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2010,0.990059971809387,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2011,0.992590010166168,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2012,0.99795001745224,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2013,1.02918004989624,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2014,1.02695000171661,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2015,1.02819001674652,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2016,1.04190003871918,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2017,1.03720998764038,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2018,0.991349995136261,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2019,0.992680013179779,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2020,0.991900026798248,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2000,0.810350000858307,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2001,0.826590001583099,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2002,0.825600028038025,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2003,0.831870019435883,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2004,0.837800025939941,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2005,0.843209981918335,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2006,0.859790027141571,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2007,0.882279992103577,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2008,0.888109982013702,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2009,0.89630001783371,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2010,0.908500015735626,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2011,0.932770013809204,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2012,0.974160015583038,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2013,0.974839985370636,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2014,0.98539000749588,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2015,0.937149107456207,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2016,0.942709982395172,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2017,0.943077504634857,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2018,0.977930009365082,WDI_EDU
+Nigeria,NGA,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2019,1.00997877120972,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2000,0.844389975070953,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2001,0.853290021419525,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2002,0.866599977016449,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2003,0.947239995002747,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2004,0.94284999370575,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2005,0.95550000667572,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2006,0.96315997838974,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2007,0.969749987125397,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2008,0.990440011024475,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2009,1.00128996372223,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2010,1.00032997131348,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2011,1.00873994827271,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2012,1.01263999938965,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2013,1.06814002990723,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2014,1.06050002574921,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2015,1.06114995479584,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2016,1.09157001972198,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2017,1.08159005641937,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2018,0.987129986286163,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2019,0.991119980812073,WDI_EDU
+South Asia,SAS,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2020,0.99098002910614,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2000,0.85113000869751,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2001,0.858370006084442,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2002,0.857649981975555,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2003,0.865199983119965,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2004,0.873070001602173,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2005,0.882319986820221,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2006,0.894320011138916,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2007,0.903620004653931,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2008,0.910730004310608,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2009,0.918860018253326,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2010,0.924730002880096,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2011,0.922990024089813,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2012,0.936619997024536,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2013,0.943870007991791,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2014,0.949919998645782,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2015,0.956130027770996,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2016,0.954039990901947,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2017,0.956229984760284,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2018,0.957350015640259,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2019,0.957449972629547,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2020,0.957690000534058,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2000,0.923500001430511,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2001,0.928449988365173,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2002,0.9305499792099,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2003,0.95074999332428,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2004,0.951799988746643,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2005,0.954339981079102,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2006,0.958519995212555,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2007,0.961099982261658,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2008,0.967700004577637,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2009,0.972410023212433,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2010,0.974799990653992,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2011,0.976580023765564,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2012,0.980780005455017,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2013,0.997510015964508,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2014,0.99752002954483,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2015,0.999339997768402,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2016,1.00724995136261,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2017,1.00487995147705,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2018,0.982209980487823,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2019,0.983560025691986,WDI_EDU
+World,WLD,"Gender parity index, primary enrolment",SE.ENR.PRIM.FM.ZS,2020,0.982529997825623,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2000,0.838559985160828,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2001,0.845220029354095,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2002,0.85698002576828,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2003,0.887880027294159,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2004,0.885330021381378,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2005,0.894749999046326,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2006,0.902559995651245,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2007,0.912580013275146,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2008,0.924319982528687,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2009,0.942960023880005,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2010,0.947359979152679,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2011,0.953610002994537,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2012,0.960080027580261,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2013,0.979879975318909,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2014,0.988020002841949,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2015,0.990710020065308,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2016,0.99550998210907,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2017,0.997160017490387,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2018,1.00181996822357,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2019,1.00541996955872,WDI_EDU
+Lower-middle income,LMC,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2020,0.996580004692078,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2000,0.840560019016266,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2001,0.832449972629547,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2002,0.761690020561218,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2004,0.798389971256256,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2005,0.83076000213623,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2006,0.815559983253479,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2007,0.770380020141602,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2008,0.833750009536743,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2009,0.869170010089874,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2010,0.873589992523193,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2011,0.852959990501404,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2012,0.911069989204407,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2013,0.909910023212433,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2014,0.893069982528687,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2015,0.915030002593994,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2016,0.903169989585876,WDI_EDU
+Nigeria,NGA,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2018,0.951550006866455,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2000,0.749939978122711,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2001,0.761420011520386,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2002,0.787419974803925,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2003,0.83950001001358,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2004,0.831399977207184,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2005,0.849030017852783,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2006,0.857209980487823,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2007,0.875450015068054,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2008,0.897109985351563,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2009,0.925909996032715,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2010,0.93283998966217,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2011,0.945749998092651,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2012,0.949949979782104,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2013,0.990260004997253,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2014,1.00039005279541,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2015,1.00066995620728,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2016,1.00373005867004,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2017,1.00197994709015,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2018,1.00426995754242,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2019,1.00838994979858,WDI_EDU
+South Asia,SAS,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2020,0.992219984531403,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2000,0.802200019359589,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2001,0.796750009059906,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2002,0.777079999446869,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2003,0.783670008182526,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2004,0.78100997209549,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2005,0.787810027599335,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2006,0.786140024662018,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2007,0.777750015258789,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2008,0.797049999237061,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2009,0.809880018234253,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2010,0.821439981460571,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2011,0.828100025653839,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2012,0.847760021686554,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2013,0.861259996891022,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2014,0.862240016460419,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2015,0.867780029773712,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2016,0.87458997964859,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2017,0.88484001159668,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2018,0.892809987068176,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2019,0.893989980220795,WDI_EDU
+Sub-Saharan Africa,SSF,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2020,0.900279998779297,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2000,0.919560015201569,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2001,0.921299993991852,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2002,0.925209999084473,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2003,0.938950002193451,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2004,0.94037002325058,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2005,0.947440028190613,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2006,0.950479984283447,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2007,0.956120014190674,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2008,0.962819993495941,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2009,0.972790002822876,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2010,0.967739999294281,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2011,0.970600008964539,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2012,0.973489999771118,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2013,0.985220015048981,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2014,0.989809989929199,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2015,0.989560008049011,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2016,0.990409970283508,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2017,0.989459991455078,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2018,0.992439985275269,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2019,0.992910027503967,WDI_EDU
+World,WLD,"Gender parity index, secondary enrolment",SE.ENR.SECO.FM.ZS,2020,0.988680005073547,WDI_EDU
+Lower-middle income,LMC,Learning poverty (%),SE.LPV.PRIM,2015,57.192824142092,WDI_EDU
+Lower-middle income,LMC,Learning poverty (%),SE.LPV.PRIM,2019,62.064867956779,WDI_EDU
+South Asia,SAS,Learning poverty (%),SE.LPV.PRIM,2015,54.5460533878096,WDI_EDU
+South Asia,SAS,Learning poverty (%),SE.LPV.PRIM,2019,55.7925373328137,WDI_EDU
+Sub-Saharan Africa,SSF,Learning poverty (%),SE.LPV.PRIM,2015,86.7017114064317,WDI_EDU
+Sub-Saharan Africa,SSF,Learning poverty (%),SE.LPV.PRIM,2019,86.4914226553518,WDI_EDU
+World,WLD,Learning poverty (%),SE.LPV.PRIM,2015,44.2331211089404,WDI_EDU
+World,WLD,Learning poverty (%),SE.LPV.PRIM,2019,48.2518588868298,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2000,72.8499298095703,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2001,73.2862701416016,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2002,74.6053466796875,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2003,76.8162994384766,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2004,78.4759902954102,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2005,80.4702835083008,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2006,82.3450088500977,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2007,83.2482528686523,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2008,83.9800033569336,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2009,85.2139205932617,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2010,84.4435729980469,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2011,83.7779693603516,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2012,85.4241561889648,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2013,86.3492431640625,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2014,87.5698318481445,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2015,88.2050323486328,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2016,88.1752395629883,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2017,87.9310684204102,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2018,87.3473892211914,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2019,86.7855072021484,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2020,87.8047332763672,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2021,88.3889083862305,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2022,94.6386871337891,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2023,86.5756683349609,WDI_EDU
+Lower-middle income,LMC,Primary completion rate (%),SE.PRM.CMPT.ZS,2024,87.9956436157227,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2000,80.5902862548828,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2004,76.5602493286133,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2005,79.1777801513672,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2006,86.4585571289062,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2007,76.2680130004883,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2008,65.8178863525391,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2009,69.8921203613281,WDI_EDU
+Nigeria,NGA,Primary completion rate (%),SE.PRM.CMPT.ZS,2010,70.164909362793,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2000,73.2091827392578,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2001,72.9853973388672,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2002,75.9950637817383,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2003,79.9442367553711,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2004,82.6651077270508,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2005,85.4228820800781,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2006,87.7274780273438,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2007,89.9575729370117,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2008,92.0575790405273,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2009,93.7507095336914,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2010,91.8194885253906,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2011,90.4560012817383,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2012,92.6713485717773,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2013,94.7800064086914,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2014,97.0457763671875,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2015,98.47509765625,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2016,98.778938293457,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2017,98.3310317993164,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2018,96.3312606811523,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2019,95.9352722167969,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2020,97.5530471801758,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2021,98.6153182983398,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2022,112.110626220703,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2023,93.8157730102539,WDI_EDU
+South Asia,SAS,Primary completion rate (%),SE.PRM.CMPT.ZS,2024,94.3648986816406,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2000,52.7868804931641,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2001,54.4109191894531,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2002,55.4567108154297,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2003,56.4152717590332,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2004,57.4124488830566,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2005,59.4836006164551,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2006,62.1734085083008,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2007,61.9109916687012,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2008,62.5015487670898,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2009,65.6601104736328,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2010,65.9001617431641,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2011,65.6769180297852,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2012,65.7487869262695,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2013,65.6354522705078,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2014,66.0308074951172,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2015,66.2581787109375,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2016,66.7362670898438,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2017,67.1070938110352,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2018,67.8915863037109,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2019,68.2892684936523,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2020,69.0565490722656,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2021,69.8967132568359,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2022,68.9824600219727,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2023,68.7689590454102,WDI_EDU
+Sub-Saharan Africa,SSF,Primary completion rate (%),SE.PRM.CMPT.ZS,2024,68.9090194702148,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2000,81.9349670410156,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2001,82.7255020141602,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2002,83.2989273071289,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2003,83.5496063232422,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2004,84.1880035400391,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2005,85.0202484130859,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2006,85.3206329345703,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2007,86.4949798583984,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2008,88.2013168334961,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2009,89.0043411254883,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2010,88.5195999145508,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2011,87.7716217041016,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2012,88.0860290527344,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2013,88.3091735839844,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2014,88.1251831054688,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2015,87.8672790527344,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2016,88.4609909057617,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2017,88.2010192871094,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2018,88.0505294799805,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2019,87.8868026733398,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2020,88.0408477783203,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2021,88.6989212036133,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2022,91.0532073974609,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2023,87.3170776367188,WDI_EDU
+World,WLD,Primary completion rate (%),SE.PRM.CMPT.ZS,2024,88.0215835571289,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2000,49.6807098388672,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2001,50.2817192077637,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2002,51.3857688903809,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2003,53.5349006652832,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2004,54.8348388671875,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2005,55.8469009399414,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2006,56.9480018615723,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2007,58.3800582885742,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2008,60.626708984375,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2009,62.1493988037109,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2010,63.5023002624512,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2011,65.0002975463867,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2012,66.5890884399414,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2013,68.2240676879883,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2014,70.654411315918,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2015,70.994270324707,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2016,71.5444717407227,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2017,71.531379699707,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2018,72.2646484375,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2019,72.1899337768555,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2020,73.1304397583008,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2021,74.0720291137695,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2022,74.2399215698242,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2023,73.0619735717773,WDI_EDU
+Lower-middle income,LMC,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2024,73.6871032714844,WDI_EDU
+Nigeria,NGA,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2000,24.4640197753906,WDI_EDU
+Nigeria,NGA,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2001,26.3816108703613,WDI_EDU
+Nigeria,NGA,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2003,36.1968116760254,WDI_EDU
+Nigeria,NGA,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2010,44.2288589477539,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2001,55.5597305297852,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2002,55.756290435791,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2003,58.6464195251465,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2004,59.8230895996094,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2005,61.3749809265137,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2006,63.1450805664062,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2007,65.5913009643555,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2008,67.9705276489258,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2009,70.3050079345703,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2010,72.404426574707,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2011,74.8281402587891,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2012,77.1982574462891,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2013,79.6203689575195,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2014,83.4901885986328,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2015,83.6813201904297,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2016,84.8095169067383,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2017,84.9607162475586,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2018,86.1927490234375,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2019,86.0785522460938,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2020,87.7918930053711,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2021,89.0237503051758,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2022,89.4951324462891,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2023,85.4501876831055,WDI_EDU
+South Asia,SAS,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2024,86.5518112182617,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2000,27.0989398956299,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2001,28.3418598175049,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2002,30.4032497406006,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2003,30.9096202850342,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2004,31.4377098083496,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2005,32.4346885681152,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2006,33.6044311523438,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2007,34.9612998962402,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2008,36.6995887756348,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2009,37.804988861084,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2010,38.8962287902832,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2011,39.8466491699219,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2012,40.3931617736816,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2013,40.9353981018066,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2014,41.6534805297852,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2015,42.3479881286621,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2016,42.4845504760742,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2017,42.5976600646973,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2018,42.7989692687988,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2019,43.0480613708496,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2020,43.6575813293457,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2021,44.1860885620117,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2022,43.842399597168,WDI_EDU
+Sub-Saharan Africa,SSF,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2023,44.3596801757812,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2000,62.4947395324707,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2001,63.9924507141113,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2002,65.9442520141602,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2003,67.6559219360352,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2004,69.0448684692383,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2005,70.4231262207031,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2006,70.4729080200195,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2007,71.6352233886719,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2008,72.2242279052734,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2009,72.830078125,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2010,73.7104263305664,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2011,74.6396408081055,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2012,74.9293212890625,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2013,74.4824676513672,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2014,74.7243499755859,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2015,74.7984924316406,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2016,75.6405563354492,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2017,75.2859420776367,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2018,75.331657409668,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2019,75.8531799316406,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2020,77.2164764404297,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2021,77.841796875,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2022,77.8306198120117,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2023,77.3620071411133,WDI_EDU
+World,WLD,Lower secondary completion rate (%),SE.SEC.CMPT.LO.ZS,2024,77.8859405517578,WDI_EDU

@@ -20,9 +20,11 @@ PRIORITIES = {
     "Reach most out-of-school children": {"quality_weight": 0.0, "equity_weight": 0.0},
     "Balanced: access + class size": {"quality_weight": 0.5, "equity_weight": 0.0},
     "Equity first (low-access areas)": {"quality_weight": 0.5, "equity_weight": 1.0},
+    "Learning poverty first": {"quality_weight": 0.5, "equity_weight": 0.0, "learning_weight": 1.0},
 }
 
-chips = [assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else [])
+chips = [assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else []) + \
+    ([chip("Junior secondary", "gold", "stairs")] if level == "jss" else [])
 page_header("Scenario Planner", chips,
             "Set the budget and limits. Klasora's optimiser decides where new teachers and classrooms go, and where "
             "surplus teachers can move, to reach the most children per naira.")

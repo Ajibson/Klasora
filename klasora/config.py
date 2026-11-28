@@ -70,6 +70,15 @@ _PARAMS = [
           "ASSUMPTION", low=0.1, high=0.5),
     Param("equity_weight", "Equity weight toward low-access areas (λ)", 0.0, "weight",
           "ASSUMPTION", low=0.0, high=2.0, note="Policy choice, not data."),
+    Param("kit_cost", "Cost of one reusable sustainability-learning kit", 0.2, "NGN million", "ASSUMPTION",
+          low=0.12, high=0.35, note="A class set of reusable climate/resource-use readers for one class plus a "
+                                    "teacher guide. No official price; team assumption."),
+    Param("kit_learners", "Learners served by one kit (one class)", 40, "learners", "ASSUMPTION", low=35, high=50,
+          note="One shared class set; in line with the 35-per-classroom UBE standard and actual JSS class sizes."),
+    Param("kit_reuse_years", "Years a reusable kit stays in use", 4, "years", "ASSUMPTION", low=3, high=5,
+          note="Each year's cohort reuses the same set instead of new single-use copies."),
+    Param("learning_weight", "Learning-poverty weight (γ)", 0.0, "weight", "ASSUMPTION", low=0.0, high=2.0,
+          note="Extra weight on places where fewer children have foundational reading (MICS 2021). Policy choice."),
     Param("quality_weight", "Quality weight: relieving overcrowding (μ)", 0.5, "weight",
           "ASSUMPTION", low=0.0, high=1.0, note="Policy choice, not data."),
 ]

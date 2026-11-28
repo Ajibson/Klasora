@@ -2,7 +2,7 @@
   "id": "q2",
   "label": "\ud83d\udccd Where are the biggest gaps?",
   "question": "Which states have the most out-of-school children, and how short of teachers are they?",
-  "final_text": "Bauchi, Kano and Zamfara have the most out-of-school children. Nationally the model counts 8.78 million out-of-school children. The northwest and northeast carry most of them, and their teacher shortages are large.\n\n| State | Out-of-school children | Teachers short today | Teachers short if all out-of-school children enrolled |\n|---|---|---|---|\n| Bauchi | 975,980 | 12,889 | 40,774 |\n| Kano | 847,424 | 47,629 | 71,841 |\n| Zamfara | 711,588 | 7,521 | 27,852 |\n| Kebbi | 632,924 | not in top 10 | 19,642 |\n| Katsina | 630,937 | 43,015 | 61,042 |\n| Jigawa | 615,221 | 10,405 | 27,983 |\n| Sokoto | 600,758 | not in top 10 | 24,382 |\n| Niger | 463,864 | not in top 10 | not in top 10 |\n| Borno | 451,698 | not in top 10 | not in top 10 |\n| Gombe | 383,014 | not in top 10 | not in top 10 |\n\n- **Teachers short today:** the number of teachers needed to bring children already enrolled to 35 pupils per teacher.\n- **Teachers short if all enrolled:** the number needed if every out-of-school child also enrolled.\n- **Kano and Katsina:** these have the biggest teacher shortages as well as large out-of-school numbers.\n- **Bauchi and Zamfara:** these have far more out-of-school children than their current shortage suggests, so most of their need would appear only as children enrol.\n- **Oyo and Kaduna:** these have large teacher shortages but few out-of-school children.\n\nAssumptions: the out-of-school figures are derived, not directly published. They multiply the 2021 MICS out-of-school rate by the 2022 NPC child population estimate. Teacher, learner and classroom counts come from the 2022 UBEC Digest. The 35-to-1 target is a model parameter. None of the rows shown is flagged as modelled.",
+  "final_text": "Bauchi, Kano and Zamfara have the most out-of-school children. Kano, Bauchi and Katsina have the largest teacher shortfalls once those children are counted. Nationally there are 8.78 million out-of-school primary-age children.\n\n| State | Out-of-school children | Teachers short (current pupils only) | Teachers short (if all out-of-school children enrolled) |\n|---|---|---|---|\n| Bauchi | 975,980 | 12,889 | 40,774 |\n| Kano | 847,424 | 47,629 | 71,841 |\n| Zamfara | 711,588 | 7,521 | 27,852 |\n| Kebbi | 632,924 | not in top 10 | 19,642 |\n| Katsina | 630,937 | 43,015 | 61,042 |\n| Jigawa | 615,221 | 10,405 | 27,983 |\n| Sokoto | 600,758 | not in top 10 | 24,382 |\n| Niger | 463,864 | not in top 10 | 9,272 |\n| Borno | 451,698 | not in top 10 | 19,121 |\n| Gombe | 383,014 | not in top 10 | 14,092 |\n\n- **Current pupils only:** the shortfall is the number of teachers needed to bring today's enrolled pupils to 35 pupils per teacher. Kano and Katsina lead this measure. Kebbi, Sokoto, Niger, Borno and Gombe were outside the top 10 states, so I have no figure for them here.\n- **If all out-of-school children enrolled:** Bauchi's shortfall roughly triples. That is why it ranks third on this measure despite a smaller current-pupil gap.\n\n**Assumptions and data:**\n- The target is 35 pupils per teacher.\n- Teacher, classroom and enrolment figures are from the 2022 UBEC Digest.\n- Out-of-school numbers combine the 2021 MICS rate with 2022 population projections. They are derived estimates, not direct counts.\n- All figures are state-level.\n\nI can run a budgeted scenario for the best places to add teachers.",
   "tool_calls": [
     {
       "name": "get_gap_summary",
@@ -126,6 +126,7 @@
             "is_modelled": false
           }
         ],
+        "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos refer to the data level in use (primary by default; junior secondary in the JSS view).",
         "national": {
           "units": 37,
           "learners": 24292746,
@@ -333,6 +334,7 @@
             "is_modelled": false
           }
         ],
+        "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos refer to the data level in use (primary by default; junior secondary in the JSS view).",
         "national": {
           "units": 37,
           "learners": 24292746,
@@ -412,7 +414,7 @@
       "name": "get_gap_summary",
       "input": {
         "metric": "teacher_gap_full",
-        "top_n": 10
+        "top_n": 15
       },
       "output": {
         "metric": "teacher_gap_full",
@@ -538,8 +540,69 @@
             "classrooms": 9103,
             "oos": 632924,
             "is_modelled": false
+          },
+          {
+            "unit_id": "NG-AK",
+            "unit_name": "Akwa Ibom",
+            "state_name": "Akwa Ibom",
+            "zone": "SS",
+            "teacher_gap_full": 19173,
+            "learners": 1305930,
+            "teachers": 18738,
+            "classrooms": 21134,
+            "oos": 20940,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-BO",
+            "unit_name": "Borno",
+            "state_name": "Borno",
+            "zone": "NE",
+            "teacher_gap_full": 19121,
+            "learners": 666960,
+            "teachers": 12841,
+            "classrooms": 7866,
+            "oos": 451698,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-IM",
+            "unit_name": "Imo",
+            "state_name": "Imo",
+            "zone": "SE",
+            "teacher_gap_full": 18965,
+            "learners": 943382,
+            "teachers": 8243,
+            "classrooms": 12354,
+            "oos": 8910,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-GO",
+            "unit_name": "Gombe",
+            "state_name": "Gombe",
+            "zone": "NE",
+            "teacher_gap_full": 14092,
+            "learners": 566817,
+            "teachers": 13046,
+            "classrooms": 8071,
+            "oos": 383014,
+            "is_modelled": false
+          },
+          {
+            "unit_id": "NG-NI",
+            "unit_name": "Niger",
+            "state_name": "Niger",
+            "zone": "NC",
+            "teacher_gap_full": 9272,
+            "learners": 741580,
+            "teachers": 25169,
+            "classrooms": 16469,
+            "oos": 463864,
+            "is_modelled": false
           }
         ],
+        "how_to_read": "Ranked by the metric (highest first unless ascending=true). learners/teachers/classrooms/oos refer to the data level in use (primary by default; junior secondary in the JSS view).",
         "national": {
           "units": 37,
           "learners": 24292746,
@@ -606,7 +669,7 @@
             }
           },
           "rows_modelled": 0,
-          "rows_total": 10
+          "rows_total": 15
         },
         "target_ratios": {
           "learners_per_teacher": 35,
@@ -618,5 +681,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T11:06:07+00:00"
+  "recorded_at": "2026-11-28T14:13:14+00:00"
 }

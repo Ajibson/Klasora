@@ -28,6 +28,7 @@ MANUAL = ROOT / "data" / "raw" / "manual"
 GEO = ROOT / "data" / "processed" / "geo" / "states.geojson"
 OUT = ROOT / "data" / "processed" / "state_master.csv"
 REPORT = ROOT / "data" / "processed" / "state_master_checks.json"
+JSS_OUT = ROOT / "data" / "processed" / "jss_master.csv"
 
 # Geopolitical zones (administrative grouping, not data)
 ZONES = {
@@ -49,6 +50,68 @@ def iso_codes() -> dict[str, str]:
     g = json.loads(GEO.read_text())
     return {GEO_NAME_FIX.get(f["properties"]["shapeName"], f["properties"]["shapeName"]): f["properties"]["shapeISO"]
             for f in g["features"]}
+
+
+def add_extended(out: pd.DataFrame) -> pd.DataFrame:
+    """Join the extra published tables (retention, gender, learning, flood risk, materials) and derive measures.
+
+    All inputs are in data/raw/manual and documented in data/SOURCES.md:
+      ubec_digest_2022_extended.csv      (scripts/extract_ubec_tables.py; every column equals the printed national row)
+      mics2021_state_foundational_learning.csv, mics2021_state_completion_rates.csv, mics2021_state_jss_oos_rate.csv
+      climate_flood_by_state.csv         (NIHSA 2026 Annual Flood Outlook, aggregated by state)
+    """
+    ext = pd.read_csv(MANUAL / "ubec_digest_2022_extended.csv").drop(columns=["source_id", "page_or_table", "vintage"])
+    fl = pd.read_csv(MANUAL / "mics2021_state_foundational_learning.csv")[
+        ["state", "reading_total_pct", "reading_male_pct", "reading_female_pct", "numeracy_total_pct",
+         "numeracy_male_pct", "numeracy_female_pct"]]
+    comp = pd.read_csv(MANUAL / "mics2021_state_completion_rates.csv")[["state", "primary_completion_pct",
+                                                                         "jss_completion_pct"]]
+    joos = pd.read_csv(MANUAL / "mics2021_state_jss_oos_rate.csv")[["state", "jss_oos_rate_pct"]]
+    flood = pd.read_csv(MANUAL / "climate_flood_by_state.csv")[["state", "high_risk_lgas_n", "high_risk_communities_n"]]
+    lga_n = pd.read_csv(ROOT / "data" / "synthetic" / "synthetic_lga_master.csv").groupby("state_name").size()
+
+    e = out.merge(ext.rename(columns={"state": "unit_name"}), on="unit_name", how="left", validate="1:1")
+    for t in (fl, comp, joos, flood):
+        e = e.merge(t.rename(columns={"state": "unit_name"}), on="unit_name", how="left", validate="1:1")
+    missing = e.columns[e.isna().any()].tolist()
+    if [c for c in missing if c != "data_quality_flag"]:
+        raise SystemExit(f"Missing values after join: {missing}")
+
+    e["lgas_n"] = e["unit_name"].map(lga_n)
+    # Derived (documented calculations)
+    e["pry_gpi"] = e["pry_enrol_female"] / e["pry_enrol_male"]                 # girls per boy enrolled, primary
+    e["jss_gpi"] = e["jss_enrol_female"] / e["jss_enrol_male"]
+    e["jss1_per_p6_completer"] = e["jss1_enrol_2022"] / e["p6_completed_2021"]  # public system only
+    e["completion_drop_pp"] = e["primary_completion_pct"] - e["jss_completion_pct"]
+    e["jss_oos"] = (e["jss_oos_rate_pct"] / 100 * e["pop_12_14"]).round()
+    e["learning_gap"] = (1 - e["reading_total_pct"] / 100).round(3)             # share WITHOUT foundational reading
+    e["flood_high_risk_lga_share"] = (e["high_risk_lgas_n"] / e["lgas_n"]).round(3)
+    e["jss_basic_sci_books_per_learner"] = (e["jss_basic_sci_books"] / e["jss_enrol"]).round(3)
+    e["jss_social_studies_books_per_learner"] = (e["jss_social_studies_books"] / e["jss_enrol"]).round(3)
+    return e
+
+
+def write_jss_master(state: pd.DataFrame) -> pd.DataFrame:
+    """Junior secondary (JSS) unit table in the klasora.schema contract, so the same optimiser can plan JSS seats."""
+    j = pd.DataFrame({
+        "unit_id": state["unit_id"] + "-JSS", "unit_name": state["unit_name"], "level": "state",
+        "state_code": state["state_code"], "state_name": state["state_name"], "zone": state["zone"],
+        "learners": state["jss_enrol"], "learners_source": "UBEC_DIGEST_2022:T1.4 (JSS)", "learners_vintage": "2022",
+        "teachers": state["jss_teachers"], "teachers_source": "UBEC_DIGEST_2022:T6.16", "teachers_vintage": "2022",
+        "classrooms": state["jss_classrooms"], "classrooms_source": "UBEC_DIGEST_2022:T3.3",
+        "classrooms_vintage": "2022",
+        "oos": state["jss_oos"], "oos_source": "derived:MICS2021 JSS rate(UNICEF_EDU_FACTSHEETS_2023:Fig39)xUBEC T1.3",
+        "oos_vintage": "rate 2021; population 2022",
+        "primary_age_pop": state["pop_12_14"], "primary_age_pop_source": "UBEC_DIGEST_2022:T1.3 (ages 12-14)",
+        "primary_age_pop_vintage": "2022",
+        "access_score": state["access_score"], "access_score_source": state["access_score_source"],
+        "access_score_vintage": "2022", "is_modelled": False,
+        "learning_gap": state["learning_gap"], "jss_completion_pct": state["jss_completion_pct"],
+        "data_quality_flag": "",
+    })
+    j = validate_units(j)
+    j.to_csv(JSS_OUT, index=False)
+    return j
 
 
 def build() -> tuple[pd.DataFrame, dict]:
@@ -101,6 +164,7 @@ def build() -> tuple[pd.DataFrame, dict]:
             f.append("Public primary enrolment exceeds the 6-11 population (over-age pupils or data issue)")
         flags.append("; ".join(f))
     out["data_quality_flag"] = flags
+    out = add_extended(out)
     out = validate_units(out).sort_values("unit_name").reset_index(drop=True)
 
     tau = 35
@@ -124,6 +188,15 @@ def build() -> tuple[pd.DataFrame, dict]:
             int(round((out["teachers"] - out["learners"] / tau).clip(lower=0).sum())),
         "states_with_teacher_surplus_at_35": out.loc[out["teachers"] > out["learners"] / tau, "unit_name"].tolist(),
         "data_quality_flags": out.loc[out["data_quality_flag"] != "", "unit_name"].tolist(),
+        "jss_oos_total_derived": int(out["jss_oos"].sum()),
+        "jss_oos_mics_published_national": 3_917_000,
+        "jss_enrol_total": int(out["jss_enrol"].sum()),
+        "jss_teachers_total": int(out["jss_teachers"].sum()),
+        "jss1_2022_per_p6_completer_2021_national": round(out["jss1_enrol_2022"].sum() / out["p6_completed_2021"].sum(), 3),
+        "primary_gpi_national": round(out["pry_enrol_female"].sum() / out["pry_enrol_male"].sum(), 3),
+        "jss_gpi_national": round(out["jss_enrol_female"].sum() / out["jss_enrol_male"].sum(), 3),
+        "states_with_high_flood_risk_lgas": int((out["high_risk_lgas_n"] > 0).sum()),
+        "high_risk_lgas_total": int(out["high_risk_lgas_n"].sum()),
     }
     return out, checks
 
@@ -132,6 +205,7 @@ if __name__ == "__main__":
     df, checks = build()
     OUT.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(OUT, index=False)
+    write_jss_master(df)
     REPORT.write_text(json.dumps(checks, indent=2))
     print(f"wrote {OUT} ({len(df)} rows)")
     print(json.dumps(checks, indent=2))

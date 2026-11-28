@@ -23,6 +23,8 @@ pages = {
         st.Page(VIEWS / "command_centre.py", title="Command Centre", icon=":material/dashboard:", default=True),
         st.Page(VIEWS / "scenario_planner.py", title="Scenario Planner", icon=":material/tune:"),
         st.Page(VIEWS / "state_drilldown.py", title="State drill-down", icon=":material/travel_explore:"),
+        st.Page(VIEWS / "retention.py", title="Transition & Retention", icon=":material/stairs:"),
+        st.Page(VIEWS / "sustainability.py", title="Sustainability Learning", icon=":material/eco:"),
         st.Page(VIEWS / "ask_klasora.py", title="Ask Klasora", icon=":material/auto_awesome:"),
     ],
     "Evidence": [

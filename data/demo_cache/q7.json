@@ -1,0 +1,185 @@
+{
+  "id": "q7",
+  "label": "\ud83c\udf31 Where should sustainability kits go?",
+  "question": "With \u20a62 billion, where should reusable sustainability-learning kits go first, and why?",
+  "final_text": "**Start with Borno, Nasarawa, Yobe, Sokoto, Kebbi and Niger.** The \u20a62 billion covers these six states. Together they get 9,999 kits, reaching about 400,000 JSS learners a year. Over the kits' assumed 4-year life that is about 1.6 million learner-years, and about 1.2 million single-use books avoided.\n\n| State | Priority | Kits | Learners reached |\n|---|---|---|---|\n| Borno | 0.85 | 2,081 | 83,240 |\n| Nasarawa | 0.83 | 936 | 37,440 |\n| Yobe | 0.83 | 1,319 | 52,760 |\n| Sokoto | 0.82 | 1,677 | 67,080 |\n| Kebbi | 0.81 | 2,011 | 80,440 |\n| Niger | 0.77 | 1,975 | 79,000 |\n\n**Why these states:** the priority score is an equal-weighted average of three things.\n- **Flood exposure:** the share of LGAs at high flood risk. In Borno this is 20 of 27 LGAs.\n- **Learning gap:** the share of children aged 7\u201314 without foundational reading. In Kebbi, only 5% of children can read.\n- **Materials gap:** the share of JSS learners without a Basic Science textbook. This is high in all six states.\n\nTaraba, Ogun, Zamfara and Jigawa rank next but get no kits at this budget.\n\nTargeting this way gives about 29% more priority-weighted reach than spreading kits in proportion to learners.\n\n**Assumptions (placeholders):** each kit costs \u20a60.2 million, serves 40 learners and lasts 4 years. No state gets kits for more than 50% of its JSS classes. The flood data is NIHSA 2026, reading is MICS 2021, and textbooks are UBEC 2022. Everything here is at JSS level by state.",
+  "tool_calls": [
+    {
+      "name": "plan_sustainability_kits",
+      "input": {
+        "budget_ngn_million": 2000,
+        "top_n": 10
+      },
+      "output": {
+        "ranking": [
+          {
+            "unit_name": "Borno",
+            "priority": 0.85,
+            "c_climate": 0.74,
+            "c_learning": 0.93,
+            "c_materials": 0.88,
+            "high_risk_lgas_n": 20,
+            "lgas_n": 27,
+            "reading_total_pct": 7,
+            "kits": 2081,
+            "learners_reached": 83240
+          },
+          {
+            "unit_name": "Nasarawa",
+            "priority": 0.83,
+            "c_climate": 0.77,
+            "c_learning": 0.91,
+            "c_materials": 0.82,
+            "high_risk_lgas_n": 10,
+            "lgas_n": 13,
+            "reading_total_pct": 9,
+            "kits": 936,
+            "learners_reached": 37440
+          },
+          {
+            "unit_name": "Yobe",
+            "priority": 0.83,
+            "c_climate": 0.77,
+            "c_learning": 0.84,
+            "c_materials": 0.89,
+            "high_risk_lgas_n": 13,
+            "lgas_n": 17,
+            "reading_total_pct": 16,
+            "kits": 1319,
+            "learners_reached": 52760
+          },
+          {
+            "unit_name": "Sokoto",
+            "priority": 0.82,
+            "c_climate": 0.7,
+            "c_learning": 0.89,
+            "c_materials": 0.87,
+            "high_risk_lgas_n": 16,
+            "lgas_n": 23,
+            "reading_total_pct": 11,
+            "kits": 1677,
+            "learners_reached": 67080
+          },
+          {
+            "unit_name": "Kebbi",
+            "priority": 0.81,
+            "c_climate": 0.67,
+            "c_learning": 0.95,
+            "c_materials": 0.82,
+            "high_risk_lgas_n": 14,
+            "lgas_n": 21,
+            "reading_total_pct": 5,
+            "kits": 2011,
+            "learners_reached": 80440
+          },
+          {
+            "unit_name": "Niger",
+            "priority": 0.77,
+            "c_climate": 0.56,
+            "c_learning": 0.88,
+            "c_materials": 0.88,
+            "high_risk_lgas_n": 14,
+            "lgas_n": 25,
+            "reading_total_pct": 12,
+            "kits": 1975,
+            "learners_reached": 79000
+          },
+          {
+            "unit_name": "Taraba",
+            "priority": 0.76,
+            "c_climate": 0.56,
+            "c_learning": 0.9,
+            "c_materials": 0.82,
+            "high_risk_lgas_n": 9,
+            "lgas_n": 16,
+            "reading_total_pct": 10,
+            "kits": 0,
+            "learners_reached": 0
+          },
+          {
+            "unit_name": "Ogun",
+            "priority": 0.75,
+            "c_climate": 0.7,
+            "c_learning": 0.66,
+            "c_materials": 0.9,
+            "high_risk_lgas_n": 14,
+            "lgas_n": 20,
+            "reading_total_pct": 34,
+            "kits": 0,
+            "learners_reached": 0
+          },
+          {
+            "unit_name": "Zamfara",
+            "priority": 0.73,
+            "c_climate": 0.5,
+            "c_learning": 0.89,
+            "c_materials": 0.79,
+            "high_risk_lgas_n": 7,
+            "lgas_n": 14,
+            "reading_total_pct": 11,
+            "kits": 0,
+            "learners_reached": 0
+          },
+          {
+            "unit_name": "Jigawa",
+            "priority": 0.72,
+            "c_climate": 0.33,
+            "c_learning": 0.98,
+            "c_materials": 0.85,
+            "high_risk_lgas_n": 9,
+            "lgas_n": 27,
+            "reading_total_pct": 2,
+            "kits": 0,
+            "learners_reached": 0
+          }
+        ],
+        "inputs": {
+          "budget_ngn_million": 2000,
+          "weight_flood": 1.0,
+          "weight_learning": 1.0,
+          "weight_materials": 1.0,
+          "max_coverage": 0.5
+        },
+        "metrics": {
+          "kits": 9999,
+          "learners_reached_per_year": 399960,
+          "learner_years_over_kit_life": 1599840,
+          "single_use_books_avoided": 1199880,
+          "states_reached": 6,
+          "cost_total": 2000,
+          "cost_per_learner_year": 0.0,
+          "priority_weighted_reach": 327051,
+          "budget_unspent": 0.2,
+          "jss_learners_total": 5683514,
+          "priority_weighted_reach_proportional": 252754,
+          "targeting_gain_vs_proportional_pct": 29.4
+        },
+        "assumptions_used": [
+          {
+            "key": "kit_cost",
+            "value": 0.2,
+            "unit": "NGN million",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_learners",
+            "value": 40,
+            "unit": "learners",
+            "status": "ASSUMPTION"
+          },
+          {
+            "key": "kit_reuse_years",
+            "value": 4,
+            "unit": "years",
+            "status": "ASSUMPTION"
+          }
+        ],
+        "how_to_read": "c_climate = share of LGAs at high flood risk (NIHSA 2026); c_learning = share of children 7-14 without foundational reading (MICS 2021); c_materials = share of JSS learners without a Basic Science textbook (UBEC 2022). priority = weighted mean. Kits fill highest-priority states first up to max_coverage. single_use_books_avoided = kits x learners per kit x (reuse years-1)."
+      },
+      "is_error": false
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "level": "state",
+  "recorded_at": "2026-11-28T14:25:23+00:00"
+}
