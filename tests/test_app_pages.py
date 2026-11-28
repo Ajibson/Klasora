@@ -6,7 +6,7 @@ import pytest
 from streamlit.testing.v1 import AppTest
 
 APP = Path(__file__).resolve().parent.parent / "app"
-PAGES = ["streamlit_app.py", "pages/2_Scenario_Builder.py", "pages/4_Ask_Klasora.py",
+PAGES = ["streamlit_app.py", "pages/1_Map_and_Gaps.py", "pages/2_Scenario_Builder.py", "pages/4_Ask_Klasora.py",
          "pages/6_Methodology_and_Data.py"]
 
 

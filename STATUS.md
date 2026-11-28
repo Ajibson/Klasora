@@ -5,12 +5,12 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 ## Milestones
 | Milestone | State | Notes |
 |-----------|-------|-------|
-| M0 Scaffold | ✅ done (Sat ~11:00) | Repo skeleton, data contract (`klasora/schema.py`), params (`klasora/config.py`), fixture data, app stub, tests |
+| M0 Scaffold | ✅ done (Sat 10:45) | Repo skeleton, data contract (`klasora/schema.py`), params (`klasora/config.py`), fixture data, app stub, tests |
 | M1 Data | 🔄 in progress | Evidence verification + downloads running |
-| M2a Gap model + optimiser (fixtures) | ✅ done (Sat ~11:45) | MILP (scipy HiGHS), evaluate, proportional + greedy baselines, metrics, scenario runner; 12 tests pass; solves in ~0.02s on fixtures. Added `commit_classrooms` so Hope-Edu's 13,000 are built as a fixed commitment. |
+| M2a Gap model + optimiser (fixtures) | ✅ done (Sat 10:50) | MILP (scipy HiGHS), evaluate, proportional + greedy baselines, metrics, scenario runner; 12 tests pass; solves in ~0.02s on fixtures. Added `commit_classrooms` so Hope-Edu's 13,000 are built as a fixed commitment. |
 | M2b Optimiser on real state data | ⏳ waiting on M1 | Reconcile with UBEC shortage |
 | M3 App v1 + deploy | ⏳ | |
-| M4a Agent tools + loop + replay | ✅ done (Sat ~12:30) | 6 tools, manual tool-use loop, numcheck, offline replay; 18 tests pass |
+| M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay; 18 tests pass |
 | M4b Agent UI + demo cache recording | ⏳ | Needs real data + API key |
 | M5 Impact + compare | ⏳ | |
 | M6 Hardening + docs | ⏳ | |
