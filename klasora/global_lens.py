@@ -31,19 +31,26 @@ PEER_GROUPS = {
 }
 
 
-@lru_cache(maxsize=1)
+@lru_cache(maxsize=8)
+def _read(path: str, mtime_ns: int) -> pd.DataFrame:
+    return pd.read_csv(path)
+
+
+def _csv(name: str) -> pd.DataFrame:
+    p = PROCESSED_DIR / name
+    return _read(str(p), p.stat().st_mtime_ns)  # re-read whenever the file changes (hot-reload safe)
+
+
 def latest() -> pd.DataFrame:
-    return pd.read_csv(PROCESSED_DIR / "global_lens_latest.csv")
+    return _csv("global_lens_latest.csv")
 
 
-@lru_cache(maxsize=1)
 def series() -> pd.DataFrame:
-    return pd.read_csv(PROCESSED_DIR / "global_lens_series.csv")
+    return _csv("global_lens_series.csv")
 
 
-@lru_cache(maxsize=1)
 def clusters() -> pd.DataFrame:
-    return pd.read_csv(PROCESSED_DIR / "global_lens_clusters.csv")
+    return _csv("global_lens_clusters.csv")
 
 
 def find_country(name_or_code: str) -> pd.Series:

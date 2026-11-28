@@ -21,9 +21,15 @@ def available_levels() -> list[str]:
     return [k for k, p in DATASETS.items() if p.exists() and k != "fixture"]
 
 
-@lru_cache(maxsize=4)
 def load_units(level: str = "state") -> pd.DataFrame:
     path = DATASETS[level]
     if not path.exists():
         raise FileNotFoundError(f"No processed table for level '{level}' at {path}")
+    # Keyed on the file's modification time: hosts that hot-reload code (Streamlit Cloud) keep module state across
+    # deploys, so a cache keyed on the level alone would keep serving the previous version of the data.
+    return _load(str(path), path.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=8)
+def _load(path: str, mtime_ns: int) -> pd.DataFrame:
     return validate_units(pd.read_csv(path))

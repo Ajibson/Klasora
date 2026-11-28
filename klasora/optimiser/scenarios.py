@@ -60,6 +60,13 @@ class ScenarioResult:
 
 
 _REGISTRY: dict[str, ScenarioResult] = {}
+_VERSIONS: dict[str, int] = {}  # data-file version each cached result was computed from
+
+
+def _data_version(level: str) -> int:
+    from klasora.data import DATASETS
+    p = DATASETS.get(level)
+    return p.stat().st_mtime_ns if p is not None and p.exists() else 0
 
 
 def scoped_units(inp: ScenarioInput) -> pd.DataFrame:
@@ -79,7 +86,8 @@ def scoped_units(inp: ScenarioInput) -> pd.DataFrame:
 
 def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> ScenarioResult:
     sid = inp.scenario_id()
-    if units is None and sid in _REGISTRY:
+    version = _data_version(inp.level)
+    if units is None and sid in _REGISTRY and _VERSIONS.get(sid) == version:
         return _REGISTRY[sid]
 
     params = with_overrides(inp.overrides)
@@ -118,6 +126,7 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
 
     result = ScenarioResult(sid, inp, alloc, lp.flows, metrics, params, notes, lp.status, lp.mip_gap)
     _REGISTRY[sid] = result
+    _VERSIONS[sid] = version
     return result
 
 

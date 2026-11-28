@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 from functools import lru_cache
+from pathlib import Path
 
 import pandas as pd
 import plotly.graph_objects as go
@@ -17,9 +18,14 @@ GEO = {"state": (PROCESSED_DIR / "geo" / "states.geojson", "properties.shapeISO"
 SCHOOLS = PROCESSED_DIR / "geo" / "public_primary_schools.csv"
 
 
-@lru_cache(maxsize=2)
 def _geojson(level: str) -> dict:
-    return json.loads(GEO[level][0].read_text())
+    p = GEO[level][0]
+    return _read_geojson(str(p), p.stat().st_mtime_ns)
+
+
+@lru_cache(maxsize=4)
+def _read_geojson(path: str, mtime_ns: int) -> dict:
+    return json.loads(Path(path).read_text())
 
 
 def choropleth(df: pd.DataFrame, value: str, level: str, label: str, fmt: str = ",.0f",

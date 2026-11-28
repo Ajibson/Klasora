@@ -27,8 +27,14 @@ def current_level() -> str:
     return lvl if lvl in available_levels() else "state"
 
 
-@st.cache_data(show_spinner=False)
 def gaps(level: str) -> pd.DataFrame:
+    from klasora.data import DATASETS
+    return _gaps(level, DATASETS[level].stat().st_mtime_ns)
+
+
+@st.cache_data(show_spinner=False)
+def _gaps(level: str, mtime_ns: int) -> pd.DataFrame:
+    """Cached per data-file version, so a redeploy with new data never serves the old table."""
     return compute_gaps(load_units(level), PARAMS)
 
 
