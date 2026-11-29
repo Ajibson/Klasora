@@ -6,6 +6,8 @@
 
 **Live app:** https://klasora.streamlit.app/ · **Repo:** https://github.com/Ajibson/Klasora
 
+**Documentation:** [Project documentation](docs/PROJECT_DOCUMENTATION.md) · [Impact assessment](docs/IMPACT_ASSESSMENT.md) · [Data sources](data/SOURCES.md)
+
 Klasora is a decision-support tool for education planners. It does four things:
 
 1. **Benchmarks Nigeria globally** on the four datasets provided for the track: access, learning quality, out-of-school children and gender parity.
@@ -58,7 +60,7 @@ cp .env.example .env      # set ANTHROPIC_API_KEY, KLASORA_MODE=auto (optionally
 
 ```bash
 pip install -r requirements-dev.txt
-pytest                                   # 70+ tests: data integrity, optimiser constraints, scores, agent grounding, every page
+pytest                                   # 131 tests: data integrity, optimiser constraints, scores, agent grounding, every page
 python scripts/make_notebooks.py         # re-executes notebooks 00–07 from committed data
 ```
 
