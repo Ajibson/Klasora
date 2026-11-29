@@ -10,7 +10,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 | M2a Optimiser (fixtures) | ✅ done (Sat 10:50) | MILP (scipy HiGHS), baselines, metrics, scenario runner |
 | M2b Optimiser on real state data | ✅ done (Sat 11:35) | National gap at 1:35 = **194,876 = UBEC exactly** (tested). Solves in ~0.05s. |
 | M3 App v1 | ✅ done (Sat 10:58), now on real data | Overview, Map & Gaps, Scenario Builder, Ask Klasora, Methodology |
-| M3 Deploy to Streamlit Cloud | ⏳ **needs a person** | share.streamlit.io → repo Ajibson/Klasora, main file `app/streamlit_app.py`, Python 3.12, add secrets |
+| M3 Deploy to Streamlit Cloud | ✅ done | Live at https://klasora.streamlit.app/ |
 | M4a Agent tools + loop + replay | ✅ done (Sat 10:55) | 6 tools, manual tool-use loop, numcheck, offline replay |
 | M4b Demo cache recording | ✅ done (Sat 12:25) | 6 sessions (5 state, 1 LGA) recorded with claude-sonnet-5-5; all replay fresh with zero ungrounded numbers (tested) |
 | LGA layer (gate Sat 15:00) | ✅ GO (Sat 12:05) | 774 LGAs modelled from state totals (data/synthetic/), totals preserved exactly; redeploy solves in 0.6s with 5,917 within-state pairs |
@@ -42,7 +42,7 @@ Deadline: Sun 29 Nov 2026, 22:00 WAT · Feature freeze Sun 15:00 · Code freeze 
 
 ## Links
 - Repo: https://github.com/Ajibson/Klasora (public)
-- App: https://klasora-n7fgddtnoc6ncfpxfaat7k.streamlit.app/ (public)
+- App: https://klasora.streamlit.app/ (public)
 
 ## Manual data fetches (optional improvements, see data/SOURCES.md §6)
 1. MICS 2021 Survey Findings Report (state OOS rates to 1 decimal)

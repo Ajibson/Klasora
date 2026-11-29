@@ -36,8 +36,8 @@ with tabs[2]:
     st.markdown("""
 A mixed-integer linear programme (HiGHS via SciPy) chooses **new teachers, new classrooms and within-state teacher
 redeployment** to maximise places for out-of-school children plus (weighted) learners brought to 35:1, within the
-budget and policy caps. **Every place needs both a classroom seat and a teacher.** The AI assistant can only call this
-optimiser; it cannot invent figures.""")
+budget and policy caps. **Every place needs both a classroom seat and a teacher.** The AI assistant gets its figures by
+calling this optimiser and the data tools; any number in an answer that no tool produced is flagged for review.""")
 with tabs[3]:
     st.markdown("""
 - Every constraint is checked in tests and in notebook 04; solves take 0.03–0.6 s.

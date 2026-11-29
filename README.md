@@ -4,7 +4,7 @@
 
 **Team Future Imagined** · 10Alytics Global Hackathon 2026 · SDG 12 (Responsible Consumption and Production) · Education track
 
-**Live app:** https://klasora-n7fgddtnoc6ncfpxfaat7k.streamlit.app/ · **Repo:** https://github.com/Ajibson/Klasora
+**Live app:** https://klasora.streamlit.app/ · **Repo:** https://github.com/Ajibson/Klasora
 
 Klasora is a decision-support tool for education planners. It does four things:
 
@@ -13,7 +13,27 @@ Klasora is a decision-support tool for education planners. It does four things:
 3. **Targets primary-to-secondary retention and gender gaps.**
 4. **Pinpoints where sustainability curricula and reusable learning materials do the most good**, and estimates the waste that reuse avoids.
 
-Officials can ask questions in plain English. A Claude agent answers by calling the same deterministic code and shows every step. It cannot make up numbers.
+Officials can ask questions in plain English. A Claude agent answers by calling the same deterministic code and shows every step. Any number in an answer that no tool produced is flagged for the user to check.
+
+## How it changes the planner's work
+
+Klasora is built for the people who decide where education money goes: planning officers at UBEC, the 37 State Universal Basic Education Boards (SUBEBs), the Federal Ministry of Education, and development partners. It changes their day-to-day work in four ways.
+
+| Planner's task | Without Klasora | With Klasora |
+|---|---|---|
+| Find where the gaps are | Copy tables out of statistical digests (UBEC publishes PDFs) and survey reports, then reconcile them by hand | One map and ranking for each indicator, with source, year and a quality tag on every figure |
+| Decide where teachers and classrooms go | Proportional shares or "biggest need first" rules | An optimiser that puts every classroom where a teacher can staff it, compared side by side with both of those rules. With 13,000 classrooms: 455,000 extra places, against 0 for "biggest need first" |
+| Answer a "what if?" from a minister | Send it to an analyst and wait | Change a slider or ask in plain English. A scenario solves in under a second for 37 states, and in about 0.6 s for 774 LGAs |
+| Defend the decision | Figures with no trail back to their source | A tool trace for every AI answer, an assumptions register, and data-gap tags |
+
+The AI does the analyst's legwork: it runs scenarios, compares options and explains them. The planner keeps the decision. Every assumption is on a slider, so judgement stays with the person accountable for it.
+
+## Scaling beyond Nigeria
+
+- **The core model needs five numbers per area:** enrolled learners, teachers, classrooms, out-of-school children and school-age population (the data contract is in [`klasora/schema.py`](klasora/schema.py)). Most countries publish the first three in an annual school census (EMIS) and the last two through household surveys such as MICS or DHS.
+- **Moving to another country is mostly a data-loading job.** It needs that table, the country's boundaries, and its regional groupings in place of Nigeria's six zones. The optimiser, scores and agent do not change.
+- **It also scales down.** The same code already runs on Nigeria's 774 LGAs, so a single SUBEB can plan district by district.
+- **The Global Lens already covers 203 countries** from the track datasets. It shows any education ministry where it stands before it plugs in its own census.
 
 > All results are **scenarios under stated assumptions**, not predictions. Every figure in the app carries its source, year and a quality tag: *reported*, *sparse*, *carried forward*, *proxy*, *modelled* or *no data in source*.
 

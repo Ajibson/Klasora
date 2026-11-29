@@ -144,7 +144,7 @@ section.stMain, [data-testid="stMain"] { overflow-x: hidden; }
 # ---- header -----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-nav" id="top">
 <a class="l-brand" href="#top">{icon('wb_twilight')}<span>Klasora<small>Where every classroom finds its light.</small></span></a>
-<nav class="l-links" aria-label="Landing navigation"><a href="#nigeria-map">Map</a><a href="#how-it-works">How it works</a><a href="#features">Features</a>
+<nav class="l-links" aria-label="Landing navigation"><a href="#start">Start</a><a href="#nigeria-map">Map</a><a href="#planners">For planners</a><a href="#how-it-works">How it works</a><a href="#features">Features</a>
 <a href="#evidence">Evidence</a><a href="#method">Method</a></nav></div>""")
 
 # ---- hero: full-bleed photo, centred message and actions ----------------------------------------------------------
@@ -157,6 +157,37 @@ stretched or sitting idle, and where to act first, with every number traced to i
         st.link_button("See it on GitHub", REPO, icon=":material/code:")
     st.html('<div class="l-hero2"><p class="fine">Built for the 10Alytics Global Hackathon 2026, SDG 12 Education '
             'track. Data sources documented. Modelled and assumed figures clearly labelled. Illustrative photo.</p></div>')
+
+# ---- 3-step tour: the shortest path through the app's main idea ----------------------------------------------------
+GO = {"cc": "views/command_centre.py", "sp": "views/scenario_planner.py", "ask": "views/ask_klasora.py"}
+
+
+def go(target: str, preset: str | None = None):
+    if preset:
+        st.session_state["planner_preset"] = preset
+    st.session_state["goto_page"] = target
+
+
+if (tgt := st.session_state.pop("goto_page", None)) in GO:
+    st.switch_page(GO[tgt])
+
+st.html(f"""<div class="l-section" id="start" style="padding-bottom:0"><h2>Try it in three steps</h2>
+<div class="l-grid l-g3">
+<div class="k-card l-card"><div class="k-eyebrow">Step 1 · Command Centre</div><h3>See where it hurts</h3>
+<p>The stress map and the five most underserved states.</p></div>
+<div class="k-card l-card"><div class="k-eyebrow">Step 2 · Scenario Planner</div><h3>Place 13,000 classrooms</h3>
+<p>The Hope-Edu preset, already loaded. Compare Klasora with "biggest need first".</p>
+<div class="l-metric"><span>Extra places: Klasora vs biggest need first</span><b>+{F['a_gain']:,.0f} vs +{F['a_greedy_gain']:,.0f}</b></div></div>
+<div class="k-card l-card"><div class="k-eyebrow">Step 3 · Ask Klasora</div><h3>Ask why</h3>
+<p>Pick a question. The assistant runs the tools and shows its working.</p></div>
+</div></div>""")
+t1, t2, t3 = st.columns(3)
+t1.button("1 · Open Command Centre", icon=":material/dashboard:", width="stretch", on_click=go, args=("cc",),
+          key="l_step1")
+t2.button("2 · Run the Hope-Edu scenario", icon=":material/tune:", type="primary", width="stretch", on_click=go,
+          args=("sp", "hope_edu_classrooms_only"), key="l_step2")
+t3.button("3 · Ask Klasora", icon=":material/auto_awesome:", width="stretch", on_click=go, args=("ask",),
+          key="l_step3")
 
 # ---- Nigeria pressure map (its own section, below the hero) -------------------------------------------------------
 mh, mb = st.columns([3, 1], vertical_alignment="bottom")
@@ -201,6 +232,22 @@ st.html(f"""<div class="l-section" id="evidence"><h2>Resources are not reaching 
 </div><p style="color:var(--k-muted);font-size:17px;margin-top:18px">When teachers, classrooms and books are in the
 wrong places, children drop out and resources go to waste.</p></div>""")
 
+# ---- who it is for: how the planner's work changes ----------------------------------------------------------------
+st.html(f"""<div class="l-section" id="planners"><h2>An AI analyst for every education planner.</h2>
+<p style="color:var(--k-muted);font-size:17px;margin:-6px 0 18px 0;max-width:820px">Built for planning officers at UBEC,
+the 37 State Universal Basic Education Boards and the Federal Ministry of Education. The AI does the analyst's
+legwork. The planner keeps the decision.</p>
+<div class="l-grid l-g4">
+<div class="k-card l-card">{icon('table_view')}<h3>Find the gaps</h3><p><b>Before:</b> copy tables out of
+PDF digests and reconcile them by hand.<br><b>Now:</b> one map, with a source and year on every figure.</p></div>
+<div class="k-card l-card">{icon('tune')}<h3>Allocate</h3><p><b>Before:</b> proportional shares or "biggest need
+first".<br><b>Now:</b> an optimiser that puts each classroom where a teacher can staff it.</p></div>
+<div class="k-card l-card">{icon('bolt')}<h3>Answer "what if?"</h3><p><b>Before:</b> send it to an analyst and wait.
+<br><b>Now:</b> move a slider or ask in plain English, and the scenario solves in under a second.</p></div>
+<div class="k-card l-card">{icon('verified_user')}<h3>Defend it</h3><p><b>Before:</b> figures with no trail.<br>
+<b>Now:</b> a tool trace, an assumptions register and data-quality tags.</p></div>
+</div></div>""")
+
 # ---- how it works -----------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-section" id="how-it-works"><h2>How it works</h2><div class="l-grid l-g3">
 <div class="k-card l-card">{icon('map')}<h3>See the gaps</h3><p>Map out-of-school children, teacher and classroom
@@ -224,7 +271,8 @@ FEAT = [
      "Completion, primary → JSS", "73% → 68%"),
     ("recycling", "Sustainability Targeting", "Where reusable textbooks and sustainability lessons have the highest "
      "impact.", "Textbooks not reprinted (assumptions)", f"{F['books'] / 1e6:.1f}M"),
-    ("auto_awesome", "Ask Klasora", "An assistant that never invents numbers: every figure comes from a tool.",
+    ("auto_awesome", "Ask Klasora", "An assistant that answers by running Klasora's tools and flags any number "
+     "that no tool produced.",
      "Tool trace", "How I got this"),
     ("monitoring", "Impact", "Children reached, resources saved, cost per place.",
      "Learners per teacher (₦500B scenario)", f"{F['b_ltr0']:.1f} → {F['b_ltr1']:.1f}"),
@@ -257,6 +305,18 @@ s1.button("Explore Sustainability Targeting", icon=":material/eco:", width="stre
           on_click=lambda: st.session_state.update(goto_sust=True), key="l_sust")
 if st.session_state.pop("goto_sust", False):
     st.switch_page("views/sustainability_targeting.py")
+
+# ---- scale ------------------------------------------------------------------------------------------------------
+st.html(f"""<div class="l-section" id="scale"><h2>Built for Nigeria. Ready for any school system.</h2>
+<div class="l-grid l-g3">
+<div class="k-card l-card">{icon('dataset')}<h3>Five numbers per area</h3><p>Learners, teachers, classrooms,
+out-of-school children and school-age population. Most countries publish these in a school census (EMIS) and in
+household surveys (MICS, DHS).</p></div>
+<div class="k-card l-card">{icon('zoom_in_map')}<h3>Country to district</h3><p>The same code runs on 37 states and on
+774 LGAs, so a single state board can plan district by district.</p></div>
+<div class="k-card l-card">{icon('public')}<h3>203 countries benchmarked</h3><p>The Global Lens already places any
+country among its peers on the track's four datasets, before it loads its own census.</p></div>
+</div></div>""")
 
 # ---- final CTA + footer -------------------------------------------------------------------------------------------
 st.html('<div class="l-section" style="text-align:center"><h2>See where your next teacher, classroom or textbook '

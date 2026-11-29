@@ -136,7 +136,7 @@ with chat_col:
         with msgs:
             if not state["turns"]:
                 st.html(f"""<div class="k-welcome">{icon('auto_awesome')}<h3>Ask Klasora a planning question</h3>
-<p>I answer by running Klasora's optimiser and data tools, and I show every step. I can't make up numbers.</p></div>""")
+<p>I answer by running Klasora's optimiser and data tools, and I show every step. Any number in my answer that no tool produced is flagged for you to check.</p></div>""")
                 if cache:
                     qcols = st.columns(2)
                     for i, e in enumerate(cache):
