@@ -60,4 +60,75 @@
 | Proportional to population | 535,427 | 0 |
 | Greedy: biggest need first | 460,571 | 0 |
 
-Parameters: target_ltr=35 (SOURCED); target_lcr=35 (SOURCED); uptake=0.7 (ASSUMPTION); horizon_years=3 (ASSUMPTION); cost_classroom=8.3 (ASSUMPTION); cost_teacher_year=1.5 (ASSUMPTION); cost_redeploy=0.25 (ASSUMPTION); max_redeploy_share=0.3 (ASSUMPTION); equity_weight=0.0 (ASSUMPTION); quality_weight=0.5 (ASSUMPTION)
+
+### Global trends (provided datasets, aggregate rows)
+
+| Indicator | Value |
+|---|---|
+| Out-of-school children and youth, world, 1990 → 2019 | 370M → 257M (-30.6%) |
+| Change since 2015 | -1.3% |
+| Sub-Saharan Africa's share of the world total | 22% → 40% (82M → 102M) |
+| Year Sub-Saharan Africa overtook South Asia | 2016 |
+| Girls ÷ boys, primary net enrolment, world | 0.89 → 0.97 (2018) |
+| Girls ÷ boys, primary, low-income countries | 0.74 → 0.94 |
+| Learning-adjusted years, high vs low income (2020) | 10.8 vs 4.3 (gap 6.5 years) |
+| Secondary net enrolment, Sub-Saharan Africa vs world | 36% (2018) vs 66% (2018) |
+
+### Retention: junior secondary seats (JSS data, ₦300bn, ≤10,000 classrooms, ≤20,000 teachers)
+
+| Priority | JSS places | Average retention risk where places go |
+|---|---|---|
+| Balanced | 407,325 | 0.53 |
+| Retention target (ρ = 1.5) | 407,318 | 0.63 |
+
+### Repair before build (Nigeria, public primary; repair cost is an assumption)
+
+| Indicator | Value |
+|---|---|
+| Classrooms in bad condition (UBEC 2022 T3.2) | 195,183 of 408,194 (48%) |
+| Pupils in those classrooms (even spread) | 11,661,969 |
+| Replace all at ₦8.3m vs repair all at ₦3.0m | ₦1,620bn vs ₦586bn |
+| Replacement cost avoided by repairing all | ₦1,034bn |
+| Scenario: ₦100bn repair budget + Hope-Edu staffed (₦600bn total): classrooms repaired | 33,333 |
+| … pupils moved into safe classrooms | 3,546,828 |
+| … replacement cost avoided | ₦176.7bn |
+| … places for out-of-school children (unchanged: repairs add no seats) | 1,021,780 |
+
+### Sustainability: curriculum (SDG 12.8) and reusable textbooks (SDG 12.5), top 10 states
+
+| Lever | Value |
+|---|---|
+| Curriculum ₦0.5bn: classes equipped / teachers trained | 1,997 / 1,997 |
+| Curriculum: learners per year / learner-years (4 years) | 79,880 / 319,520 |
+| Curriculum: cost per learner-year | ₦1,562 |
+| Textbooks ₦1.5bn: learners reached (first cycle) | 333,330 |
+| Textbooks not reprinted (3 cycles) | 1,999,980 |
+| Cost and paper avoided | ₦3.00bn; 500 t |
+| Targeting gain vs spreading evenly (score-weighted reach) | +64% |
+
+### Learning quality (MICS 2021, ages 7-14; national = population-weighted state rates)
+
+| Indicator | Value |
+|---|---|
+| Children who can read / with basic numeracy | 28% / 26% |
+| Girls vs boys, reading (37 states) | 29% vs 26% |
+| Rural vs urban, reading (33 states) | 18% vs 38% |
+| Poorest vs richest fifth, reading (9 states) | 7% vs 53% |
+| Lowest / highest state | Jigawa 2% / Lagos 87% |
+| 'Learning poverty first' vs Balanced: share of new classrooms to the 10 lowest-reading states | 19% → 23% |
+| … places in those states | 107,916 → 127,897 |
+
+### Second country: Tanzania Mainland (BEST 2022 + DHS 2022; TSh costs are assumptions)
+
+| Indicator | Value |
+|---|---|
+| Government primary learners / teachers / classrooms | 10,872,508 / 173,276 / 141,749 |
+| Learners per teacher / per classroom (standards 45 / 45) | 62.7 / 76.7 |
+| Out-of-school, primary age 7-13 (DHS attendance × population) | 2,139,667 |
+| Net teacher shortage at 1:45 | 68,335 |
+| Scenario TSh 500bn (≤5,000 classrooms, ≤30,000 teachers): new teachers / classrooms | 25,640 / 0 |
+| … places / learners brought to 1:45 | 60,145 / 1,150,202 |
+| … learners per teacher | 62.7 → 55.0 |
+| … learners to 1:45, proportional / biggest-need-first (same resources) | 1,092,312 / 776,867 |
+
+Parameters (Nigeria): target_ltr=35 (SOURCED); target_lcr=35 (SOURCED); uptake=0.7 (ASSUMPTION); horizon_years=3 (ASSUMPTION); cost_classroom=8.3 (ASSUMPTION); cost_teacher_year=1.5 (ASSUMPTION); cost_redeploy=0.25 (ASSUMPTION); max_redeploy_share=0.3 (ASSUMPTION); equity_weight=0.0 (ASSUMPTION); cost_repair=3.0 (ASSUMPTION); kit_cost=0.2 (ASSUMPTION); kit_learners=40 (ASSUMPTION); kit_training_cost=0.05 (ASSUMPTION); kit_reuse_years=4 (ASSUMPTION); retention_weight=0.0 (ASSUMPTION); learning_weight=0.0 (ASSUMPTION); quality_weight=0.5 (ASSUMPTION)
