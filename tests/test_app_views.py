@@ -88,3 +88,11 @@ def test_every_page_has_a_guide():
     assert titles <= set(PAGE_GUIDES)
     for step in TOUR:
         assert step["page"] is None or (APP / step["page"]).exists()
+
+
+@pytest.mark.parametrize("state_name,flagged", [("Zamfara", False), ("Oyo", True)])
+def test_drilldown_data_note_only_when_flagged(state_name, flagged):
+    at = _run("state_drilldown.py", focus_state=state_name)
+    assert not at.exception, [e.value for e in at.exception]
+    notes = [w.value for w in at.warning if w.value.startswith("Data note")]
+    assert bool(notes) == flagged and not any("nan" in n for n in notes)

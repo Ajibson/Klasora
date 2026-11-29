@@ -52,16 +52,37 @@ if level == "state":
         "Gender gap": ("gender_gap", ".2f", True),
         "Retention risk": ("retention_risk", ".2f", True),
     })
+LAYER_HELP = {
+    "Learners/teacher": f"Pupils per teacher in public primary schools. Teal is at or better than the "
+                        f"{tau:.0f}:1 national norm; amber is crowded; coral is severely crowded (100+).",
+    "Out of school": "Number of primary-age children (6–11) not in school. Coral = the most children missing.",
+    "OOS rate": "Share of primary-age children (6–11) not in school. Coral = the highest share missing.",
+    "Learners/room": "Pupils per classroom in public primary schools. Coral = the most crowded rooms.",
+    "Idle teachers": f"Teachers above what the {tau:.0f}:1 norm needs: spare capacity that could be redeployed. "
+                     "Teal = the most idle teachers; coral = none to spare.",
+    "Reading": "Share of children who can read (MICS foundational learning). Coral = the weakest reading.",
+    "Girls/boy": "Girls enrolled per boy (1.00 = parity). Coral = the fewest girls per boy.",
+    "Flood risk": "Share of the state's LGAs at high flood risk (NIHSA 2026 outlook). Coral = the most exposed.",
+    "Gender gap": "Distance from girls = boys in enrolment. Coral = the widest gap.",
+    "Retention risk": "Risk of children dropping out between primary and junior secondary. Coral = highest risk.",
+}
 left, right = st.columns([2.1, 1], gap="large")
 with left:
     st.subheader("Classroom stress across Nigeria")
     choice = st.segmented_control("Map layer", list(METRICS), default="Learners/teacher",
                                   label_visibility="collapsed", key="cc_layer") or "Learners/teacher"
     col, fmt, worse = METRICS[choice]
+    st.caption(LAYER_HELP[choice])
     d = g.assign(ltr=g["ltr"].clip(upper=150), lcr=g["lcr"].clip(upper=200),
                  modelled_label=g["is_modelled"].map({True: "modelled", False: "published"}))
+    if "data_quality_flag" in d:
+        d["data_note"] = d["data_quality_flag"].map(
+            lambda s: "Enrolment exceeds the 6–11 population: figure may be inflated by over-age pupils or a data "
+                      "issue" if isinstance(s, str) and s else "")
     fig = choropleth(d, col, level, choice, fmt=fmt, higher_is_worse=worse, height=540,
-                     hover_cols={"state_name": "State", "modelled_label": "Data"} if level == "lga" else None)
+                     hover_cols={"state_name": "State", "modelled_label": "Data"} if level == "lga" else None,
+                     marks=[(tau, f"{tau:.0f} norm")] if col == "ltr" else None, note_col="data_note",
+                     **(dict(zmin=10, zmax=110) if col == "ltr" else {}))  # teal stop lands on 35:1
     st.plotly_chart(fig, width="stretch", config={"displayModeBar": False})
     st.caption("Teal = well served · coral = most under pressure. Values capped for display (150 learners/teacher). "
                + ("LGA values are modelled from state totals." if level == "lga" else "State values: UBEC 2022."))

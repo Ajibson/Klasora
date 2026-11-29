@@ -110,6 +110,7 @@ with main:
                  placed=a["places"].map(num))
     st.plotly_chart(choropleth(d, "ltr_show", level, f"Learners per teacher ({view.lower()})", fmt=".1f",
                                height=430, zmin=20, zmax=110,
+                               marks=[(PARAMS["target_ltr"].value, f"{PARAMS['target_ltr'].value:.0f} norm")],
                                hover_cols={"add": "Klasora adds", "placed": "Places for OOS children"}),
                     width="stretch", config={"displayModeBar": False})
     recv = a[(a["new_classrooms"] > 0) | (a["new_teachers"] > 0) | (a["net_redeployed"] > 0)]

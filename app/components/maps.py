@@ -32,19 +32,40 @@ def choropleth(df: pd.DataFrame, value: str, level: str, label: str, fmt: str = 
                higher_is_worse: bool = True, height: int = 520, hover_cols: dict | None = None,
                points: pd.DataFrame | None = None, amount: bool = False,
                bands: list[tuple[float, str]] | None = None,
-               zmin: float | None = None, zmax: float | None = None) -> go.Figure:
-    """`hover_cols` maps extra column -> tooltip label. The view fits to the units in `df`."""
+               zmin: float | None = None, zmax: float | None = None,
+               marks: list[tuple[float, str]] | None = None, note_col: str | None = None) -> go.Figure:
+    """`hover_cols` maps extra column -> tooltip label. The view fits to the units in `df`.
+
+    `marks` adds labelled reference ticks to the colour bar (e.g. the 35:1 policy norm) alongside round-number ticks.
+    `note_col` names a column of optional warnings; non-empty values are shown as an extra tooltip line.
+    """
     t = tokens()
     hover_cols = hover_cols or {}
-    custom = df[["unit_name", *hover_cols]].astype(str).to_numpy()
+    cols = ["unit_name", *hover_cols]
+    data = df[cols].astype(str)
     hover = "<b>%{customdata[0]}</b><br>" + f"{label}: %{{z:{fmt}}}"
     for i, lab in enumerate(hover_cols.values(), start=1):
         hover += f"<br>{lab}: %{{customdata[{i}]}}"
+    if note_col and note_col in df:
+        notes = df[note_col].fillna("").astype(str)
+        data = data.assign(_note=notes.map(lambda s: f"<br><span style='color:{t['amber_ink']}'>⚑ {s}</span>"
+                                           if s.strip() else ""))
+        hover += f"%{{customdata[{len(cols)}]}}"
+    custom = data.to_numpy()
     colorbar = dict(title=None, thickness=10, len=0.6, tickformat=fmt, outlinewidth=0,
                     tickfont=dict(color=t["muted"], family="JetBrains Mono", size=11))
     if bands:  # words instead of numbers on the legend, e.g. Low / Moderate / High / Critical pressure
         colorbar.update(tickvals=[v for v, _ in bands], ticktext=[lab for _, lab in bands],
                         tickfont=dict(color=t["ink"], family="Inter", size=12))
+    elif marks:
+        lo = zmin if zmin is not None else float(df[value].min())
+        hi = zmax if zmax is not None else float(df[value].max())
+        span = max(hi - lo, 1e-9)
+        step = next(s for s in (1, 2, 5, 10, 20, 25, 50, 100, 200, 500, 1000) if span / s <= 6)
+        ticks = [v for v in range(int(lo // step + 1) * step, int(hi) + 1, step)
+                 if all(abs(v - m) > span * 0.09 for m, _ in marks)]
+        vals = sorted([(float(v), f"{v:g}") for v in ticks] + [(m, lab) for m, lab in marks if lo <= m <= hi])
+        colorbar.update(tickvals=[v for v, _ in vals], ticktext=[s for _, s in vals])
     fig = go.Figure(go.Choropleth(
         geojson=_geojson(level), featureidkey=GEO[level][1], z=df[value],
         locations=df["unit_id"].str.replace("-JSS", "", regex=False),

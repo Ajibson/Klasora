@@ -37,7 +37,7 @@ page_header(f"{sel} State · {len(lgas)} LGAs", [vintage_chip("2022"), modelled_
             "State totals are published (UBEC 2022). LGA figures are modelled by downscaling those totals, so treat "
             "LGA rankings as a planning illustration.")
 flag = srow["data_quality_flag"]
-if flag:
+if isinstance(flag, str) and flag.strip():  # empty cells are NaN, which is truthy
     st.warning(f"Data note for {sel}: {flag}.", icon=":material/flag:")
 
 grid([
@@ -73,6 +73,7 @@ with left:
                     sch=lgas["public_primary_schools_grid3"].map(num))
     st.plotly_chart(choropleth(d, "ltr_show", "lga", "Learners per teacher (modelled)", fmt=".1f", height=520,
                                zmin=20, zmax=110, points=pts,
+                               marks=[(PARAMS["target_ltr"].value, f"{PARAMS['target_ltr'].value:.0f} norm")],
                                hover_cols={"oos_s": "Out-of-school (modelled)", "sch": "Public primary schools"}),
                     width="stretch", config={"displayModeBar": False})
     st.caption("Dots: public primary schools (GRID3). Teal = well served, coral = most crowded (modelled).")
