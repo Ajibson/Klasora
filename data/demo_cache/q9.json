@@ -2,7 +2,7 @@
   "id": "q9",
   "label": "\ud83c\udf0d How does Nigeria compare globally?",
   "question": "How does Nigeria compare with Sub-Saharan Africa and lower-middle-income countries on learning-adjusted schooling, gender parity and out-of-school children?",
-  "final_text": "**Nigeria is close to the Sub-Saharan Africa median on learning-adjusted schooling. It is well behind lower-middle-income peers. On primary gender parity and enrolment it is near the bottom of both groups, but those figures are from 2010.**\n\n| Indicator | Nigeria | SSA median | Lower-middle-income median |\n|---|---|---|---|\n| Learning-adjusted years (2020, carried forward) | 5.04 | 4.84 | 6.14 |\n| Primary gender parity, girls \u00f7 boys (2010, sparse) | 0.83 | 1.00 | 1.00 |\n| Primary net enrolment (2010, sparse) | 64% | 84% | 89% |\n| No formal education (2020, reported) | 23% | 19.5% | 13.5% |\n\n- **Learning-adjusted years:** Nigeria does better than 56% of SSA countries but better than only 21% of lower-middle-income countries.\n- **Gender parity:** Nigeria does better than only 11% of SSA countries and 5% of lower-middle-income countries. The primary enrolment gap is about 11.8 points against boys.\n- **Out-of-school children:** The provided data has no figure for Nigeria's girls' share of out-of-school children, so I can't compare it. The nearest indicators are primary enrolment and the share with no formal education. On no formal education, Nigeria is better than 45% of SSA countries and 29% of lower-middle-income countries. That share was 28% in 2015.\n- **Secondary:** Nigeria has no secondary enrolment or parity data in the provided file, so I can't compare it.\n\n**Caveat:** Several of these figures are old or carried forward from an earlier year. Treat the gender and enrolment comparisons as indicative, not current.",
+  "final_text": "**Nigeria is close to the Sub-Saharan Africa median on learning-adjusted schooling. It is well behind on girls' enrolment parity and primary enrolment, and it is behind lower-middle-income peers on almost everything.** The data on out-of-school children is thin.\n\n| Indicator | Nigeria | SSA median | Lower-middle-income median |\n|---|---|---|---|\n| Learning-adjusted years of schooling (2020) | 5.04 | 4.84 | 6.14 |\n| Primary gender parity, net enrolment (girls \u00f7 boys, 2010) | 0.83 | 1.00 | 1.00 |\n| Primary net enrolment (2010) | 64% | 84% | 89% |\n| No formal education (2020) | 23% | 19.5% | 13.5% |\n\n- **Learning-adjusted years:** Nigeria does better than 56% of SSA countries but better than only 21% of lower-middle-income countries.\n- **Primary gender parity:** Nigeria does better than 11% of SSA countries and 5% of lower-middle-income countries.\n- **No formal education:** the figure was 28% in 2015, so it has improved.\n- **Out-of-school children:** the provided data has no figure for Nigeria's girls' share of out-of-school children. It also has none for secondary parity or secondary enrolment. Primary net enrolment is the nearest indicator, and it is low.\n\n**Data quality:** the learning-adjusted years figure is carried forward from an earlier year. The parity and primary enrolment figures are from 2010, so they are old and sparse. Treat the comparison as indicative, not current.\n\nFor current out-of-school numbers, I can pull the state-level figures.",
   "tool_calls": [
     {
       "name": "global_benchmark",
@@ -13,7 +13,6 @@
           "lays",
           "pri_gpi",
           "sec_gpi",
-          "pri_gap_pts",
           "oos_female_share",
           "no_formal_2020",
           "pri_ner",
@@ -64,21 +63,6 @@
             "peer_median": 0.98,
             "peer_p25": 0.79,
             "peer_p75": 1.08
-          },
-          {
-            "country": "Nigeria",
-            "indicator": "Primary enrolment gender gap (girls \u2212 boys)",
-            "unit": "pts",
-            "peer_group": "Sub-Saharan Africa",
-            "value": -11.84,
-            "year": 2010,
-            "quality": "sparse",
-            "peers_with_data": 46,
-            "peer_median": -0.15,
-            "peer_p25": -4.85,
-            "peer_p75": 1.65,
-            "share_of_peers_doing_worse": 0.11,
-            "gap_to_median": -11.69
           },
           {
             "country": "Nigeria",
@@ -152,7 +136,6 @@
           "lays",
           "pri_gpi",
           "sec_gpi",
-          "pri_gap_pts",
           "oos_female_share",
           "no_formal_2020",
           "pri_ner",
@@ -203,21 +186,6 @@
             "peer_median": 1.02,
             "peer_p25": 0.92,
             "peer_p75": 1.1
-          },
-          {
-            "country": "Nigeria",
-            "indicator": "Primary enrolment gender gap (girls \u2212 boys)",
-            "unit": "pts",
-            "peer_group": "Lower-middle income",
-            "value": -11.84,
-            "year": 2010,
-            "quality": "sparse",
-            "peers_with_data": 44,
-            "peer_median": 0.06,
-            "peer_p25": -1.57,
-            "peer_p75": 1.51,
-            "share_of_peers_doing_worse": 0.07,
-            "gap_to_median": -11.9
           },
           {
             "country": "Nigeria",
@@ -285,5 +253,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T15:21:23+00:00"
+  "recorded_at": "2026-11-29T12:14:06+00:00"
 }

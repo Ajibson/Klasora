@@ -1,0 +1,254 @@
+{
+  "id": "q11",
+  "label": "\ud83d\udcda Curriculum + reusable textbooks",
+  "question": "With \u20a60.5 billion for a sustainability curriculum and \u20a61.5 billion for reusable textbooks, where should each go first, and what would they achieve?",
+  "final_text": "**Start with Kano and Katsina for both budgets, then Kaduna.** They top the targeting ranking (scores 83, 79 and 65). The same ten states come out on top for both budgets.\n\n**Reusable textbooks (\u20a61.5bn), targeted at the top 10 states**\n- About 333,000 learners reached in the first cycle. Across 3 reuse cycles that is about 1.0 million learner-uses.\n- About 2.0 million textbooks not newly printed, which avoids \u20a63.0bn of printing cost and about 500 tonnes of paper.\n- First-cycle learners by state:\n\n| State | Learners |\n|---|---|\n| Kano | 84,122 |\n| Katsina | 64,786 |\n| Kaduna | 43,357 |\n| Oyo | 32,034 |\n| Akwa Ibom | 26,694 |\n\n- Imo, Bauchi, Sokoto, Kebbi and Zamfara follow.\n\n**Sustainability curriculum (\u20a60.5bn)**\n- 1,997 classes equipped, each with a reader kit and one trained teacher.\n- About 79,900 learners a year, or about 320,000 learner-years over the kits' life. The cost is about \u20a61,562 per learner-year.\n- Classes by state:\n\n| State | Classes |\n|---|---|\n| Kano | 506 |\n| Katsina | 388 |\n| Kaduna | 260 |\n| Oyo | 192 |\n| Akwa Ibom | 160 |\n\n- Imo, Bauchi, Sokoto, Kebbi and Zamfara follow.\n\n**Why target:** it gives about 64% more score-weighted reach than spreading the money evenly across all 37 states. The number of learners reached is almost the same either way.\n\n**Assumptions (not official figures):**\n- Book price \u20a61,500 and 3 books per learner.\n- 3 reuse cycles.\n- Kit cost \u20a6200,000 and training cost \u20a650,000.\n- 40 learners per kit, with kits lasting 4 years.\n- Equal weights on dropout, resource pressure and learner volume, with no flood weight.\n\nThere is no official textbook price or weight, so treat the outputs as scenarios, not predictions.",
+  "tool_calls": [
+    {
+      "name": "plan_sustainability_rollout",
+      "input": {
+        "budget_ngn": 1500000000,
+        "curriculum_budget_ngn": 500000000
+      },
+      "output": {
+        "curriculum": {
+          "assumptions": {
+            "budget_ngn": 500000000,
+            "kit_cost_ngn": 200000,
+            "training_cost_ngn": 50000,
+            "learners_per_kit": 40,
+            "years_in_use": 4
+          },
+          "targeted_top_n": {
+            "classes_equipped": 1997,
+            "teachers_trained": 1997,
+            "learners_per_year": 79880,
+            "learner_years": 319520,
+            "states_reached": 10,
+            "score_weighted_reach": 55223,
+            "cost_ngn": 499250000,
+            "cost_per_learner_year_ngn": 1562,
+            "readers_not_reprinted": 239640
+          },
+          "spread_evenly": {
+            "classes_equipped": 1998,
+            "teachers_trained": 1998,
+            "learners_per_year": 79920,
+            "learner_years": 319680,
+            "states_reached": 37,
+            "score_weighted_reach": 33614,
+            "cost_ngn": 499500000,
+            "cost_per_learner_year_ngn": 1562,
+            "readers_not_reprinted": 239760
+          },
+          "classes_by_state": [
+            {
+              "unit_name": "Kano",
+              "classes_targeted": 506
+            },
+            {
+              "unit_name": "Katsina",
+              "classes_targeted": 388
+            },
+            {
+              "unit_name": "Kaduna",
+              "classes_targeted": 260
+            },
+            {
+              "unit_name": "Imo",
+              "classes_targeted": 135
+            },
+            {
+              "unit_name": "Akwa Ibom",
+              "classes_targeted": 160
+            },
+            {
+              "unit_name": "Bauchi",
+              "classes_targeted": 125
+            },
+            {
+              "unit_name": "Oyo",
+              "classes_targeted": 192
+            },
+            {
+              "unit_name": "Sokoto",
+              "classes_targeted": 93
+            },
+            {
+              "unit_name": "Kebbi",
+              "classes_targeted": 75
+            },
+            {
+              "unit_name": "Zamfara",
+              "classes_targeted": 63
+            }
+          ],
+          "how_to_read": "classes_equipped = curriculum budget / (kit cost + teacher training cost); one teacher trained per class; learner_years = classes x learners per kit x years a kit stays in use. Costs in NAIRA. Kit price, training cost, class size and kit life are ASSUMPTIONS."
+        },
+        "inputs": {
+          "budget_ngn": 1500000000,
+          "books_per_learner": 3,
+          "reuse_cycles": 3,
+          "cost_per_book_ngn": 1500,
+          "kg_per_book": 0.25,
+          "coverage": 0.5,
+          "top_n": 10,
+          "w_dropout": 1.0,
+          "w_pressure": 1.0,
+          "w_volume": 1.0,
+          "w_flood": 0.0
+        },
+        "ranking": [
+          {
+            "unit_name": "Kano",
+            "score": 83.18,
+            "pts_dropout": 21.02,
+            "pts_pressure": 28.83,
+            "pts_volume": 33.33,
+            "pts_flood": 0.0,
+            "pry_gpi": 1.07,
+            "jss_gpi": 1.13,
+            "learners_targeted": 84122,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Katsina",
+            "score": 79.32,
+            "pts_dropout": 20.72,
+            "pts_pressure": 31.68,
+            "pts_volume": 26.92,
+            "pts_flood": 0.0,
+            "pry_gpi": 1.01,
+            "jss_gpi": 0.97,
+            "learners_targeted": 64786,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Kaduna",
+            "score": 65.4,
+            "pts_dropout": 19.22,
+            "pts_pressure": 24.32,
+            "pts_volume": 21.85,
+            "pts_flood": 0.0,
+            "pry_gpi": 0.94,
+            "jss_gpi": 1.05,
+            "learners_targeted": 43357,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Imo",
+            "score": 60.74,
+            "pts_dropout": 17.27,
+            "pts_pressure": 31.23,
+            "pts_volume": 12.24,
+            "pts_flood": 0.0,
+            "pry_gpi": 0.94,
+            "jss_gpi": 1.15,
+            "learners_targeted": 22549,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Akwa Ibom",
+            "score": 59.77,
+            "pts_dropout": 19.22,
+            "pts_pressure": 25.83,
+            "pts_volume": 14.72,
+            "pts_flood": 0.0,
+            "pry_gpi": 1.06,
+            "jss_gpi": 1.1,
+            "learners_targeted": 26694,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Bauchi",
+            "score": 57.64,
+            "pts_dropout": 19.22,
+            "pts_pressure": 26.43,
+            "pts_volume": 12.0,
+            "pts_flood": 0.0,
+            "pry_gpi": 0.91,
+            "jss_gpi": 0.98,
+            "learners_targeted": 20983,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Oyo",
+            "score": 56.18,
+            "pts_dropout": 14.86,
+            "pts_pressure": 22.52,
+            "pts_volume": 18.79,
+            "pts_flood": 0.0,
+            "pry_gpi": 1.04,
+            "jss_gpi": 1.03,
+            "learners_targeted": 32034,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Sokoto",
+            "score": 54.72,
+            "pts_dropout": 22.22,
+            "pts_pressure": 23.12,
+            "pts_volume": 9.38,
+            "pts_flood": 0.0,
+            "pry_gpi": 0.77,
+            "jss_gpi": 0.72,
+            "learners_targeted": 15569,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Kebbi",
+            "score": 54.62,
+            "pts_dropout": 29.28,
+            "pts_pressure": 17.72,
+            "pts_volume": 7.62,
+            "pts_flood": 0.0,
+            "pry_gpi": 0.67,
+            "jss_gpi": 0.8,
+            "learners_targeted": 12631,
+            "learners_even": 9009
+          },
+          {
+            "unit_name": "Zamfara",
+            "score": 51.53,
+            "pts_dropout": 23.72,
+            "pts_pressure": 21.02,
+            "pts_volume": 6.78,
+            "pts_flood": 0.0,
+            "pry_gpi": 0.65,
+            "jss_gpi": 0.71,
+            "learners_targeted": 10605,
+            "learners_even": 9009
+          }
+        ],
+        "targeted_top_n": {
+          "learners_reached": 333330,
+          "learners_served_all_cycles": 999990,
+          "states_reached": 10,
+          "score_weighted_reach": 230346,
+          "cost_ngn": 1499985000,
+          "cost_per_learner_per_cycle_ngn": 1500,
+          "textbooks_not_printed": 1999980,
+          "cost_avoided_ngn": 2999970000,
+          "paper_avoided_tonnes": 500
+        },
+        "spread_evenly": {
+          "learners_reached": 333333,
+          "learners_served_all_cycles": 999999,
+          "states_reached": 37,
+          "score_weighted_reach": 140200,
+          "cost_ngn": 1499998500,
+          "cost_per_learner_per_cycle_ngn": 1500,
+          "textbooks_not_printed": 1999998,
+          "cost_avoided_ngn": 2999997000,
+          "paper_avoided_tonnes": 500
+        },
+        "targeting_gain_pct": 64.3,
+        "how_to_read": "score 0-100 = weighted mean of component scores; pts_* = points each component adds. learners_reached = first cycle; textbooks_not_printed = learners x books per learner x (reuse cycles - 1); cost_avoided_ngn and paper_avoided_tonnes follow from it. Costs in NAIRA (not millions). All rollout inputs are ASSUMPTIONS (no official textbook price or weight)."
+      },
+      "is_error": false
+    }
+  ],
+  "model": "claude-sonnet-5-5",
+  "level": "state",
+  "recorded_at": "2026-11-29T12:14:32+00:00"
+}

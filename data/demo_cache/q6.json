@@ -2,7 +2,7 @@
   "id": "q6",
   "label": "\ud83d\udd01 Redeploy surplus teachers (LGA)",
   "question": "Without hiring anyone, how many more children could we reach by redeploying surplus teachers within states, alongside the 13,000 Hope-Edu classrooms?",
-  "final_text": "**Redeploying surplus teachers adds about 38,000 school places, or about 27,000 more children expected to enrol, on top of the 13,000 classrooms.** It costs about NGN 2,006 million extra. Under this scenario no new teachers are hired.\n\n| | Classrooms only | Classrooms + redeployment |\n|---|---|---|\n| Places created | 915,045 | 953,110 (+38,065) |\n| Expected enrolment (base) | 640,532 | 667,177 (+26,645) |\n| Teachers redeployed | 0 | 8,023 |\n| Total cost (NGN million) | 107,900 | 109,906 (+2,006) |\n\n- **Extra benefit:** Redeployment also brings 164,594 learners in overcrowded areas down to the 35-learners-per-teacher target. It moves teachers from LGAs with spare staff into LGAs with too few. Examples are Moro, Asa and Baruten into Ilorin West (Kwara), and Odeda into Ifo (Ogun).\n- **Classrooms alone:** They already create most of the places, about 915,000. They do this mainly by using existing spare teachers and empty seats in LGAs that are under-crowded.\n\n**Assumptions and data:**\n- The budget of NGN 1,000,000 million was my own placeholder cap. It did not constrain the result.\n- Uptake of 70%, NGN 8.3 million per classroom, NGN 0.25 million per redeployed teacher and a 30% redeployment cap are all assumptions.\n- The 35-learner targets are sourced.\n- LGA teacher counts are modelled, not published, so the redeployment figures are illustrative.\n\nBefore acting on any named LGA, I'd check its teacher counts against state records.",
+  "final_text": "**Redeploying surplus teachers within states adds about 38,000 school places, or roughly 27,000 more children expected to enrol, on top of the 13,000 Hope-Edu classrooms. It does this with no new hires.**\n\n| | Classrooms only | Classrooms + redeployment |\n|---|---|---|\n| Places created | 915,045 | 953,110 (+38,065) |\n| Expected enrolment (base) | 640,532 | 667,177 (+26,645) |\n| Teachers redeployed | 0 | 8,023 |\n| Overcrowded pupils brought down to the 35-per-teacher target | 0 | 164,594 |\n| Total cost (NGN million) | 107,900 | 109,906 (+2,006) |\n\n- **Classrooms alone already work:** the classrooms-only scenario shows 915,045 places with no new teachers. This is because many of the areas it picks are below the 35-per-teacher target, so they already have spare teachers and seats. Hope-Edu classrooms can therefore be staffed without hiring.\n- **Redeployment mainly relieves overcrowding:** the extra 164,594 pupils brought down to the target are the larger gain. Teachers move from low-ratio LGAs, for example Moro, Asa and Baruten in Kwara, to crowded ones such as Ilorin West, Jos North and Suleja.\n\n**Key assumptions:**\n- Uptake of 70%, classroom cost of NGN 8.3 million, redeployment cost of NGN 0.25 million per teacher, and a 30% cap on how many teachers can move are all labelled assumptions.\n- The 35-per-teacher and 35-per-classroom targets are sourced.\n- The LGA-level teacher counts are modelled, not published, so treat the redeployment figures as illustrative.\n- These are scenarios, not predictions.",
   "tool_calls": [
     {
       "name": "run_scenario",
@@ -10,8 +10,7 @@
         "budget_ngn_million": 1000000,
         "preset": "hope_edu_classrooms_only",
         "max_new_teachers": 0,
-        "redeploy": false,
-        "commit_classrooms": true
+        "redeploy": false
       },
       "output": {
         "scenario_id": "sc_60261aeb25",
@@ -268,8 +267,7 @@
         "budget_ngn_million": 1000000,
         "preset": "hope_edu_classrooms_only",
         "max_new_teachers": 0,
-        "redeploy": true,
-        "commit_classrooms": true
+        "redeploy": true
       },
       "output": {
         "scenario_id": "sc_c77695b1da",
@@ -657,6 +655,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "lga",
-  "recorded_at": "2026-11-28T15:20:37+00:00",
-  "outputs_refreshed": "2026-11-29: tool outputs refreshed after assumption-list changes (new repair/training assumptions; curriculum-kit settings no longer listed with allocation scenarios). Results and answer text unchanged; re-checked by numcheck."
+  "recorded_at": "2026-11-29T12:14:42+00:00"
 }

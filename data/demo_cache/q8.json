@@ -2,7 +2,7 @@
   "id": "q8",
   "label": "\ud83e\ude9c Junior secondary: where are children lost?",
   "question": "Which states have the highest primary-to-secondary retention risk, and what would 10,000 new JSS classrooms achieve if targeted at them?",
-  "final_text": "**Highest retention risk (0\u2013100 index, MICS 2021 proxy):** Kebbi (84), Zamfara (78), Sokoto (71), Katsina (71) and Kano (70).\n\n**What 10,000 JSS classrooms would do in those five states:** The scenario creates about 350,000 school places. That is expected to mean about 245,000 additional children enrolled (range 175,000\u2013315,000). It needs about 17,800 new teachers, and the total cost is about \u20a6163 billion (\u20a6163,294m).\n\n| State | New classrooms | New teachers | Places |\n|---|---|---|---|\n| Kebbi | 7,249 | 8,644 | 253,713 |\n| Zamfara | 2,751 | 2,883 | 96,285 |\n| Katsina | 0 | 4,765 | 0 |\n| Kano | 0 | 1,551 | 0 |\n\n- **Sokoto:** It received nothing. The optimiser chose not to fund it.\n- **Katsina and Kano:** They get teachers but no classrooms. Their teachers go to relieving overcrowding in existing classes.\n- **Kebbi:** It takes about 72% of the classrooms (7,249 of 10,000). The optimiser favours Kebbi because its JSS out-of-school rate is 62%.\n- **Teachers:** Classrooms alone would reach few children. The 17,800 teachers are needed to staff the places.\n- **Learners per teacher:** The ratio across the four funded states improves from 45 to about 35.\n\n**Assumptions and caveats:**\n- I chose the \u20a6180bn budget, because you didn't give one. I also gave retention risk a weight of 1.\n- The preset caps new teachers at 20,000.\n- Uptake of 70%, the cost of \u20a68.3m per classroom, the cost of \u20a61.5m per teacher per year, and the 3-year horizon are all assumptions.\n- The data is state-level (published), from 2022 UBEC data and 2021 MICS.\n- This is a scenario, not a prediction.",
+  "final_text": "**Highest retention risk (index 0\u2013100):** Kebbi (84), Zamfara (78), Sokoto (71), Katsina (71) and Kano (70). Completion figures are from MICS 2021. The primary-to-JSS \"retention\" figure is a proxy, because the two completion rates cover different age cohorts.\n\n**What 10,000 JSS classrooms would do (scenario sc_acd288d77b, limited to those five states):**\n- The scenario creates about 350,000 JSS places. At the assumed 70% uptake, that is about 245,000 expected additional pupils (range 175,000\u2013315,000).\n- It also hires about 17,800 teachers. Total cost is \u20a6163,294m, or about \u20a60.67m per expected child.\n- Learners per teacher in the targeted states would fall from 45 to 35.\n\n| State | New classrooms | New teachers | Places |\n|---|---|---|---|\n| Kebbi | 7,249 | 8,644 | 253,713 |\n| Zamfara | 2,751 | 2,883 | 96,285 |\n| Katsina | 0 | 4,765 | 0 |\n| Kano | 0 | 1,551 | 0 |\n| Sokoto | not among the top allocations returned | \u2013 | \u2013 |\n\nOnly four of the five states received resources. Kebbi and Zamfara get all the classrooms. Katsina and Kano get teachers only, to relieve overcrowding.\n\n**Assumptions:**\n- Uptake (70%), a 3-year salary horizon, \u20a68.3m per classroom and \u20a61.5m per teacher-year are all labelled assumptions. The classroom and teacher costs are unverified.\n- I chose the \u20a6200bn budget and the retention weight of 1 myself. You didn't give a budget or a weight.\n- Learners-per-teacher and classroom targets of 35 are sourced.\n- JSS data are UBEC 2022 and MICS 2021 state-level figures. None are modelled.",
   "tool_calls": [
     {
       "name": "retention_risk_ranking",
@@ -438,8 +438,8 @@
     {
       "name": "run_scenario",
       "input": {
-        "budget_ngn_million": 180000,
         "preset": "retention_target",
+        "budget_ngn_million": 200000,
         "states": [
           "Kebbi",
           "Zamfara",
@@ -448,14 +448,14 @@
           "Kano"
         ],
         "commit_classrooms": true,
-        "max_classrooms": 10000,
-        "retention_weight": 1
+        "retention_weight": 1,
+        "top_n": 5
       },
       "output": {
-        "scenario_id": "sc_3283c1f5da",
+        "scenario_id": "sc_acd288d77b",
         "inputs": {
           "level": "jss",
-          "budget_ngn_million": 180000,
+          "budget_ngn_million": 200000,
           "max_classrooms": 10000,
           "max_new_teachers": 20000,
           "redeploy": false,
@@ -634,6 +634,5 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "jss",
-  "recorded_at": "2026-11-28T15:22:51+00:00",
-  "outputs_refreshed": "2026-11-29: tool outputs refreshed after assumption-list changes (new repair/training assumptions; curriculum-kit settings no longer listed with allocation scenarios). Results and answer text unchanged; re-checked by numcheck."
+  "recorded_at": "2026-11-29T12:14:15+00:00"
 }

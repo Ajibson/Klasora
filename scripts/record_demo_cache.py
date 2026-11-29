@@ -43,6 +43,13 @@ QUESTIONS = [
     ("q8", "jss", "🪜 Junior secondary: where are children lost?",
      "Which states have the highest primary-to-secondary retention risk, and what would 10,000 new JSS classrooms "
      "achieve if targeted at them?"),
+    ("q10", "state", "🛠️ Repair before build?",
+     "Half our classrooms are in bad condition. With ₦600 billion, should we repair before we build? Reserve "
+     "₦100 billion for repairs, plan Hope-Edu's 13,000 classrooms and teachers with the rest, and tell me what the "
+     "repairs achieve."),
+    ("q11", "state", "📚 Curriculum + reusable textbooks",
+     "With ₦0.5 billion for a sustainability curriculum and ₦1.5 billion for reusable textbooks, where should each go "
+     "first, and what would they achieve?"),
     ("q6", "lga", "🔁 Redeploy surplus teachers (LGA)",
      "Without hiring anyone, how many more children could we reach by redeploying surplus teachers "
      "within states, alongside the 13,000 Hope-Edu classrooms?"),
