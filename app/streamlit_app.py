@@ -6,6 +6,29 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import streamlit as st  # noqa: E402
+
+_PKG = Path(__file__).resolve().parents[1] / "klasora"
+
+
+@st.cache_resource
+def _pkg_stamp() -> dict:
+    return {}
+
+
+def _drop_stale_klasora() -> None:
+    """After a redeploy, Streamlit Cloud re-runs changed app files but keeps the old `klasora` modules in memory,
+    so new views can import names the cached modules lack. When any package file changes, forget the cached
+    modules so this run imports them fresh."""
+    newest = max(p.stat().st_mtime_ns for p in _PKG.rglob("*.py"))
+    stamp = _pkg_stamp()
+    if stamp.get("mtime") != newest:
+        for name in [n for n in sys.modules if n == "klasora" or n.startswith("klasora.")]:
+            del sys.modules[name]
+        stamp["mtime"] = newest
+
+
+_drop_stale_klasora()
+
 from components import common  # noqa: E402,F401  (sets import paths)
 from components import tutorial  # noqa: E402
 from components.common import LEVEL_LABELS  # noqa: E402
