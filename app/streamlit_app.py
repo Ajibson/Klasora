@@ -47,6 +47,7 @@ pages = {
         st.Page(VIEWS / "landing.py", title="Home", icon=":material/home:", default=True),
         st.Page(VIEWS / "command_centre.py", title="Command Centre", icon=":material/dashboard:"),
         st.Page(VIEWS / "global_lens.py", title="Global Lens", icon=":material/public:"),
+        st.Page(VIEWS / "learning_quality.py", title="Learning Quality", icon=":material/menu_book:"),
     ],
     "Plan": [
         st.Page(VIEWS / "retention_gender.py", title="Retention and Gender", icon=":material/balance:"),

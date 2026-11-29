@@ -21,7 +21,7 @@ TOUR: list[dict] = [
 most children per naira</b>. This short tour shows you around. It takes about a minute.</p>
 <p>Pages are grouped in the sidebar:</p>
 <ul>
-<li><b>Overview</b>: see where the pressure is (Command Centre, Global Lens).</li>
+<li><b>Overview</b>: see where the pressure is (Command Centre, Global Lens, Learning Quality).</li>
 <li><b>Plan</b>: test allocations and targeting (Retention and Gender, Scenario Planner, Sustainability
 Targeting, Ask Klasora).</li>
 <li><b>Evidence</b>: what the recommendations achieve and how the numbers are made (Impact, Data and Method).</li>
@@ -83,6 +83,13 @@ PAGE_GUIDES: dict[str, dict] = {
         "Benchmark cards show the country's value, the peer median and the share of peers doing worse.",
         "Switch the **Indicator** to see where the country sits among its peers.",
         "Check each figure's quality chip: reported, carried forward, sparse or missing.",
+    ]),
+    "Learning Quality": dict(purpose="See which children can read and do basic maths, and where learning is lowest.",
+                             steps=[
+        "Read the headline cards: reading, numeracy, rural vs urban and poorest vs richest.",
+        "Switch **Skill** and **Children** above the map (girls, boys, rural, poorest…) to see who is left behind.",
+        "Use **Compare with** to set learning against out-of-school rates, crowding or classroom condition.",
+        "Click **Plan with learning poverty first** to open the Scenario Planner with that priority.",
     ]),
     "Retention and Gender": dict(purpose="Find where children drop out after primary and where girls fall behind.",
                                  steps=[

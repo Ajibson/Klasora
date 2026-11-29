@@ -59,6 +59,8 @@ def add_extended(out: pd.DataFrame) -> pd.DataFrame:
       ubec_digest_2022_extended.csv      (scripts/extract_ubec_tables.py; every column equals the printed national row)
       mics2021_state_foundational_learning.csv, mics2021_state_completion_rates.csv, mics2021_state_jss_oos_rate.csv
       climate_flood_by_state.csv         (NIHSA 2026 Annual Flood Outlook, aggregated by state)
+      mics2021_state_learning_equity.csv (MICS 2021 reading/numeracy by urban/rural and poorest/richest; blank cells in
+                                          the source stay missing and are never filled)
     """
     ext = pd.read_csv(MANUAL / "ubec_digest_2022_extended.csv").drop(columns=["source_id", "page_or_table", "vintage"])
     fl = pd.read_csv(MANUAL / "mics2021_state_foundational_learning.csv")[
@@ -77,6 +79,9 @@ def add_extended(out: pd.DataFrame) -> pd.DataFrame:
     if [c for c in missing if c != "data_quality_flag"]:
         raise SystemExit(f"Missing values after join: {missing}")
 
+    eq = pd.read_csv(MANUAL / "mics2021_state_learning_equity.csv").drop(
+        columns=["source_id", "page_or_table", "vintage", "notes"])
+    e = e.merge(eq.rename(columns={"state": "unit_name"}), on="unit_name", how="left", validate="1:1")
     e["lgas_n"] = e["unit_name"].map(lga_n)
     # Derived (documented calculations)
     e["pry_gpi"] = e["pry_enrol_female"] / e["pry_enrol_male"]                 # girls per boy enrolled, primary

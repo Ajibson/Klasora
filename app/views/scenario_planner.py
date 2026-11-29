@@ -59,6 +59,8 @@ def to_retention_target():
 
 if pre := st.session_state.pop("planner_preset", None):
     apply_preset(pre)
+if pr := st.session_state.pop("planner_priority", None):  # e.g. from Learning Quality
+    st.session_state["sp_priority"] = pr
 
 controls, main = st.columns([1, 2.2], gap="large")
 with controls:
