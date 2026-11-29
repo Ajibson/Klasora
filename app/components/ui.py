@@ -141,9 +141,11 @@ def icon(name: str) -> str:
     return f'<span class="k-ms" aria-hidden="true">{html.escape(name)}</span>'
 
 
-def chip(text: str, kind: str = "", icon_name: str | None = None) -> str:
+def chip(text: str, kind: str = "", icon_name: str | None = None, title: str | None = None) -> str:
+    """A small tag. `title` adds hover text (shown as a native tooltip; also read by screen readers)."""
     ic = icon(icon_name) if icon_name else ""
-    return f'<span class="k-chip {kind}">{ic}{html.escape(text)}</span>'
+    tip = f' title="{html.escape(title)}" style="cursor:help"' if title else ""
+    return f'<span class="k-chip {kind}"{tip}>{ic}{html.escape(text)}</span>'
 
 
 def source_chip(text: str) -> str:
@@ -158,8 +160,8 @@ def modelled_chip(text: str = "Modelled data") -> str:
     return chip(text, "syn", "science")
 
 
-def assumption_chip(text: str = "Assumed unit costs") -> str:
-    return chip(text, "syn", "tune")
+def assumption_chip(text: str = "Assumed unit costs", title: str | None = None) -> str:
+    return chip(text, "syn", "tune", title)
 
 
 def verified_chip(text: str = "Verified optimiser") -> str:

@@ -40,7 +40,23 @@ if not NG:  # learning and retention inputs are only loaded for Nigeria
 if st.session_state.get("sp_priority") not in PRIORITIES:
     st.session_state["sp_priority"] = "Balanced: access + class size"
 
-chips = [chip(C["short"], "gold", "flag"), assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else []) + \
+def _assumption_value(key: str, v: float) -> str:
+    if key.startswith("cost_"):
+        return money(v)
+    return f"{v:.0%}" if key == "uptake" else f"{v:.0f} years"
+
+
+_KEYS = ["cost_classroom", "cost_teacher_year", "horizon_years", "cost_redeploy"] + (["cost_repair"] if NG else []) \
+    + ["uptake"]
+COST_TIP = (f"No official unit costs exist for {C['short']}, so these are labelled assumptions. Change them under "
+            "'Assumptions (editable)'.\n\n" + "\n".join(
+                f"• {PARAMS[k].label}: {_assumption_value(k, PARAMS[k].value)}"
+                + ((f" (tested {PARAMS[k].low:.0f}–{PARAMS[k].high:.0f} years)" if k == "horizon_years" else
+                    f" (tested {_assumption_value(k, PARAMS[k].low)}–{_assumption_value(k, PARAMS[k].high)})")
+                   if PARAMS[k].low is not None and PARAMS[k].high is not None else "")
+                for k in _KEYS)
+            + "\n\nPupil, teacher and classroom figures are published data; only the prices are assumed.")
+chips = [chip(C["short"], "gold", "flag"), assumption_chip("Costs are assumptions · editable", COST_TIP)] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else []) + \
     ([chip("Junior secondary", "gold", "stairs")] if level == "jss" else [])
 page_header("Scenario Planner", chips,
             "Set the budget and limits. Klasora's optimiser decides where new teachers and classrooms go, and where "
