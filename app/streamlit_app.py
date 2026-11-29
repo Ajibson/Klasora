@@ -15,14 +15,20 @@ def _pkg_stamp() -> dict:
     return {}
 
 
+_COMPONENTS = Path(__file__).resolve().parent / "components"
+
+
 def _drop_stale_klasora() -> None:
-    """After a redeploy, Streamlit Cloud re-runs changed app files but keeps the old `klasora` modules in memory,
-    so new views can import names the cached modules lack. When any package file changes, forget the cached
-    modules so this run imports them fresh."""
-    newest = max(p.stat().st_mtime_ns for p in _PKG.rglob("*.py"))
+    """After a redeploy, Streamlit Cloud re-runs changed app files but keeps the old `klasora` and `components`
+    modules in memory, so new code can import names the cached modules lack (e.g. ImportError on a new helper).
+    When any of those files changes, forget the cached modules so this run imports them fresh."""
+    files = list(_PKG.rglob("*.py")) + list(_COMPONENTS.glob("*.py"))
+    newest = max(p.stat().st_mtime_ns for p in files)
     stamp = _pkg_stamp()
     if stamp.get("mtime") != newest:
-        for name in [n for n in sys.modules if n == "klasora" or n.startswith("klasora.")]:
+        stale = [n for n in sys.modules
+                 if n in ("klasora", "components") or n.startswith(("klasora.", "components."))]
+        for name in stale:
             del sys.modules[name]
         stamp["mtime"] = newest
 
