@@ -38,6 +38,7 @@ _drop_stale_klasora()
 from components import common  # noqa: E402,F401  (sets import paths)
 from components import tutorial  # noqa: E402
 from components.common import LEVEL_LABELS, current_country  # noqa: E402
+from components.motion import app_motion  # noqa: E402
 from components.ui import STATIC, chip, inject_css  # noqa: E402
 
 from klasora.countries import COUNTRIES  # noqa: E402
@@ -47,6 +48,7 @@ st.set_page_config(page_title="Klasora", page_icon=str(STATIC / "klasora-icon.sv
                    initial_sidebar_state="auto")  # open on desktop, collapsed on phones
 st.logo(str(STATIC / "klasora-mark.svg"), size="large", icon_image=str(STATIC / "klasora-icon.svg"))
 inject_css()
+app_motion()  # workspace motion: page entrance, KPI tweens, chart transitions (respects prefers-reduced-motion)
 
 VIEWS = Path(__file__).resolve().parent / "views"
 pages = {

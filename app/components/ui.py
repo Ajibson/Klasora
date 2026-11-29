@@ -130,10 +130,6 @@ div[data-testid="stSidebarNav"] a span {{ font-size: 15px; }}
 @media (max-width: 480px) {{
   .k-grid {{ grid-template-columns: minmax(0, 1fr) !important; }}
 }}
-@media (prefers-reduced-motion: no-preference) {{
-  .k-card.glow {{ animation: kglow 6s ease-in-out infinite; }}
-  @keyframes kglow {{ 0%,100% {{ box-shadow: {t['glow']}; }} 50% {{ box-shadow: 0 0 32px rgba(245,181,68,.22); }} }}
-}}
 </style>""")
 
 
@@ -207,6 +203,14 @@ def grid(items: list[str], cols: int = 4) -> None:
 
 def card(inner_html: str, glow: bool = False, extra_class: str = "") -> None:
     st.html(f'<div class="k-card {extra_class}{" glow" if glow else ""}">{inner_html}</div>')
+
+
+def meter(key: str, segments: list[tuple[float, str]]) -> str:
+    """A horizontal meter. `segments` are (share of the whole, 0-1, CSS class 'a' or 'b'). `key` lets the motion layer
+    slide the segments from their previous widths when the values change."""
+    spans = "".join(f'<span class="{cls}" style="width:{max(0.0, min(1.0, share)) * 100:.2f}%"></span>'
+                    for share, cls in segments)
+    return f'<div class="k-meter" data-k-key="{html.escape(key)}" role="presentation">{spans}</div>'
 
 
 def ratio(x: float | None) -> str:

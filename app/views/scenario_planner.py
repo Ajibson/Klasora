@@ -9,7 +9,7 @@ import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
 from components.common import current_level, gaps  # noqa: E402
 from components.maps import choropleth  # noqa: E402
-from components.ui import (assumption_chip, card, chip, compact, grid, icon, kpi, modelled_chip,  # noqa: E402
+from components.ui import (assumption_chip, card, chip, compact, grid, icon, kpi, meter, modelled_chip,  # noqa: E402
                            money_m, num, page_header, quality_chip, ratio, verified_chip)
 
 from klasora.config import PRESETS  # noqa: E402
@@ -189,6 +189,35 @@ with main:
     st.markdown("#### Projected impact " + " ".join([verified_chip("Optimal solution") if res.solver_status ==
                                                      "optimal" else chip(res.solver_status)]), unsafe_allow_html=True)
     ee = m["expected_enrolment"]
+    # What changed since the previous distinct scenario (same data level). Re-runs that don't change the inputs
+    # (e.g. the Before/After map toggle) keep comparing against the same previous scenario.
+    snap = {"id": res.scenario_id, "level": level, "places": m["places_created"], "ltr": m["ltr_after"],
+            "cost": m["cost_total"]}
+    last = st.session_state.get("sp_last")
+    if last and last["level"] != level:
+        st.session_state.pop("sp_prev", None)
+    elif last and last["id"] != snap["id"]:
+        st.session_state["sp_prev"] = last
+    st.session_state["sp_last"] = snap
+    prev = st.session_state.get("sp_prev")
+    budget_m = st.session_state.sp_budget * 1_000
+    spent_new = m["cost_total"] - m["cost_repair"]
+    diff = ""
+    if prev:
+        dp, dc = snap["places"] - prev["places"], snap["cost"] - prev["cost"]
+        dl = snap["ltr"] - prev["ltr"]
+        diff = (f'<div class="k-diff" style="margin-bottom:10px">{icon("history")}<span>Since your last change:</span>'
+                f'<span>places <b class="{"k-delta-up" if dp >= 0 else "k-delta-down"}">{dp:+,.0f}</b></span>'
+                f'<span>learners per teacher <b>{prev["ltr"]:.1f}</b> → '
+                f'<b class="{"k-delta-up" if dl <= 0 else "k-delta-down"}">{snap["ltr"]:.1f}</b></span>'
+                f'<span>total cost <b>{"+" if dc >= 0 else "−"}{money(abs(dc))}</b></span></div>')
+    st.html(f"""{diff}<div class="k-card" style="padding:14px 18px;margin-bottom:14px">
+<div class="k-diff" style="justify-content:space-between"><span>Budget used</span>
+<span><b data-k-key="sp_spent" style="color:var(--k-ink)">{money(m['cost_total'])}</b> of {money(budget_m)} ceiling</span></div>
+<div style="margin-top:8px">{meter("sp_budget", [(m['cost_repair'] / budget_m, "b"), (spent_new / budget_m, "a")])}</div>
+<div class="k-legend"><span><i style="background:var(--k-gold)"></i>New teachers and classrooms {money(spent_new)}</span>
+{f'<span><i style="background:var(--k-teal)"></i>Repairs {money(m["cost_repair"])}</span>' if m["cost_repair"] > 0 else ""}
+</div></div>""")
     grid([
         kpi("Places for out-of-school children", num(m["places_created"]), "school", glow=True,
             note=f"Expected enrolment {compact(ee['low'])}–{compact(ee['high'])} (uptake {PARAMS['uptake'].low}–"
