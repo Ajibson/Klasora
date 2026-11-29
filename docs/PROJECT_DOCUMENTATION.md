@@ -101,7 +101,7 @@ data/
   processed/           tables and maps the app reads; *_checks.json
   synthetic/           the MODELLED Nigerian LGA layer
   demo_cache/          recorded AI sessions for offline mode
-notebooks/             00–07, executed with outputs
+notebooks/             00–08, executed with outputs
 scripts/               extract, build, record and report scripts
 tests/                 131 tests
 docs/                  this file, impact assessment, generated impact tables
@@ -296,7 +296,7 @@ streamlit run app/streamlit_app.py                           # http://localhost:
 
 pip install -r requirements-dev.txt
 pytest                                                       # 131 tests
-python scripts/make_notebooks.py                             # re-execute notebooks 00–07
+python scripts/make_notebooks.py                             # re-execute notebooks 00–08
 python scripts/impact_summary.py > docs/impact_tables.md     # regenerate impact tables
 ```
 
@@ -372,4 +372,4 @@ Code: MIT. Data keep their own licences (see [SOURCES.md](../data/SOURCES.md)): 
 data under CC BY 4.0 / CC BY; HDX COD under CC BY-IGO; UBEC, UNICEF/MICS, NIHSA, PO-RALG (BEST) and DHS publications
 cited as government or agency sources. The four track datasets were provided by the organisers.
 
-Built by **Team Future Imagined** for the 10Alytics Global Hackathon 2026.
+Built by **Team Future Imagined** for the 10Alytics Global Hackathon 2026: Azeez Aremu (Team Lead), Odusanya Uthman, Kojo Gankui.

@@ -589,6 +589,169 @@ print("Nigeria: cluster", int(n.cluster)); peers.round(2)'''),
 equal silhouette scores, so the cluster boundaries are indicative. Nigeria's nearest peers are comparators for policy
 learning, not predictions. Nigeria's figures rest on a 2010 enrolment value and a carried-forward LAYS value, as tagged.
 """),
+    md("""
+## Global trends (aggregate rows of the provided datasets)
+
+The provided files include World Bank region and income-group aggregates. The seven regions sum exactly to the World
+row in every year (checked below), so regional shares are internally consistent. The *no formal education* aggregate
+rows are **not** used: their 1990–2010 and 2015–2020 values appear to come from different sources (World rises from
+18.5% in 2000 to 21.5% in 2010).
+"""),
+    code('''from klasora.global_lens import enrolment_by_region, global_trends_summary, gpi_change, oos_by_region
+o = oos_by_region()
+chk = o.groupby("year").agg(regions=("value", "sum"), world=("world", "first"))
+print("regions sum to World in every year:", bool(((chk.regions / chk.world - 1).abs() < 1e-6).all()))
+T = global_trends_summary()
+pd.Series({k: (round(v, 3) if isinstance(v, float) else v) for k, v in T.items()}).to_frame("value")'''),
+    code('''wide = o.pivot(index="year", columns="region", values="value") / 1e6
+order = ["Sub-Saharan Africa", "South Asia", "East Asia and Pacific", "Middle East and North Africa",
+         "Latin America and Caribbean", "Europe and Central Asia", "North America"]
+colors = [RED, "#e8a33d", "#1ba7a0"] + [GRAY] * 4
+fig, ax = plt.subplots(figsize=(7.2, 4))
+ax.stackplot(wide.index, [wide[r] for r in order], labels=order, colors=colors, alpha=0.9)
+ax.set_ylabel("Out-of-school children and youth (millions)")
+ax.set_title(f"Down {abs(T['oos_world_change']):.0%} since {T['oos_first_year']}, flat since 2015; "
+             f"Sub-Saharan Africa now {T['ssa_share_last']:.0%}")
+ax.legend(frameon=False, fontsize=7, loc="upper right"); plt.tight_layout(); plt.show()'''),
+    code('''g = gpi_change("Primary").merge(gpi_change("Secondary")[["group", "first", "last"]], on="group",
+                                  suffixes=("_primary", "_secondary"))
+g[["kind", "group", "first_year", "first_primary", "last_year", "last_primary", "quality", "first_secondary",
+   "last_secondary"]].round(3)'''),
+    code('''se = enrolment_by_region("Secondary").pivot(index="year", columns="group", values="value")
+fig, ax = plt.subplots(figsize=(7, 3.6))
+for col in se.columns:
+    hi = col in ("Sub-Saharan Africa", "World")
+    ax.plot(se.index, se[col], color=RED if col == "Sub-Saharan Africa" else (INK if col == "World" else GRAY),
+            lw=2.2 if hi else 0.9, ls="--" if col == "World" else "-", alpha=1 if hi else 0.6, label=col if hi else None)
+ax.set_ylabel("Secondary net enrolment (%)"); ax.legend(frameon=False, fontsize=8)
+ax.set_title("Most children in Sub-Saharan Africa never reach secondary school"); plt.tight_layout(); plt.show()'''),
+    md("""
+**Reading this.** Progress against out-of-school numbers has stalled since 2015, and what remains is concentrated in
+Sub-Saharan Africa, where secondary enrolment is about half the world level. Gender gaps have narrowed almost
+everywhere but persist at secondary level in the poorest countries. Spreading resources evenly no longer reaches the
+children who are left; targeting does. That motivates the in-country tools in notebooks 03–06 and 08.
+"""),
+]
+
+
+# ---------------------------------------------------------------------------------------------
+NOTEBOOKS["08_repair_learning_curriculum_tanzania.ipynb"] = [
+    md("""
+# 08 · Repair before build, learning quality, the sustainability curriculum, and Tanzania
+
+**Klasora** · Team Future Imagined (Azeez Aremu, Odusanya Uthman, Kojo Gankui) · 10Alytics Global Hackathon 2026
+
+Four analyses added on 29 Nov, each using the same `klasora` code as the app:
+
+1. **Repair before build** (SDG 12.5): classrooms in bad condition, repair vs replace, and the optimiser with a
+   reserved repair budget. Repairs make pupils already enrolled safer; they add no places.
+2. **Learning quality** (SDG 4.1, 4.5): MICS 2021 foundational reading and numeracy by state, sex, location and wealth.
+3. **Sustainability curriculum** (SDG 12.8) beside reusable textbooks (SDG 12.5).
+4. **A second country**: Tanzania Mainland from BEST 2022 and DHS 2022, at Tanzania's own standards.
+
+Unit costs throughout are **labelled assumptions** (no official figures); all results are scenarios, not predictions.
+"""),
+    code(SETUP),
+    md("## 1 · Repair before build"),
+    code('''from klasora.model.condition import repair_ledger, same_money, with_condition
+led = repair_ledger("state")
+pd.Series({k: round(v, 3) for k, v in led.items()}).to_frame("Nigeria, public primary (UBEC 2022 T3.2)")'''),
+    code('''s = with_condition(compute_gaps(load_units("state"), PARAMS), "state")
+s["bad_share"] = s.classrooms_bad / s.classrooms
+top = s.sort_values("bad_share")
+fig, ax = plt.subplots(figsize=(7, 6.5))
+ax.barh(top.unit_name, top.bad_share * 100, color=[RED if v > 0.55 else GRAY for v in top.bad_share], height=0.6)
+ax.axvline(led["bad_share"] * 100, color=INK, ls="--", lw=1)
+ax.set_xlabel("Share of public primary classrooms in bad condition (%)")
+ax.set_title(f"{led['bad_share']:.0%} of classrooms nationally ({led['classrooms_bad']:,.0f}) are in bad condition")
+plt.tight_layout(); plt.show()'''),
+    code('''from klasora.optimiser.scenarios import ScenarioInput, run_scenario
+B = run_scenario(ScenarioInput("state", 500_000, 13_000, 194_876, commit_classrooms=True)).metrics
+D = run_scenario(ScenarioInput("state", 600_000, 13_000, 194_876, commit_classrooms=True,
+                               repair_budget_ngn_million=100_000))
+m = D.metrics
+print(f"Scenario D: {m['classrooms_repaired']:,.0f} classrooms repaired; {m['learners_made_safe']:,.0f} pupils moved "
+      f"into safe rooms; replacement cost avoided N{m['replacement_cost_avoided'] / 1e3:,.1f}bn")
+print(f"Places for out-of-school children: B {B['places_created']:,.0f} vs D {m['places_created']:,.0f} "
+      "(repairs add no seats; the small difference is solver rounding)")
+D.allocation.nlargest(6, "repaired_classrooms")[["unit_name", "repaired_classrooms", "learners_made_safe"]]'''),
+    code('''sm = same_money(100_000)
+print(f"N100bn repairs {sm['repaired']:,.0f} classrooms (about {sm['pupils_made_safer']:,.0f} pupils at the national "
+      f"average of {sm['pupils_per_bad_room']:.0f} per room) or builds {sm['new_classrooms']:,.0f} new classrooms "
+      f"({sm['new_seats']:,.0f} new seats, which also need teachers). Repair is {sm['ratio']:.1f}x cheaper per classroom.")'''),
+    md("""
+**Reading this.** Half of Nigeria's public primary classrooms are in bad condition. Repairing is about 2.8× cheaper
+per classroom than building, and protects buildings already paid for; building is what adds places. Klasora does both
+from separate budgets. Kano receives the most repairs and is one of the states flagged for enrolment above its 6–11
+population, so its pupils-per-room figure may be inflated.
+"""),
+    md("## 2 · Learning quality (MICS 2021, children aged 7–14)"),
+    code('''from klasora.learning import associations, learning_priority_effect, learning_table, national
+R, N = national("reading"), national("numeracy")
+summary = {}
+for name, v in {"Reading": R, "Numeracy": N}.items():
+    row = {"all": round(v["total"], 1), "girls": round(v["female"], 1), "boys": round(v["male"], 1)}
+    for pair, d in v["pairs"].items():
+        a, b = pair.split("_vs_")
+        row[f"{a} vs {b} ({d['states']} states)"] = f"{d[a]:.1f} vs {d[b]:.1f}"
+    summary[name] = row
+pd.DataFrame(summary)'''),
+    code('''lt = learning_table()
+fig, ax = plt.subplots(figsize=(6.8, 4.4))
+ax.scatter(lt.oos_rate * 100, lt.reading_total_pct, s=lt.learners / lt.learners.max() * 300 + 15, color=BLUE,
+           alpha=0.6, edgecolor="white")
+for _, r in lt[(lt.reading_total_pct <= lt.reading_total_pct.nsmallest(4).max()) | (lt.reading_total_pct > 60)].iterrows():
+    ax.annotate(r.unit_name, (r.oos_rate * 100, r.reading_total_pct), fontsize=7, xytext=(4, 2), textcoords="offset points")
+rho = associations("reading").set_index("indicator").loc["oos_rate", "rho"]
+ax.set_xlabel("Out-of-school rate (%)"); ax.set_ylabel("Children who can read (%)")
+ax.set_title(f"Reading is lowest where most children are out of school (Spearman {rho:+.2f}; association only)")
+plt.tight_layout(); plt.show()
+associations("reading").round(2)'''),
+    code('''eff = learning_priority_effect()
+pd.DataFrame({k: eff[k] for k in ("balanced", "learning")}).T[["classrooms_share", "teachers_share", "places_in_low",
+                                                               "places_total"]]'''),
+    md("""
+**Reading this.** 28% of children aged 7–14 can read (population-weighted state rates; our calculation). The gaps by
+location and wealth are far wider than by sex. Poorest-versus-richest compares only the 9 states that report both
+groups. Choosing the learning-poverty priority shifts a modest share of new classrooms (19% → 23%) to the 10
+lowest-reading states, because new teachers already go mostly to these crowded states.
+"""),
+    md("## 3 · Sustainability curriculum (SDG 12.8) beside reusable textbooks (SDG 12.5)"),
+    code('''from klasora.sustainability import Curriculum, Rollout, curriculum_rollout, rollout
+t, tm = rollout(Rollout())
+ct, cm = curriculum_rollout(Curriculum(), Rollout())
+pd.DataFrame({"Curriculum, N0.5bn (targeted)": cm["targeted"], "Curriculum (even split)": cm["even"]}).round(1)'''),
+    code('''both = t[["unit_name", "score", "learners_targeted"]].merge(ct[["unit_name", "classes_targeted"]], on="unit_name")
+print(f"Textbooks: {tm['targeted']['learners_reached']:,.0f} learners, {tm['targeted']['textbooks_not_printed']:,.0f} "
+      f"books not reprinted, {tm['targeted']['paper_avoided_tonnes']:,.0f} t paper; targeting gain {tm['targeting_gain']:+.0%}")
+both[both.classes_targeted > 0].round(1)'''),
+    md("## 4 · A second country: Tanzania Mainland"),
+    code('''from klasora.countries import country_params
+from klasora.optimiser.scenarios import baseline_comparison
+b = pd.read_csv(ROOT / "data/raw/manual/tz_best2022_region_primary_gov.csv")
+print("BEST 2022 sums:", {c: int(b[c].sum()) for c in ["schools_gov", "enrol", "teachers", "classrooms"]},
+      "(printed Grand Totals: 17,181 / 10,872,508 / 173,276 / 141,749)")
+tp = country_params("tz_region")
+print("Standards:", tp["target_ltr"].value, "pupils per teacher,", tp["target_lcr"].value, "per classroom (BEST 2022)")
+tz = compute_gaps(load_units("tz_region"), tp)
+pd.Series(national_summary(tz)).round(1).to_frame("Tanzania Mainland")'''),
+    code('''tz = tz.sort_values("ltr")
+fig, ax = plt.subplots(figsize=(7, 5.5))
+ax.barh(tz.unit_name, tz.ltr, color=[RED if v > 70 else GRAY for v in tz.ltr], height=0.6)
+ax.axvline(45, color=INK, ls="--", lw=1)
+ax.set_xlabel("Learners per teacher, government primary (BEST 2022); dashed line = 1:45 standard")
+ax.set_title(f"Tanzania Mainland: {(tz.ltr > 45).sum()} of {len(tz)} regions are above the 1:45 standard")
+plt.tight_layout(); plt.show()'''),
+    code('''r = run_scenario(ScenarioInput("tz_region", 500_000, 5_000, 30_000))
+print({k: round(r.metrics[k]) for k in ("new_teachers", "new_classrooms", "places_created", "learners_to_target")},
+      f"learners per teacher {r.metrics['ltr_before']:.1f} -> {r.metrics['ltr_after']:.1f}")
+baseline_comparison(r)[["strategy", "places_created", "learners_to_target", "ltr_after"]].round(1)'''),
+    md("""
+**Reading this.** The same data contract, gap model and optimiser run on Tanzania with its own standards (45:1) and
+costs in shillings (labelled assumptions). Out-of-school children are estimated from DHS 2022 attendance (about 2.1M);
+BEST's administrative enrolment implies far fewer, and the app says so. Adding a country is a data task: one table,
+one boundary file, one entry in `klasora/countries.py`.
+"""),
 ]
 
 

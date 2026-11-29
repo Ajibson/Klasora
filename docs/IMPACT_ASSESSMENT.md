@@ -1,6 +1,6 @@
 # Klasora: Impact Assessment
 
-*Team Future Imagined · 10Alytics Global Hackathon 2026 · SDG 12 · Education track*
+*Team Future Imagined: Azeez Aremu (Team Lead), Odusanya Uthman, Kojo Gankui · 10Alytics Global Hackathon 2026 · SDG 12 · Education track*
 
 This document defines how Klasora's impact is measured, reports the impact it projects against each objective of
 the track brief, and sets out how impact would be tracked in a real deployment. **All projected figures are scenarios

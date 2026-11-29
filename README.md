@@ -4,6 +4,8 @@
 
 **Team Future Imagined** · 10Alytics Global Hackathon 2026 · SDG 12 (Responsible Consumption and Production) · Education track
 
+**Team:** Azeez Aremu (Team Lead), Odusanya Uthman, Kojo Gankui
+
 **Live app:** https://klasora.streamlit.app/ · **Repo:** https://github.com/Ajibson/Klasora
 
 **Documentation:** [Project documentation](docs/PROJECT_DOCUMENTATION.md) · [Impact assessment](docs/IMPACT_ASSESSMENT.md) · [Data sources](data/SOURCES.md)
@@ -61,7 +63,7 @@ cp .env.example .env      # set ANTHROPIC_API_KEY, KLASORA_MODE=auto (optionally
 ```bash
 pip install -r requirements-dev.txt
 pytest                                   # 131 tests: data integrity, optimiser constraints, scores, agent grounding, every page
-python scripts/make_notebooks.py         # re-executes notebooks 00–07 from committed data
+python scripts/make_notebooks.py         # re-executes notebooks 00–08 from committed data
 ```
 
 **Deploying** (Streamlit Community Cloud)
@@ -75,7 +77,7 @@ python scripts/make_notebooks.py         # re-executes notebooks 00–07 from co
 
 | Brief requirement | Where | Data | Headline metric |
 |---|---|---|---|
-| Global trends: **access, learning quality, out-of-school, gender parity** | **Global Lens** page; notebook 07 | **The 4 provided datasets**; World Bank classification for peer groups | Peer median and percentile for LAYS, no formal education, net enrolment, gender parity; k-means clusters and nearest peers |
+| Global trends: **access, learning quality, out-of-school, gender parity** | **Global Lens** page; notebook 07 (benchmarks, clusters, global trends) | **The 4 provided datasets**; World Bank classification for peer groups | Peer median and percentile for LAYS, no formal education, net enrolment, gender parity; k-means clusters and nearest peers |
 | **(1) Minimise educational resource waste** | **Scenario Planner**, **State drill-down**, **Command Centre** | UBEC 2022 Digest; MICS 2021 | Idle teachers and classrooms put to use; redeployment; waste avoided (₦); Klasora vs naive allocation |
 | **(2) Optimise primary-to-secondary retention** | **Retention and Gender** page; Planner *retention target* on junior secondary data | MICS 2021 completion and junior secondary out-of-school; UBEC 2022 JSS tables | Completion 73% → 68% (retention proxy 0.93); retention-risk index; JSS places weighted to high-risk states |
 | Gender parity in every ranking | Stress score, retention risk, targeting score, all rankings | UBEC 2022 enrolment by sex; MICS 2021 reading by sex | Girls ÷ boys enrolled; gender gap = \|1 − GPI\| |
@@ -242,8 +244,9 @@ data/raw/manual/     hand-transcribed / extracted source tables (each row cites 
 data/processed/      clean tables the app reads
 data/synthetic/      MODELLED LGA layer (labelled)
 data/demo_cache/     recorded agent sessions for offline mode
-notebooks/           00–07: global context, cleaning, EDA, gap model, optimiser validation, sensitivity,
-                     retention/gender/sustainability, Global Lens on the provided datasets
+notebooks/           00–08: global context, cleaning, EDA, gap model, optimiser validation, sensitivity,
+                     retention/gender/sustainability, Global Lens + global trends on the provided datasets,
+                     repair before build / learning quality / curriculum / Tanzania
 scripts/             build, extract, record and notebook scripts
 docs/                impact assessment, project documentation
 design/stitch/       the Stitch design system and screen mock-ups the UI follows (reference only)

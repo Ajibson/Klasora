@@ -399,6 +399,6 @@ _, c1, c2, _ = st.container(key="l_rv_cta").columns([1, 1, 1, 1])
 c1.button("Explore Klasora", type="primary", on_click=open_app, width="stretch", key="l_open_bottom",
           icon=":material/arrow_forward:", icon_position="right")
 c2.link_button("Read the method", f"{REPO}#method-in-brief", icon=":material/menu_book:", width="stretch")
-st.html(f"""<div class="l-foot"><span><b style="color:var(--k-gold)">Klasora</b> · Team Future Imagined · 10Alytics
-Global Hackathon 2026</span><span><a href="{REPO}/blob/main/data/SOURCES.md" target="_blank">Data sources</a>
+st.html(f"""<div class="l-foot"><span><b style="color:var(--k-gold)">Klasora</b> · Team Future Imagined (Azeez Aremu,
+Odusanya Uthman, Kojo Gankui) · 10Alytics Global Hackathon 2026</span><span><a href="{REPO}/blob/main/data/SOURCES.md" target="_blank">Data sources</a>
 <a href="{REPO}" target="_blank">GitHub</a><a href="#top">Back to top</a></span></div>""")
