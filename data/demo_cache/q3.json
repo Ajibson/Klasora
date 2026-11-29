@@ -234,24 +234,6 @@
             "status": "ASSUMPTION"
           },
           {
-            "key": "kit_cost",
-            "value": 0.2,
-            "unit": "NGN million",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_learners",
-            "value": 40,
-            "unit": "learners",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_reuse_years",
-            "value": 4,
-            "unit": "years",
-            "status": "ASSUMPTION"
-          },
-          {
             "key": "retention_weight",
             "value": 0.0,
             "unit": "weight",
@@ -337,5 +319,6 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T15:19:44+00:00"
+  "recorded_at": "2026-11-28T15:19:44+00:00",
+  "outputs_refreshed": "2026-11-29: tool outputs refreshed after assumption-list changes (new repair/training assumptions; curriculum-kit settings no longer listed with allocation scenarios). Results and answer text unchanged; re-checked by numcheck."
 }

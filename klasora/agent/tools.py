@@ -20,7 +20,7 @@ from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, get_
 from klasora.schema import METRIC_COLUMNS
 from klasora.global_lens import INDICATORS as GL_INDICATORS, PEER_GROUPS, benchmark as gl_benchmark
 from klasora.model.scores import RETENTION, retention_risk
-from klasora.sustainability import Rollout, rollout
+from klasora.sustainability import Curriculum, Rollout, curriculum_rollout, rollout
 
 
 class ToolError(ValueError):
@@ -163,6 +163,12 @@ TOOL_DEFINITIONS = [
                 "weight_pressure": {"type": "number", "minimum": 0, "maximum": 2},
                 "weight_volume": {"type": "number", "minimum": 0, "maximum": 2},
                 "weight_flood": {"type": "number", "minimum": 0, "maximum": 2},
+                "curriculum_budget_ngn": {
+                    "type": "number", "minimum": 0,
+                    "description": "Optional budget in naira for the sustainability CURRICULUM (SDG 12.8): class kits "
+                                   "of reusable readers + teacher guide, and one teacher trained per class, in the "
+                                   "same targeted states. Reported as classes_equipped, teachers_trained, "
+                                   "learner_years and cost_per_learner_year_ngn."},
             },
         },
     },
@@ -315,7 +321,9 @@ REPAIR_METRICS = ("classrooms_repaired", "learners_made_safe", "cost_repair", "r
 def _scenario_payload(res, top_n: int) -> dict:
     repair = bool(res.inputs.repair_budget_ngn_million)
     metrics = {k: v for k, v in res.metrics.items() if repair or k not in REPAIR_METRICS}
-    assumptions = [p for p in res.assumptions_used() if repair or p["key"] != "cost_repair"]
+    # Only inputs that can affect an allocation: repair cost when repairs are on; never the curriculum-kit settings
+    assumptions = [p for p in res.assumptions_used()
+                   if (repair or p["key"] != "cost_repair") and not p["key"].startswith("kit_")]
     a = res.allocation.copy()
     a["impact"] = a["places"] + a["learners_to_target"]
     top = a[(a["new_teachers"] > 0) | (a["new_classrooms"] > 0) | (a["net_redeployed"] != 0)]
@@ -426,7 +434,7 @@ def compare_to_baselines(ctx: ToolContext, scenario_id: str) -> dict:
 def plan_sustainability_rollout(ctx: ToolContext, budget_ngn: float = 1.5e9, books_per_learner: float = 3,
                                 reuse_cycles: float = 3, cost_per_book_ngn: float = 1_500, top_n: int = 10,
                                 weight_dropout: float = 1.0, weight_pressure: float = 1.0, weight_volume: float = 1.0,
-                                weight_flood: float = 0.0) -> dict:
+                                weight_flood: float = 0.0, curriculum_budget_ngn: float = 0.0) -> dict:
     r = Rollout(budget_ngn=float(budget_ngn), books_per_learner=books_per_learner, reuse_cycles=reuse_cycles,
                 cost_per_book_ngn=cost_per_book_ngn, top_n=int(top_n), w_dropout=weight_dropout,
                 w_pressure=weight_pressure, w_volume=weight_volume, w_flood=weight_flood)
@@ -434,7 +442,18 @@ def plan_sustainability_rollout(ctx: ToolContext, budget_ngn: float = 1.5e9, boo
         t, m = rollout(r)
     except ValueError as e:
         raise ToolError(str(e)) from e
+    extra = {}
+    if curriculum_budget_ngn and curriculum_budget_ngn > 0:
+        ct, cm = curriculum_rollout(Curriculum(budget_ngn=float(curriculum_budget_ngn)), r)
+        extra = {"curriculum": {
+            "assumptions": _clean(cm["assumptions"]), "targeted_top_n": _clean(cm["targeted"]),
+            "spread_evenly": _clean(cm["even"]),
+            "classes_by_state": _records(ct[ct["classes_targeted"] > 0], ["unit_name", "classes_targeted"]),
+            "how_to_read": "classes_equipped = curriculum budget / (kit cost + teacher training cost); one teacher "
+                           "trained per class; learner_years = classes x learners per kit x years a kit stays in use. "
+                           "Costs in NAIRA. Kit price, training cost, class size and kit life are ASSUMPTIONS."}}
     return {
+        **extra,
         "inputs": _clean(r.__dict__),
         "ranking": _records(t.head(max(int(top_n), 10)), ["unit_name", "score", "pts_dropout", "pts_pressure",
                                                           "pts_volume", "pts_flood", "pry_gpi", "jss_gpi",

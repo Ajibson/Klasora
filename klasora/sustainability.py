@@ -16,6 +16,14 @@ Rollout model (all ASSUMPTIONS, on sliders, documented in README):
   books not printed   = learners × textbooks per learner × (reuse cycles − 1)
   cost avoided        = books not printed × cost per textbook
   paper avoided (t)   = books not printed × kg per textbook ÷ 1,000
+
+Sustainability curriculum (SDG 12.8; ASSUMPTIONS from klasora.config: kit_cost, kit_training_cost, kit_learners,
+kit_reuse_years). A class kit = reusable climate/resource-use readers for one class + a teacher guide, and one
+teacher trained to teach it. Same targeting score and allocation rule as the textbook rollout:
+  classes equipped    = curriculum budget ÷ (kit cost + training cost per teacher)
+  learners per year   = classes × learners per kit;   learner-years = learners per year × years a kit stays in use
+  teachers trained    = classes (one teacher per class)
+  readers not reprinted = learners per year × (years in use − 1)
 """
 
 from __future__ import annotations
@@ -72,26 +80,28 @@ def _waste(learners: float, r: Rollout) -> dict:
             "paper_avoided_tonnes": books_not_printed * r.kg_per_book / 1_000}
 
 
+def _allocate(t: pd.DataFrame, total: int, top_n: int, cap: pd.Series) -> pd.Series:
+    """Share `total` across the top-N rows in proportion to score × enrolment, each capped; re-share what capped
+    rows cannot take."""
+    out = pd.Series(0, index=t.index)
+    left, active = int(total), list(t.index[: int(top_n)])
+    while left > 0 and active:
+        w = t.loc[active, "score"] * t.loc[active, "basic_enrol"]
+        share = (w / w.sum() * left).astype(int)
+        give = share.clip(upper=cap.loc[active] - out.loc[active])
+        if give.sum() == 0:
+            break
+        out.loc[active] += give
+        left -= int(give.sum())
+        active = [i for i in active if out.loc[i] < cap.loc[i]]
+    return out
+
+
 def rollout(r: Rollout = Rollout()) -> tuple[pd.DataFrame, dict]:
     t = targeting_table(r)
     per_learner = r.books_per_learner * r.cost_per_book_ngn
     t["cap"] = (t["basic_enrol"] * r.coverage).astype(int)
-    budget_learners = int(r.budget_ngn // per_learner)
-
-    t["learners_targeted"] = 0
-    top = t.index[: int(r.top_n)]
-    left = budget_learners
-    active = list(top)
-    while left > 0 and active:  # proportional share, re-sharing what capped states cannot take
-        w = t.loc[active, "score"] * t.loc[active, "basic_enrol"]
-        share = (w / w.sum() * left).astype(int)
-        room = t.loc[active, "cap"] - t.loc[active, "learners_targeted"]
-        give = share.clip(upper=room)
-        if give.sum() == 0:
-            break
-        t.loc[active, "learners_targeted"] += give
-        left -= int(give.sum())
-        active = [i for i in active if t.loc[i, "learners_targeted"] < t.loc[i, "cap"]]
+    t["learners_targeted"] = _allocate(t, int(r.budget_ngn // per_learner), r.top_n, t["cap"])
 
     each = r.budget_ngn / len(t)
     t["learners_even"] = [int(min(c, each // per_learner)) for c in t["cap"]]
@@ -110,3 +120,50 @@ def rollout(r: Rollout = Rollout()) -> tuple[pd.DataFrame, dict]:
     gain = tgt["score_weighted_reach"] / even["score_weighted_reach"] - 1 if even["score_weighted_reach"] else None
     return t, {"targeted": tgt, "even": even, "targeting_gain": gain, "assumptions": r.__dict__,
                "components": {k: v[0] for k, v in SUSTAIN.items()}}
+
+
+@dataclass(frozen=True)
+class Curriculum:
+    """Sustainability-curriculum rollout (SDG 12.8). Defaults come from the labelled assumptions in klasora.config."""
+    budget_ngn: float = 0.5e9
+    kit_cost_ngn: float | None = None          # None -> PARAMS kit_cost
+    training_cost_ngn: float | None = None     # None -> PARAMS kit_training_cost
+    learners_per_kit: float | None = None      # None -> PARAMS kit_learners
+    years_in_use: float | None = None          # None -> PARAMS kit_reuse_years
+
+    def resolved(self) -> dict:
+        from klasora.config import PARAMS
+        return {"budget_ngn": self.budget_ngn,
+                "kit_cost_ngn": self.kit_cost_ngn if self.kit_cost_ngn is not None else PARAMS["kit_cost"].value * 1e6,
+                "training_cost_ngn": (self.training_cost_ngn if self.training_cost_ngn is not None
+                                      else PARAMS["kit_training_cost"].value * 1e6),
+                "learners_per_kit": (self.learners_per_kit if self.learners_per_kit is not None
+                                     else PARAMS["kit_learners"].value),
+                "years_in_use": self.years_in_use if self.years_in_use is not None else PARAMS["kit_reuse_years"].value}
+
+
+def curriculum_rollout(c: Curriculum = Curriculum(), r: Rollout = Rollout()) -> tuple[pd.DataFrame, dict]:
+    """Classes equipped and teachers trained per state, in the same top-N states as the textbook rollout."""
+    p = c.resolved()
+    t = targeting_table(r)
+    per_class = p["kit_cost_ngn"] + p["training_cost_ngn"]
+    n = p["learners_per_kit"]
+    cap = (t["basic_enrol"] * r.coverage / n).astype(int)                 # classes, at most the coverage ceiling
+    t["classes_targeted"] = _allocate(t, int(p["budget_ngn"] // per_class), r.top_n, cap)
+    each = p["budget_ngn"] / len(t)
+    t["classes_even"] = [int(min(k, each // per_class)) for k in cap]
+
+    def summary(col: str) -> dict:
+        classes = float(t[col].sum())
+        learners = classes * n
+        spent = classes * per_class
+        return {"classes_equipped": classes, "teachers_trained": classes, "learners_per_year": learners,
+                "learner_years": learners * p["years_in_use"], "states_reached": int((t[col] > 0).sum()),
+                "score_weighted_reach": float((t[col] * n * t["score"] / 100).sum()), "cost_ngn": spent,
+                "cost_per_learner_year_ngn": spent / (learners * p["years_in_use"]) if learners else None,
+                "readers_not_reprinted": learners * max(p["years_in_use"] - 1, 0)}
+
+    tgt, even = summary("classes_targeted"), summary("classes_even")
+    gain = tgt["score_weighted_reach"] / even["score_weighted_reach"] - 1 if even["score_weighted_reach"] else None
+    return t[["unit_name", "score", "classes_targeted", "classes_even"]], {
+        "targeted": tgt, "even": even, "targeting_gain": gain, "assumptions": p, "cost_per_class_ngn": per_class}

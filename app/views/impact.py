@@ -14,7 +14,7 @@ from klasora.impact.metrics import METRIC_DEFINITIONS  # noqa: E402
 from klasora.model.condition import repair_ledger  # noqa: E402
 from klasora.sdg import ALIGNMENT, TARGETS  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
-from klasora.sustainability import rollout  # noqa: E402
+from klasora.sustainability import curriculum_rollout, rollout  # noqa: E402
 from klasora.global_lens import benchmark, enrolment_gap_children  # noqa: E402
 from klasora.data import load_units  # noqa: E402
 
@@ -98,14 +98,21 @@ grid([
 st.markdown("#### 3 · Sustainability curricula and reusable materials (SDG 12.8 · 12.5)")
 _, SM = rollout()
 tg = SM["targeted"]
+_, CM = curriculum_rollout()
+cg = CM["targeted"]
 grid([
-    kpi("Learners reached with reusable sustainability materials", num(tg["learners_reached"]), "eco", glow=True,
-        note=f"top 10 states by targeting score, ₦1.5B, 3 books per learner at ₦1,500 (assumptions)."),
+    kpi("Sustainability curriculum: classes equipped", num(cg["classes_equipped"]), "school", glow=True,
+        note=f"<b>SDG 12.8:</b> ₦0.5B equips {num(cg['classes_equipped'])} classes with reusable kits and trains "
+             f"{num(cg['teachers_trained'])} teachers in the top 10 states, teaching {compact(cg['learners_per_year'])} "
+             f"learners a year ({compact(cg['learner_years'])} learner-years) at ₦{cg['cost_per_learner_year_ngn']:,.0f} "
+             "per learner-year (assumptions)."),
+    kpi("Learners reached with reusable textbooks", num(tg["learners_reached"]), "eco",
+        note=f"<b>SDG 12.5:</b> top 10 states by targeting score, ₦1.5B, 3 books per learner at ₦1,500 (assumptions)."),
     kpi("Textbooks not newly printed", num(tg["textbooks_not_printed"]), "menu_book", small=True,
         note=f"≈₦{tg['cost_avoided_ngn'] / 1e9:.1f}B and {tg['paper_avoided_tonnes']:,.0f} t of paper avoided over 3 cycles"),
     kpi("Targeting gain", f"+{SM['targeting_gain']:.0%}", "my_location", small=True,
         note="score-weighted reach vs spreading the same budget evenly across 37 jurisdictions"),
-], cols=3)
+], cols=4)
 
 # ---- 4 · Global position --------------------------------------------------------------------------
 st.markdown("#### 4 · Nigeria in the global picture (provided datasets)")

@@ -154,6 +154,18 @@
             "note": "One shared class set; in line with the 35-per-classroom UBE standard and actual JSS class sizes."
           },
           {
+            "key": "kit_training_cost",
+            "label": "Cost to train one teacher in the sustainability curriculum",
+            "value": 0.05,
+            "unit": "NGN million",
+            "status": "ASSUMPTION",
+            "range": [
+              0.02,
+              0.15
+            ],
+            "note": "A short cluster-based training with transport and materials; one teacher per class kit. No official figure; team assumption. SDG indicator 12.8.1 tracks teacher education."
+          },
+          {
             "key": "kit_reuse_years",
             "label": "Years a reusable kit stays in use",
             "value": 4,
@@ -541,24 +553,6 @@
             "status": "ASSUMPTION"
           },
           {
-            "key": "kit_cost",
-            "value": 0.2,
-            "unit": "NGN million",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_learners",
-            "value": 40,
-            "unit": "learners",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_reuse_years",
-            "value": 4,
-            "unit": "years",
-            "status": "ASSUMPTION"
-          },
-          {
             "key": "retention_weight",
             "value": 0.0,
             "unit": "weight",
@@ -815,24 +809,6 @@
             "status": "ASSUMPTION"
           },
           {
-            "key": "kit_cost",
-            "value": 0.2,
-            "unit": "NGN million",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_learners",
-            "value": 40,
-            "unit": "learners",
-            "status": "ASSUMPTION"
-          },
-          {
-            "key": "kit_reuse_years",
-            "value": 4,
-            "unit": "years",
-            "status": "ASSUMPTION"
-          },
-          {
             "key": "retention_weight",
             "value": 0.0,
             "unit": "weight",
@@ -861,5 +837,5 @@
   "model": "claude-sonnet-5-5",
   "level": "state",
   "recorded_at": "2026-11-28T15:19:29+00:00",
-  "outputs_refreshed": "2026-11-29: explain_assumptions output refreshed after the repair parameter and preset were added (additive; answer text unchanged and re-checked by numcheck)"
+  "outputs_refreshed": "2026-11-29: tool outputs refreshed after assumption-list changes (new repair/training assumptions; curriculum-kit settings no longer listed with allocation scenarios). Results and answer text unchanged; re-checked by numcheck."
 }

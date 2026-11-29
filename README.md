@@ -170,6 +170,10 @@ All four feed the Global Lens and notebook 07. They also appear outside the Glob
 | **Reuse cycles per textbook** | **3** | 1–6 | Assumption |
 | **Cost per textbook** | **₦1,500** | ₦800–3,000 | Assumption; no official price obtainable |
 | **Paper per textbook** | **0.25 kg** | 0.15–0.4 | Assumption |
+| **Sustainability curriculum kit** (class set of reusable readers + teacher guide) | ₦200,000 per class | ₦120,000–350,000 | Assumption |
+| **Teacher training for the curriculum** | ₦50,000 per teacher | ₦20,000–150,000 | Assumption; SDG indicator 12.8.1 tracks teacher education |
+| Learners per kit / years a kit is used | 40 / 4 | 35–50 / 3–5 | Assumption (UBE class-size standard is 35) |
+| Curriculum budget | ₦0.5B | ₦0–5B | Policy input |
 | Sustainability rollout budget | ₦1.5B | ₦0.5–10B | Policy input |
 | Targeted states / coverage ceiling | top 10 / 50% of enrolment | 3–37 | Policy rule |
 | Policy weights: quality, equity, learning, retention, sustainability components | see app | 0–2 | Policy choices, not data |
@@ -181,6 +185,7 @@ All four feed the Global Lens and notebook 07. They also appear outside the Glob
   - ₦ avoided = textbooks not printed × cost per textbook
   - paper avoided = textbooks not printed × kg per textbook ÷ 1,000
 - **Teachers and classrooms:** redeployed teachers × (years × annual cost − redeployment cost) + idle classroom seats used ÷ 35 × cost per classroom.
+- **Sustainability curriculum:** classes equipped = curriculum budget ÷ (kit cost + training cost per teacher); one teacher trained per class; learner-years = classes × learners per kit × years in use; readers not reprinted = learners per year × (years in use − 1).
 - **Repair before build:** replacement cost avoided = classrooms repaired × (cost per classroom − repair cost). UBEC 2022 records 195,183 of 408,194 public primary classrooms in bad condition. Repairs come from a reserved budget and make pupils already in those rooms safer; they add no new places.
 
 ---

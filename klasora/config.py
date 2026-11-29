@@ -78,6 +78,9 @@ _PARAMS = [
                                     "teacher guide. No official price; team assumption."),
     Param("kit_learners", "Learners served by one kit (one class)", 40, "learners", "ASSUMPTION", low=35, high=50,
           note="One shared class set; in line with the 35-per-classroom UBE standard and actual JSS class sizes."),
+    Param("kit_training_cost", "Cost to train one teacher in the sustainability curriculum", 0.05, "NGN million",
+          "ASSUMPTION", low=0.02, high=0.15, note="A short cluster-based training with transport and materials; one "
+          "teacher per class kit. No official figure; team assumption. SDG indicator 12.8.1 tracks teacher education."),
     Param("kit_reuse_years", "Years a reusable kit stays in use", 4, "years", "ASSUMPTION", low=3, high=5,
           note="Each year's cohort reuses the same set instead of new single-use copies."),
     Param("retention_weight", "Retention-risk weight (ρ)", 0.0, "weight", "ASSUMPTION", low=0.0, high=2.0,
