@@ -13,7 +13,7 @@ from components.ui import STATIC, chip, inject_css  # noqa: E402
 from klasora.data import available_levels  # noqa: E402
 
 st.set_page_config(page_title="Klasora", page_icon=str(STATIC / "klasora-icon.svg"), layout="wide",
-                   initial_sidebar_state="expanded")
+                   initial_sidebar_state="auto")  # open on desktop, collapsed on phones
 st.logo(str(STATIC / "klasora-mark.svg"), size="large", icon_image=str(STATIC / "klasora-icon.svg"))
 inject_css()
 
@@ -50,6 +50,7 @@ with st.sidebar:
     def _open_state():
         st.session_state["focus_state"] = st.session_state["nav_state"]
         st.session_state["goto_drilldown"] = True
+        st.session_state["close_sidebar_on_phone"] = True
 
     st.selectbox("Select state", ["—"] + sorted(_gaps("state")["unit_name"]), key="nav_state", on_change=_open_state,
                  help="Open a state's drill-down: LGA map, schools and recommended actions.")

@@ -15,6 +15,15 @@ from components.ui import (assumption_chip, card, grid, kpi, modelled_chip, num,
 from klasora.config import PARAMS  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, run_scenario  # noqa: E402
 
+if st.session_state.pop("close_sidebar_on_phone", False):
+    # Opened from the sidebar's "Select state": on phones the sidebar overlays the page, so close it.
+    st.html("""<script>
+if (window.innerWidth <= 768) {
+  const b = document.querySelector('[data-testid="stSidebarCollapseButton"] button');
+  if (b) b.click();
+}
+</script>""", unsafe_allow_javascript=True)
+
 state_df = gaps("state")
 lga_df = gaps("lga")
 names = sorted(state_df["unit_name"])

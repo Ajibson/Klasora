@@ -101,6 +101,35 @@ def inject_css() -> None:
 .k-trace b {{ color: var(--k-gold); font-weight: 600; }}
 .k-brand-tag {{ color: var(--k-faint); font-size: 13px; margin: 2px 0 0 2px; }}
 div[data-testid="stSidebarNav"] a span {{ font-size: 15px; }}
+/* ---- tablets: Streamlit only stacks columns below 640px, so let squeezed columns wrap ---- */
+@media (min-width: 641px) and (max-width: 1100px) {{
+  div[data-testid="stHorizontalBlock"]:has(> div[data-testid="stColumn"]) {{ flex-wrap: wrap; }}
+  div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"] {{ min-width: min(280px, 100%); flex-grow: 1; }}
+}}
+/* ---- tablets and phones ---- */
+@media (max-width: 900px) {{
+  .k-grid {{ grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 12px; }}
+  .k-kpi .k-val {{ font-size: 32px; line-height: 38px; }}
+}}
+@media (max-width: 640px) {{
+  .block-container {{ padding-top: 3.6rem; padding-left: 1rem; padding-right: 1rem; }}
+  .k-head h1 {{ font-size: 26px; line-height: 32px; }}
+  .k-head {{ gap: 8px; }}
+  .k-head .k-chip {{ white-space: normal; }}
+  .k-sub {{ font-size: 15px; }}
+  .k-card {{ padding: 14px 16px; border-radius: 14px; }}
+  .k-kpi .k-val {{ font-size: 28px; line-height: 34px; }}
+  .k-kpi .k-val.sm {{ font-size: 24px; line-height: 30px; }}
+  .k-insight h3 {{ font-size: 19px; line-height: 25px; }}
+  .k-step .big {{ font-size: 19px; }}
+  /* segmented controls / pills wrap instead of running off-screen */
+  div[data-testid="stButtonGroup"] > div {{ flex-wrap: wrap !important; }}
+  /* Streamlit columns stack on phones: give stacked columns breathing room */
+  div[data-testid="stHorizontalBlock"] {{ gap: 0.75rem; }}
+}}
+@media (max-width: 480px) {{
+  .k-grid {{ grid-template-columns: minmax(0, 1fr) !important; }}
+}}
 @media (prefers-reduced-motion: no-preference) {{
   .k-card.glow {{ animation: kglow 6s ease-in-out infinite; }}
   @keyframes kglow {{ 0%,100% {{ box-shadow: {t['glow']}; }} 50% {{ box-shadow: 0 0 32px rgba(245,181,68,.22); }} }}

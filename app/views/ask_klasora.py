@@ -169,7 +169,7 @@ div[data-testid="stColumn"]:has(.k-live-anchor) {
   position: sticky; top: 4.2rem; align-self: flex-start; z-index: 2;
   max-height: calc(100vh - 5.5rem); overflow-y: auto; overscroll-behavior: contain;
 }
-@media (max-width: 640px) {  /* stacked columns on phones: no sticky */
+@media (max-width: 1100px) {  /* columns wrap/stack on tablets and phones: no sticky */
   div[data-testid="stColumn"]:has(.k-live-anchor) { position: static; max-height: none; overflow: visible; }
 }
 </style>""")

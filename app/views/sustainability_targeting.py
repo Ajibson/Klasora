@@ -55,7 +55,7 @@ div[data-testid="stColumn"]:has(> div .k-rail-anchor) {
 .k-row { display:flex; justify-content:space-between; gap: 12px; padding: 7px 0; border-bottom: 1px solid var(--k-line); }
 .k-row:last-child { border-bottom: none; }
 .k-row span:last-child { font-family:'JetBrains Mono',monospace; color: var(--k-ink); text-align: right; white-space: nowrap; }
-@media (max-width: 900px) { div[data-testid="stColumn"]:has(> div .k-rail-anchor) { position: static; max-height: none; } }
+@media (max-width: 1100px) { div[data-testid="stColumn"]:has(> div .k-rail-anchor) { position: static; max-height: none; } }
 </style>""")
 
 rail, main = st.columns([1, 3.1], gap="large")
