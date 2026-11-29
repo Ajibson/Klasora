@@ -125,6 +125,115 @@ def enrolment_gap_children(primary_age_pop: float, country: str = "Nigeria",
     return {**b, "gap_pts": pts, "children": pts / 100 * primary_age_pop}
 
 
+# ---- Global trends (provided aggregates only) --------------------------------------------------------------------
+# The seven World Bank regions in the provided out-of-school file sum exactly to its "World" row (checked in tests).
+WB_REGIONS = ["Sub-Saharan Africa", "South Asia", "East Asia and Pacific", "Middle East and North Africa",
+              "Latin America and Caribbean", "Europe and Central Asia", "North America"]
+_OOS_NAME = {r: f"{r} (WB)" for r in WB_REGIONS} | {"East Asia and Pacific": "East Asia and the Pacific (WB)"}
+_ENR_NAME = {r: f"{r} (WB)" for r in WB_REGIONS}
+INCOME_AGGS = {"Low income": "Low-income countries", "Lower-middle income": "Lower-middle-income countries",
+               "Upper-middle income": "Upper-middle-income countries", "High income": "High-income countries"}
+
+
+def oos_by_region() -> pd.DataFrame:
+    """Out-of-school children, adolescents and youth (primary + secondary age, both sexes) by World Bank region and
+    year, from the provided file's aggregate rows. Columns: year, region, value, plus World totals and girls' share."""
+    s = series()
+    s = s[s["indicator"].str.startswith("Out-of-school")]
+    tot = s.groupby(["entity", "year"])["value"].sum()
+    girls = s[s["indicator"].str.endswith("female")].set_index(["entity", "year"])["value"]
+    rows = [{"year": int(y), "region": r, "value": float(v)}
+            for r, name in _OOS_NAME.items() if name in tot.index.get_level_values(0)
+            for y, v in tot.loc[name].items()]
+    out = pd.DataFrame(rows)
+    world = tot.loc["World"]
+    out["world"] = out["year"].map(world)
+    out["world_girls_share"] = out["year"].map(girls.loc["World"] / world)
+    return out.sort_values(["region", "year"]).reset_index(drop=True)
+
+
+def gpi_change(level: str = "Primary") -> pd.DataFrame:
+    """Girls ÷ boys net enrolment for each region and income group: first year ≥ 1990 with both sexes vs latest."""
+    rows = []
+    groups = [("Region", r, _ENR_NAME[r]) for r in WB_REGIONS] + \
+             [("Income", k, v) for k, v in INCOME_AGGS.items()] + [("World", "World", "World")]
+    for kind, label, name in groups:
+        g = gpi_series(name, level)
+        if g.empty:
+            continue
+        rows.append({"kind": kind, "group": label, "first_year": int(g["year"].iloc[0]), "first": g["gpi"].iloc[0],
+                     "last_year": int(g["year"].iloc[-1]), "last": g["gpi"].iloc[-1],
+                     "quality": "sparse" if g["year"].iloc[-1] < 2015 else "reported"})
+    return pd.DataFrame(rows)
+
+
+def lays_by_income() -> pd.DataFrame:
+    """Country learning-adjusted years (latest provided year) with World Bank income group, for distributions."""
+    d = latest().dropna(subset=["lays", "income"])
+    return d[["entity", "code", "income", "lays", "lays_year", "lays_quality"]].copy()
+
+
+def enrolment_by_region(level: str = "Secondary") -> pd.DataFrame:
+    """Net enrolment (average of girls and boys, years with both) by World Bank region and World, from the provided
+    aggregates. Columns: group, year, value."""
+    s = series()
+    s = s[s["indicator"].str.startswith(f"{level} net enrolment")]
+    rows = []
+    for label, name in list(_ENR_NAME.items()) + [("World", "World")]:
+        d = s[s["entity"] == name].pivot_table(index="year", columns="indicator", values="value").dropna()
+        if d.shape[1] == 2:
+            rows += [{"group": label, "year": int(y), "value": float(v)} for y, v in d.mean(axis=1).items()]
+    return pd.DataFrame(rows)
+
+
+def no_formal_world() -> pd.DataFrame:
+    """Share of the population with no formal education, World aggregate, all provided years (1990-2020)."""
+    s = series()
+    return s[(s["entity"] == "World") & (s["indicator"] == "No formal education (%)")][["year", "value"]] \
+        .sort_values("year").reset_index(drop=True)
+
+
+def global_trends_summary() -> dict:
+    """Headline facts for the global-trends section, all computed from the provided files."""
+    o = oos_by_region()
+    first, last = int(o["year"].min()), int(o["year"].max())
+    w0, w1 = o.loc[o["year"] == first, "world"].iloc[0], o.loc[o["year"] == last, "world"].iloc[0]
+    ssa = o[o["region"] == "Sub-Saharan Africa"].set_index("year")["value"]
+    sa = o[o["region"] == "South Asia"].set_index("year")["value"]
+    cross = next((int(y) for y in ssa.index if ssa[y] > sa[y]), None)
+    w2015 = o.loc[o["year"] == 2015, "world"].iloc[0] if (o["year"] == 2015).any() else None
+    g = gpi_change("Primary").set_index("group")
+    lays = series()
+    lays = lays[(lays["indicator"] == "LAYS") & lays["entity"].isin(INCOME_AGGS.values())]
+    ly = int(lays["year"].max())
+    lv = lays[lays["year"] == ly].set_index("entity")["value"]
+    nf = no_formal_world().set_index("year")["value"]
+    se = enrolment_by_region("Secondary")
+    se_last = se.loc[se.groupby("group")["year"].idxmax()].set_index("group")
+    return {
+        "sec_ner_ssa": float(se_last.loc["Sub-Saharan Africa", "value"]),
+        "sec_ner_ssa_year": int(se_last.loc["Sub-Saharan Africa", "year"]),
+        "sec_ner_world": float(se_last.loc["World", "value"]), "sec_ner_world_year": int(se_last.loc["World", "year"]),
+        "oos_first_year": first, "oos_last_year": last, "oos_world_first": float(w0), "oos_world_last": float(w1),
+        "oos_world_change": float(w1 / w0 - 1),
+        "oos_world_2015": None if w2015 is None else float(w2015),
+        "oos_change_since_2015": None if w2015 is None else float(w1 / w2015 - 1),
+        "ssa_share_first": float(ssa[first] / w0), "ssa_share_last": float(ssa[last] / w1),
+        "ssa_first": float(ssa[first]), "ssa_last": float(ssa[last]), "ssa_overtakes_south_asia": cross,
+        "girls_share_first": float(o.loc[o["year"] == first, "world_girls_share"].iloc[0]),
+        "girls_share_last": float(o.loc[o["year"] == last, "world_girls_share"].iloc[0]),
+        "gpi_world_first": float(g.loc["World", "first"]), "gpi_world_last": float(g.loc["World", "last"]),
+        "gpi_world_last_year": int(g.loc["World", "last_year"]),
+        "gpi_low_first": float(g.loc["Low income", "first"]), "gpi_low_last": float(g.loc["Low income", "last"]),
+        "gpi_low_last_year": int(g.loc["Low income", "last_year"]),
+        "lays_year": ly, "lays_high": float(lv[INCOME_AGGS["High income"]]),
+        "lays_low": float(lv[INCOME_AGGS["Low income"]]),
+        "lays_lmic": float(lv[INCOME_AGGS["Lower-middle income"]]),
+        "no_formal_first_year": int(nf.index.min()), "no_formal_first": float(nf.iloc[0]),
+        "no_formal_last_year": int(nf.index.max()), "no_formal_last": float(nf.iloc[-1]),
+    }
+
+
 def cluster_profiles() -> pd.DataFrame:
     c = clusters()
     prof = c.groupby("cluster").agg(countries=("code", "size"), lays=("lays", "median"),

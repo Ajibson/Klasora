@@ -9,26 +9,163 @@ import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
-from components.ui import card, chip, grid, icon, page_header, quality_chip, source_chip, tokens  # noqa: E402
+from components.ui import card, chip, grid, icon, kpi, page_header, quality_chip, source_chip, tokens  # noqa: E402
 
 from klasora.config import PROCESSED_DIR  # noqa: E402
 from klasora.global_lens import (INDICATORS, PEER_GROUPS, benchmark, cluster_profiles, clusters,  # noqa: E402
-                                 latest, peers, series)
+                                 enrolment_by_region, global_trends_summary, gpi_change, latest, lays_by_income,
+                                 oos_by_region, peers, series)
 
 PROVIDED = source_chip("Provided dataset · Education Track")
 page_header("Global Lens", [PROVIDED, chip("No modelling beyond benchmarking and clustering", "", "rule")],
-            "Where does Nigeria stand on access, learning, out-of-school children and gender parity, against "
-            "its peers? Built on the four datasets provided for the track; every figure shows its year and quality.")
+            "Global trends in access, learning quality, out-of-school children and gender parity, then where a "
+            "focus country stands against its peers. Built on the four datasets provided for the track; every figure "
+            "shows its year and quality.")
 
 lat = latest()
 countries = lat.sort_values("entity")
+tk = tokens()
+PLOT = dict(paper_bgcolor="rgba(0,0,0,0)", plot_bgcolor="rgba(0,0,0,0)", font=dict(color=tk["ink"], family="Inter"))
+NOBAR = {"displayModeBar": False}
+
+# ==== Part 1 · Global trends =====================================================================================
+T = global_trends_summary()
+st.html(f'<div class="k-eyebrow" style="margin-top:6px">{icon("public")} Part 1 · The world</div>')
+st.markdown("### Global trends: progress has stalled, and what remains is concentrated")
+grid([kpi("Out-of-school children and youth, world", f"{T['oos_world_last'] / 1e6:.0f}M", "groups",
+          note=f"{T['oos_last_year']} · {T['oos_world_change']:+.0%} since {T['oos_first_year']}, but "
+               f"{T['oos_change_since_2015']:+.1%} since 2015", small=True),
+      kpi("Sub-Saharan Africa's share", f"{T['ssa_share_last']:.0%}", "location_on",
+          note=f"up from {T['ssa_share_first']:.0%} in {T['oos_first_year']}; the only region where the number "
+               f"grew", small=True, glow=True),
+      kpi("Girls ÷ boys, primary net enrolment", f"{T['gpi_world_first']:.2f} → {T['gpi_world_last']:.2f}", "wc",
+          note=f"world, {T['oos_first_year']}–{T['gpi_world_last_year']}; low-income countries "
+               f"{T['gpi_low_first']:.2f} → {T['gpi_low_last']:.2f}", small=True),
+      kpi("Learning gap, high vs low income", f"{T['lays_high'] - T['lays_low']:.1f} yrs", "menu_book",
+          note=f"learning-adjusted years {T['lays_high']:.1f} vs {T['lays_low']:.1f} ({T['lays_year']})", small=True)],
+     cols=4)
+
+g1, g2 = st.columns([1.25, 1], gap="large")
+with g1:
+    st.markdown("#### Out-of-school children by region")
+    o = oos_by_region()
+    order = ["Sub-Saharan Africa", "South Asia", "East Asia and Pacific", "Middle East and North Africa",
+             "Latin America and Caribbean", "Europe and Central Asia", "North America"]
+    colors = {"Sub-Saharan Africa": "#F5B544", "South Asia": "#E05252", "East Asia and Pacific": "#4CBCAF"}
+    fig = go.Figure()
+    for r in order:
+        d = o[o["region"] == r]
+        fig.add_scatter(x=d["year"], y=d["value"] / 1e6, name=r, stackgroup="one", mode="lines",
+                        line=dict(width=0.6, color=colors.get(r, tk["s3"] if r != "Middle East and North Africa" else "#8E93A8")),
+                        fillcolor=colors.get(r, {"Middle East and North Africa": "rgba(142,147,168,.55)",
+                                                 "Latin America and Caribbean": "rgba(142,147,168,.38)",
+                                                 "Europe and Central Asia": "rgba(142,147,168,.25)",
+                                                 "North America": "rgba(142,147,168,.15)"}.get(r)),
+                        hovertemplate=f"{r} %{{x}}: %{{y:.1f}}M<extra></extra>")
+    if T["ssa_overtakes_south_asia"]:
+        y = T["ssa_overtakes_south_asia"]
+        v = o[(o["region"] == "Sub-Saharan Africa") & (o["year"] == y)]["value"].iloc[0] / 1e6
+        fig.add_annotation(x=y, y=v, text=f"{y}: Sub-Saharan Africa<br>overtakes South Asia", showarrow=True,
+                           arrowcolor=tk["gold"], ax=-110, ay=-50, align="left", font=dict(color=tk["ink"], size=12),
+                           bgcolor=tk["s1"], bordercolor=tk["line"])
+    fig.update_layout(**PLOT, height=380, margin=dict(l=0, r=0, t=10, b=0),
+                      legend=dict(orientation="h", y=-0.15, font=dict(size=11)),
+                      xaxis=dict(color=tk["muted"], showgrid=False),
+                      yaxis=dict(color=tk["muted"], gridcolor=tk["line"], ticksuffix="M"))
+    st.plotly_chart(fig, width="stretch", config=NOBAR, key="gt_oos")
+    st.caption(f"Primary and secondary school age, both sexes, {T['oos_first_year']}–{T['oos_last_year']}. The seven "
+               f"regions sum exactly to the provided World total. Girls' share of the world total: "
+               f"{T['girls_share_first']:.0%} → {T['girls_share_last']:.0%}.")
+with g2:
+    st.markdown("#### Gender parity: then and now")
+    lvl = st.segmented_control("Level", ["Primary", "Secondary"], default="Primary", key="gt_lvl") or "Primary"
+    gc = gpi_change(lvl).iloc[::-1]
+    gc["label"] = gc["group"] + gc["quality"].map({"sparse": " *", "reported": ""})
+    fig = go.Figure()
+    for _, r in gc.iterrows():
+        fig.add_shape(type="line", x0=r["first"], x1=r["last"], y0=r["label"], y1=r["label"],
+                      line=dict(color=tk["line"], width=3))
+    fig.add_scatter(x=gc["first"], y=gc["label"], mode="markers", name="First year ≥ 1990",
+                    marker=dict(size=9, color=tk["faint"]), customdata=gc["first_year"],
+                    hovertemplate="%{y}: %{x:.2f} (%{customdata})<extra></extra>")
+    fig.add_scatter(x=gc["last"], y=gc["label"], mode="markers", name="Latest",
+                    marker=dict(size=11, color="#F5B544"), customdata=gc["last_year"],
+                    hovertemplate="%{y}: %{x:.2f} (%{customdata})<extra></extra>")
+    fig.add_vline(x=1, line_dash="dash", line_color=tk["muted"], annotation_text="parity",
+                  annotation_font_color=tk["muted"])
+    fig.update_layout(**PLOT, height=380, margin=dict(l=0, r=0, t=30, b=0),
+                      legend=dict(orientation="h", y=1.1, font=dict(size=11)),
+                      xaxis=dict(color=tk["muted"], gridcolor=tk["line"], title=f"Girls ÷ boys, {lvl.lower()} net enrolment"),
+                      yaxis=dict(color=tk["ink"]))
+    st.plotly_chart(fig, width="stretch", config=NOBAR, key="gt_gpi")
+    st.caption("Regions and income groups as provided. * latest year before 2015 (Sub-Saharan Africa primary ends "
+               "2009). Gaps close everywhere, but the poorest countries still enrol fewer girls, most at secondary.")
+
+g3, g4 = st.columns([1.25, 1], gap="large")
+with g3:
+    st.markdown("#### Learning quality: years of real learning by income group")
+    lb = lays_by_income()
+    inc_order = ["Low income", "Lower middle income", "Upper middle income", "High income"]
+    fig = go.Figure()
+    for inc in inc_order:
+        d = lb[lb["income"] == inc]
+        fig.add_box(x=d["lays"], name=inc, boxpoints="all", jitter=0.5, pointpos=0, orientation="h",
+                    marker=dict(size=6, color=tk["faint"], opacity=0.6), line=dict(color=tk["muted"], width=1),
+                    fillcolor="rgba(245,181,68,.10)", text=d["entity"],
+                    hovertemplate="%{text}: %{x:.1f} years<extra></extra>", showlegend=False)
+    ng = lb[lb["entity"] == "Nigeria"]
+    if not ng.empty:
+        fig.add_scatter(x=ng["lays"], y=ng["income"], mode="markers+text", text=["Nigeria"],
+                        textposition="top center", textfont=dict(color="#E05252", size=12),
+                        marker=dict(size=15, color="#E05252", symbol="diamond"), showlegend=False,
+                        hovertemplate="Nigeria: %{x:.2f} years<extra></extra>")
+    fig.update_layout(**PLOT, height=330, margin=dict(l=0, r=0, t=10, b=0),
+                      xaxis=dict(color=tk["muted"], gridcolor=tk["line"], title="Learning-adjusted years of schooling"),
+                      yaxis=dict(color=tk["ink"], categoryorder="array", categoryarray=inc_order))
+    st.plotly_chart(fig, width="stretch", config=NOBAR, key="gt_lays")
+    st.caption("Each dot is a country's latest provided value (most 2020). Learning-adjusted years = years of school "
+               "× how much is actually learned. Nigeria's 2020 value is carried forward from 2018.")
+with g4:
+    st.markdown("#### Access: secondary school enrolment by region")
+    se = enrolment_by_region("Secondary")
+    fig = go.Figure()
+    for grp in ["World"] + order:
+        d = se[se["group"] == grp]
+        hi = grp in ("Sub-Saharan Africa", "World")
+        fig.add_scatter(x=d["year"], y=d["value"], mode="lines", name=grp,
+                        line=dict(width=2.6 if hi else 1.1, color={"Sub-Saharan Africa": "#F5B544", "World": tk["ink"]}
+                                  .get(grp, tk["faint"]), dash="dot" if grp == "World" else "solid"),
+                        opacity=1 if hi else 0.55, showlegend=hi,
+                        hovertemplate=f"{grp} %{{x}}: %{{y:.0f}}%<extra></extra>")
+    fig.update_layout(**PLOT, height=330, margin=dict(l=0, r=0, t=10, b=0),
+                      legend=dict(orientation="h", y=1.08, font=dict(size=11)),
+                      xaxis=dict(color=tk["muted"], showgrid=False),
+                      yaxis=dict(color=tk["muted"], gridcolor=tk["line"], ticksuffix="%", rangemode="tozero"))
+    st.plotly_chart(fig, width="stretch", config=NOBAR, key="gt_sec")
+    st.caption(f"Secondary net enrolment, average of girls and boys. Sub-Saharan Africa {T['sec_ner_ssa']:.0f}% "
+               f"({T['sec_ner_ssa_year']}) vs world {T['sec_ner_world']:.0f}% ({T['sec_ner_world_year']}): most "
+               "children there never reach secondary school, which is why primary → secondary retention matters. "
+               "Grey lines: other regions.")
+
+card(f"""<div class="k-eyebrow">{icon('lightbulb')} What the global trends mean</div>
+<p style="margin:8px 0 0 0">The world cut out-of-school numbers by {abs(T['oos_world_change']):.0%} between
+{T['oos_first_year']} and {T['oos_last_year']}, but progress has almost stopped since 2015
+({T['oos_change_since_2015']:+.1%}). What remains is concentrated: Sub-Saharan Africa now holds
+{T['ssa_share_last']:.0%} of the world's out-of-school children and youth, and is the only region where the number grew
+({T['ssa_first'] / 1e6:.0f}M → {T['ssa_last'] / 1e6:.0f}M). Girls have reached near parity in enrolment overall, but
+not in the poorest countries at secondary level, and children in low-income countries get
+{T['lays_high'] - T['lays_low']:.1f} fewer years of real learning. Spreading resources evenly no longer works: the
+next gains come from <b>targeting</b> the places where children are still out of school, girls drop out and learning
+is lowest. That is what the rest of Klasora does for Nigeria, the largest country in that group.</p>""", glow=True)
+
+# ==== Part 2 · Focus country ======================================================================================
+st.html(f'<div class="k-eyebrow" style="margin-top:28px">{icon("flag")} Part 2 · Where a country stands</div>')
 f1, f2 = st.columns([1, 2])
 focus = f1.selectbox("Focus country", countries["entity"], index=int((countries["entity"] == "Nigeria").values.argmax()),
                      key="gl_focus")
 group = f2.segmented_control("Peer group", list(PEER_GROUPS), default="Sub-Saharan Africa", key="gl_group") \
     or "Sub-Saharan Africa"
 fc = lat[lat["entity"] == focus].iloc[0]
-tk = tokens()
 
 
 def value_fmt(v, unit):
