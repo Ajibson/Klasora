@@ -13,7 +13,7 @@ from klasora.config import PARAMS  # noqa: E402
 from klasora.impact.metrics import METRIC_DEFINITIONS  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
 from klasora.sustainability import rollout  # noqa: E402
-from klasora.global_lens import benchmark  # noqa: E402
+from klasora.global_lens import benchmark, enrolment_gap_children  # noqa: E402
 from klasora.data import load_units  # noqa: E402
 
 STATUS = {"SOURCED": "🟢 Sourced", "TO_VERIFY": "🟡 Citation pending", "ASSUMPTION": "🟠 Assumption",
@@ -97,6 +97,20 @@ grid([
         note=f"2010 · below {1 - bg['share_of_peers_doing_worse']:.0%} of Sub-Saharan peers (median {bg['peer_median']:.2f})"),
     kpi("No formal education", "28% → 23%", "trending_down", small=True, note="2015 → 2020 (world 14% → 13%)"),
 ], cols=3)
+eg = enrolment_gap_children(load_units("state")["primary_age_pop"].sum())
+grid([
+    kpi("Gap to the Sub-Saharan enrolment median", f"≈{eg['children'] / 1e6:.1f}M children", "public", small=True,
+        note=f"Primary net enrolment {eg['value']:.0f}% ({eg['year']}) vs {eg['peer_median']:.0f}% median, applied to "
+             f"the 2022 primary-age population. Illustrative."),
+    kpi("Hope-Edu classrooms close", f"{A.metrics['places_created'] / eg['children']:.0%} of it", "apartment",
+        small=True, note=f"{num(A.metrics['places_created'])} places · 13,000 classrooms, no new teachers"),
+    kpi("₦500B scenario closes", f"{B.metrics['places_created'] / eg['children']:.0%} of it", "payments", small=True,
+        note=f"{num(B.metrics['places_created'])} places · 13,000 classrooms and "
+             f"{num(B.metrics['new_teachers'])} teachers"),
+], cols=3)
+st.caption("Benchmarks from the provided track datasets (gender_edu_gap, learning_adjusted_years, basic_edu_share). "
+           "Nigeria's latest primary net enrolment in the provided file is 2010, so the gap is a scale reference, "
+           "not a target forecast.")
 
 st.markdown("#### How impact would be measured in a pilot")
 st.dataframe(pd.DataFrame([

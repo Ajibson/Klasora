@@ -7,12 +7,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
-from components.common import current_level  # noqa: E402
+from components.common import current_level, gaps  # noqa: E402
 from components.maps import choropleth  # noqa: E402
-from components.ui import (assumption_chip, card, chip, compact, grid, kpi, modelled_chip, naira_m,  # noqa: E402
-                           num, page_header, ratio, verified_chip)
+from components.ui import (assumption_chip, card, chip, compact, grid, icon, kpi, modelled_chip,  # noqa: E402
+                           naira_m, num, page_header, quality_chip, ratio, verified_chip)
 
 from klasora.config import PARAMS, PRESETS  # noqa: E402
+from klasora.global_lens import enrolment_gap_children  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
 
 level = current_level()
@@ -146,6 +147,17 @@ with main:
             note=("teachers redeployed" if level == "lga" else "idle classroom seats used")
                  + f" · waste avoided {naira_m(m['waste_avoided'])}"),
     ], cols=2)
+
+    if level != "jss":  # the provided benchmark is primary net enrolment
+        eg = enrolment_gap_children(gaps("state")["primary_age_pop"].sum())
+        st.html(f"""<div class="k-card" style="margin-top:12px"><div class="k-eyebrow">{icon('public')} Global
+benchmark · provided track data</div><p style="color:var(--k-muted);margin:8px 0 6px 0">Reaching the Sub-Saharan median
+for primary net enrolment ({eg['peer_median']:.0f}%, against Nigeria's {eg['value']:.0f}% in {eg['year']}) would mean
+about <b class="k-mono" style="color:var(--k-ink)">{compact(eg['children'])}</b> more children in school. This
+scenario's <b class="k-mono" style="color:var(--k-ink)">{num(m['places_created'])}</b> places would cover
+<b class="k-mono" style="color:var(--k-gold)">{m['places_created'] / eg['children']:.0%}</b> of that gap.</p>
+<p class="k-note" style="margin:0">Illustrative: applies Nigeria's {eg['year']} enrolment gap (provided dataset
+gender_edu_gap) to the 2022 primary-age population. {quality_chip(eg['quality'], eg['year'])}</p></div>""")
 
     if st.button("Save to compare", icon=":material/bookmark_add:"):
         saved = st.session_state.setdefault("saved_scenarios", [])

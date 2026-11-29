@@ -11,6 +11,7 @@ from components.ui import (card, grid, icon, kpi, modelled_chip, num, page_heade
                            source_chip, vintage_chip)
 
 from klasora.config import PARAMS  # noqa: E402
+from klasora.global_lens import benchmark  # noqa: E402
 from klasora.model.gaps import national_summary  # noqa: E402
 
 level = current_level()
@@ -35,6 +36,32 @@ grid([
     kpi("Completion: primary → JSS", "73% → 68%", "stairs",
         note="Retention proxy 0.93; senior secondary 54%", foot=[source_chip("MICS 2021"), quality_chip("proxy")]),
 ], cols=4)
+
+# --- Nigeria against its peers (the four provided track datasets) ------------------------------------
+_lays = benchmark("Nigeria", "Lower-middle income", "lays")
+_gpi = benchmark("Nigeria", "Sub-Saharan Africa", "pri_gpi")
+_nf = benchmark("Nigeria", "Lower-middle income", "no_formal_2020")
+_ner = benchmark("Nigeria", "Sub-Saharan Africa", "pri_ner")
+st.html(f'<div class="k-eyebrow" style="margin:18px 0 8px 0">{icon("public")} Nigeria against its peers · '
+        f'provided track datasets</div>')
+grid([
+    kpi("Learning-adjusted years", f"{_lays['value']:.1f} yrs", small=True,
+        note=f"vs {_lays['peer_median']:.1f} lower-middle-income median",
+        foot=[quality_chip(_lays["quality"])]),
+    kpi("Primary net enrolment", f"{_ner['value']:.0f}%", small=True,
+        note=f"vs {_ner['peer_median']:.0f}% Sub-Saharan median",
+        foot=[quality_chip(_ner["quality"], _ner["year"])]),
+    kpi("Girls per boy, primary", f"{_gpi['value']:.2f}", small=True,
+        note=f"vs {_gpi['peer_median']:.2f} Sub-Saharan median; lower than "
+             f"{1 - _gpi['share_of_peers_doing_worse']:.0%} of peers",
+        foot=[quality_chip(_gpi["quality"], _gpi["year"])]),
+    kpi("No formal education", f"{_nf['value']:.0f}%", small=True,
+        note=f"2020, down from {_nf['value_2015']:.0f}% in 2015 · vs {_nf['peer_median']:.0f}% lower-middle-income median",
+        foot=[quality_chip(_nf["quality"])]),
+], cols=4)
+_g1, _ = st.columns([1, 3])
+if _g1.button("Compare in Global Lens", icon=":material/public:", key="cc_gl"):
+    st.switch_page("views/global_lens.py")
 
 # --- Map + priority insight ------------------------------------------------------------------------
 METRICS = {

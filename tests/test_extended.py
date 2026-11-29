@@ -102,3 +102,13 @@ def test_new_tool_metrics_state_only():
     assert r["rows"][0]["unit_name"] == "Katsina"
     with pytest.raises(ToolError, match="state level"):
         execute_tool("get_gap_summary", {"metric": "reading"}, ToolContext("lga"))
+
+
+def test_provided_data_helpers():
+    from klasora.global_lens import AGGREGATES, enrolment_gap_children, gpi_series
+    ng = gpi_series("Nigeria")
+    assert ng["year"].max() == 2010 and 0.7 < ng["gpi"].iloc[-1] < 0.9
+    assert not gpi_series(AGGREGATES["Sub-Saharan Africa"]).empty
+    eg = enrolment_gap_children(35_000_000)
+    assert eg["year"] == 2010 and eg["gap_pts"] > 0
+    assert abs(eg["children"] - eg["gap_pts"] / 100 * 35_000_000) < 1

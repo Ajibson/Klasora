@@ -11,6 +11,7 @@ from components.maps import choropleth  # noqa: E402
 from components.ui import (card, chip, grid, icon, kpi, num, page_header, quality_chip, ratio,  # noqa: E402
                            source_chip, tokens, vintage_chip)
 
+from klasora.global_lens import AGGREGATES, benchmark, gpi_series  # noqa: E402
 from klasora.model.scores import RETENTION, retention_risk  # noqa: E402
 
 s = gaps("state").copy()
@@ -41,6 +42,39 @@ grid([
     kpi("Widest gender gap", f"{s.loc[s['pry_gpi'].idxmin(), 'unit_name']} {s['pry_gpi'].min():.2f}", "balance",
         small=True, note="Girls per boy in public primary, lowest state", foot=[source_chip("UBEC Digest 2022 T1.4")]),
 ], cols=4)
+
+# --- National picture from the provided track datasets ------------------------------------------------
+st.markdown("#### The national picture: girls per boy in primary school, Nigeria vs Sub-Saharan Africa")
+gl, gr = st.columns([1.6, 1], gap="large")
+ng, ssa = gpi_series("Nigeria"), gpi_series(AGGREGATES["Sub-Saharan Africa"])
+b_gpi = benchmark("Nigeria", "Sub-Saharan Africa", "pri_gpi")
+with gl:
+    fig0 = go.Figure()
+    fig0.add_scatter(x=ssa["year"], y=ssa["gpi"], mode="lines", name="Sub-Saharan Africa (aggregate)",
+                     line=dict(color=tk["muted"], dash="dot", width=1.6),
+                     hovertemplate="Sub-Saharan Africa %{x}: %{y:.2f}<extra></extra>")
+    fig0.add_scatter(x=ng["year"], y=ng["gpi"], mode="lines+markers", name="Nigeria",
+                     line=dict(color="#F5B544", width=2.4), marker=dict(size=6),
+                     hovertemplate="Nigeria %{x}: %{y:.2f}<extra></extra>")
+    fig0.add_hline(y=1, line_dash="dash", line_color=tk["muted"], annotation_text="parity",
+                   annotation_font_color=tk["muted"])
+    fig0.update_layout(height=260, margin=dict(l=0, r=0, t=10, b=0), paper_bgcolor="rgba(0,0,0,0)",
+                       plot_bgcolor="rgba(0,0,0,0)", legend=dict(orientation="h", y=-0.22, font=dict(color=tk["ink"])),
+                       xaxis=dict(color=tk["muted"], showgrid=False),
+                       yaxis=dict(color=tk["muted"], gridcolor=tk["line"], range=[0.7, 1.05]))
+    st.plotly_chart(fig0, width="stretch", config={"displayModeBar": False})
+    st.caption("Girls' ÷ boys' primary net enrolment rate. Provided dataset gender_edu_gap (OWID/UIS); the aggregate "
+               "is the provided World Bank Sub-Saharan Africa series. Nigeria's series ends in 2010.")
+with gr:
+    card(f"""<div class="k-eyebrow">{icon('public')} Why the state view matters</div>
+<h3 style="font-family:'Plus Jakarta Sans';margin:8px 0">Nigeria's gender gap did not close.</h3>
+<p style="color:var(--k-muted)">Girls' primary enrolment was <b class="k-mono">{ng['gpi'].iloc[0]:.2f}</b> of boys' in
+{ng['year'].iloc[0]}, peaked at {ng['gpi'].max():.2f} in {int(ng.loc[ng['gpi'].idxmax(), 'year'])}, and was back to
+<b class="k-mono">{b_gpi['value']:.2f}</b> in {b_gpi['year']}, lower than
+{1 - b_gpi['share_of_peers_doing_worse']:.0%} of Sub-Saharan countries (median {b_gpi['peer_median']:.2f}). The
+provided file has no later Nigerian data and no state breakdown, so the rest of this page uses UBEC 2022 and MICS
+2021 to show <b>where</b> the gap sits.</p>
+<p style="margin:0">{quality_chip(b_gpi['quality'], b_gpi['year'])} {source_chip("Provided: gender_edu_gap")}</p>""")
 
 left, right = st.columns([1.15, 1], gap="large")
 with left:

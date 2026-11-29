@@ -111,7 +111,11 @@ Every source, URL, page or table, vintage and licence is in **[data/SOURCES.md](
 | `learning_adjusted_years.csv` | Learning-adjusted years of schooling (LAYS) | Carried-forward values tagged |
 | `basic_edu_share.csv` | Share with no formal education | 2015 and 2020 |
 
-All four feed the Global Lens and notebook 07.
+All four feed the Global Lens and notebook 07. They also appear outside the Global Lens:
+- **Command Centre:** the "Nigeria against its peers" strip shows learning-adjusted years, primary net enrolment, girls per boy and no formal education.
+- **Retention and Gender:** the national girls-per-boy trend, Nigeria against the Sub-Saharan aggregate, sits above the state breakdown.
+- **Scenario Planner and Impact:** each scenario shows how much of the gap to the Sub-Saharan enrolment median (about 7.0M children) it would close. This is labelled illustrative.
+- **Ask Klasora:** the `global_benchmark` tool.
 
 **Nigeria (in-country):**
 - **UBEC 2022 Digest of Basic Education Statistics:** 37 states. Tables are transcribed or extracted from the PDF, and every column matches the printed national total.

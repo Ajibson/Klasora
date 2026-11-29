@@ -97,6 +97,34 @@ def benchmark(country: str, group: str, indicator: str, custom: list[str] | None
     return out
 
 
+AGGREGATES = {"Sub-Saharan Africa": "Sub-Saharan Africa (WB)", "Low income": "Low-income countries",
+              "Lower-middle income": "Lower-middle-income countries"}
+
+
+def gpi_series(entity: str, level: str = "Primary") -> pd.DataFrame:
+    """Girls ÷ boys net enrolment by year for a country or a provided aggregate (years with both sexes only)."""
+    s = series()
+    s = s[(s["entity"] == entity) & s["indicator"].str.startswith(f"{level} net enrolment")]
+    w = s.assign(sex=s["indicator"].str.rsplit(", ", n=1).str[-1]).pivot_table(index="year", columns="sex",
+                                                                               values="value")
+    if not {"female", "male"} <= set(w.columns):
+        return pd.DataFrame(columns=["year", "gpi"])
+    w = w.dropna(subset=["female", "male"])
+    return pd.DataFrame({"year": w.index.astype(int), "gpi": (w["female"] / w["male"]).values})
+
+
+def enrolment_gap_children(primary_age_pop: float, country: str = "Nigeria",
+                           group: str = "Sub-Saharan Africa") -> dict:
+    """Children who would need to be enrolled for the country's primary net enrolment to reach the peer median.
+
+    Illustrative: applies the country's latest provided net-enrolment gap (points) to a current primary-age
+    population, so the two can be from different years. The result says which year the rate is from.
+    """
+    b = benchmark(country, group, "pri_ner")
+    pts = max(0.0, -(b.get("gap_to_median") or 0.0))
+    return {**b, "gap_pts": pts, "children": pts / 100 * primary_age_pop}
+
+
 def cluster_profiles() -> pd.DataFrame:
     c = clusters()
     prof = c.groupby("cluster").agg(countries=("code", "size"), lays=("lays", "median"),
