@@ -6,11 +6,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import pandas as pd  # noqa: E402
 import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
-from components.ui import (STATIC, assumption_chip, card, grid, icon, kpi, modelled_chip, naira_m, num,  # noqa: E402,F401
+from components.ui import (STATIC, assumption_chip, card, compact, grid, icon, kpi, modelled_chip, naira_m, num,  # noqa: E402,F401
                            page_header, vintage_chip)
 
 from klasora.config import PARAMS  # noqa: E402
 from klasora.impact.metrics import METRIC_DEFINITIONS  # noqa: E402
+from klasora.model.condition import repair_ledger  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
 from klasora.sustainability import rollout  # noqa: E402
 from klasora.global_lens import benchmark, enrolment_gap_children  # noqa: E402
@@ -46,6 +47,24 @@ grid([
              f"{num(C.metrics['places_created'] - run_scenario(ScenarioInput('lga', 120_000, 13_000, 0, commit_classrooms=True)).metrics['places_created'])}"
              f" places and brings {num(C.metrics['learners_to_target'])} learners to 35:1 for "
              f"{naira_m(C.metrics['cost_redeploy'])}, with no new hiring."),
+], cols=3)
+R = run_scenario(ScenarioInput("state", 600_000, 13_000, 194_876, commit_classrooms=True,
+                               repair_budget_ngn_million=100_000))
+LED = repair_ledger("state")
+grid([
+    kpi("Classrooms in bad condition", f"{num(LED['classrooms_bad'])}", "construction",
+        note=f"<b>What this means:</b> {LED['bad_share']:.0%} of public primary classrooms (UBEC 2022), holding about "
+             f"{compact(LED['learners_in_bad'])} pupils. Replacing them all would cost {naira_m(LED['replace_cost'])}; "
+             f"repairing them {naira_m(LED['repair_cost'])} (assumed unit costs)."),
+    kpi("Repair before build: ₦100B", num(R.metrics["classrooms_repaired"]), "health_and_safety", glow=True,
+        note=f"<b>What this means:</b> classrooms repaired where the most pupils sit in each one, moving "
+             f"{compact(R.metrics['learners_made_safe'])} pupils into safe rooms and avoiding "
+             f"{naira_m(R.metrics['replacement_cost_avoided'])} of future rebuilding. New places are unchanged: "
+             f"repairs protect existing seats, they don't add new ones."),
+    kpi("Replacement cost avoided, all bad classrooms", naira_m(LED["replacement_cost_avoided"]), "savings",
+        note=f"<b>What this means:</b> repairing every classroom in bad condition instead of letting it fail and "
+             f"rebuilding saves this much (₦{LED['cost_classroom']:.1f}M build vs ₦{LED['cost_repair']:.1f}M repair, "
+             "both assumptions)."),
 ], cols=3)
 st.caption("Scenarios under stated assumptions, not predictions. Full tables: docs/IMPACT_ASSESSMENT.md.")
 

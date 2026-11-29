@@ -148,6 +148,7 @@ All four feed the Global Lens and notebook 07. They also appear outside the Glob
 | Learners per classroom target | 35 | 35–50 | **Sourced:** UBE minimum standard |
 | Cost per classroom | ₦8.3M | ₦3.4–15M | Assumption anchored on a reported UBEC 2023 budget average; no official unit cost |
 | Annual cost per teacher | ₦1.5M | ₦0.84–2.5M | Assumption; low end = statutory minimum wage (₦70,000/month, 2024) |
+| **Cost to repair a classroom in bad condition** | **₦3.0M** | ₦1.5–5M | Assumption (about a third of new build); no official rehabilitation cost found |
 | Years of salary counted | 3 | 1–5 | Assumption |
 | Enrolment uptake per place created | 0.7 | 0.5–0.9 | Assumption; expected enrolment is always shown as a range |
 | **Textbooks per learner** | **3** | 1–6 | Assumption |
@@ -165,6 +166,7 @@ All four feed the Global Lens and notebook 07. They also appear outside the Glob
   - ₦ avoided = textbooks not printed × cost per textbook
   - paper avoided = textbooks not printed × kg per textbook ÷ 1,000
 - **Teachers and classrooms:** redeployed teachers × (years × annual cost − redeployment cost) + idle classroom seats used ÷ 35 × cost per classroom.
+- **Repair before build:** replacement cost avoided = classrooms repaired × (cost per classroom − repair cost). UBEC 2022 records 195,183 of 408,194 public primary classrooms in bad condition. Repairs come from a reserved budget and make pupils already in those rooms safer; they add no new places.
 
 ---
 

@@ -118,6 +118,18 @@
             "note": "Policy choice, not data."
           },
           {
+            "key": "cost_repair",
+            "label": "Cost to repair one classroom in bad condition",
+            "value": 3.0,
+            "unit": "NGN million",
+            "status": "ASSUMPTION",
+            "range": [
+              1.5,
+              5.0
+            ],
+            "note": "No official rehabilitation unit cost found. Team assumption set at about a third of the new-build assumption (\u20a68.3m); test the range. A repair makes the pupils already in that classroom safer; it adds no new seats."
+          },
+          {
             "key": "kit_cost",
             "label": "Cost of one reusable sustainability-learning kit",
             "value": 0.2,
@@ -207,9 +219,13 @@
           "cost_capital": "cost_classroom \u00d7 new classrooms",
           "cost_recurring": "horizon_years \u00d7 cost_teacher_year \u00d7 new teachers",
           "cost_redeploy": "cost_redeploy \u00d7 teachers redeployed",
-          "cost_per_place": "total cost / places_created",
-          "cost_per_expected_child": "total cost / expected_enrolment (base uptake)",
-          "waste_avoided": "teachers_redeployed \u00d7 (horizon \u00d7 cost_teacher_year \u2212 cost_redeploy) + (idle_seats_used / target_lcr) \u00d7 cost_classroom"
+          "classrooms_repaired": "\u03a3 classrooms in bad condition repaired (from the reserved repair budget)",
+          "learners_made_safe": "\u03a3 repaired \u00d7 learners per classroom (pupils moved out of classrooms in bad condition)",
+          "cost_repair": "cost_repair \u00d7 classrooms repaired",
+          "replacement_cost_avoided": "classrooms repaired \u00d7 (cost_classroom \u2212 cost_repair): a classroom left to decay must eventually be rebuilt at full cost",
+          "cost_per_place": "(total cost \u2212 repair cost) / places_created (repairs add no places)",
+          "cost_per_expected_child": "(total cost \u2212 repair cost) / expected_enrolment (base uptake)",
+          "waste_avoided": "teachers_redeployed \u00d7 (horizon \u00d7 cost_teacher_year \u2212 cost_redeploy) + (idle_seats_used / target_lcr) \u00d7 cost_classroom + replacement_cost_avoided"
         },
         "data": {
           "fields": {
@@ -291,6 +307,16 @@
               "EV_HOPE_EDU",
               "EV_UBEC_SHORTAGE"
             ]
+          },
+          "repair_before_build": {
+            "label": "Repair before build: \u20a6100B repairs + Hope-Edu staffed",
+            "max_classrooms": 13000,
+            "max_new_teachers": 194876,
+            "sources": [
+              "UBEC_DIGEST_2022",
+              "EV_HOPE_EDU",
+              "EV_UBEC_SHORTAGE"
+            ]
           }
         }
       },
@@ -299,5 +325,6 @@
   ],
   "model": "claude-sonnet-5-5",
   "level": "state",
-  "recorded_at": "2026-11-28T15:20:02+00:00"
+  "recorded_at": "2026-11-28T15:20:02+00:00",
+  "outputs_refreshed": "2026-11-29: explain_assumptions output refreshed after the repair parameter and preset were added (additive; answer text unchanged and re-checked by numcheck)"
 }

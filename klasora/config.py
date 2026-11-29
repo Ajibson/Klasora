@@ -70,7 +70,10 @@ _PARAMS = [
           "ASSUMPTION", low=0.1, high=0.5),
     Param("equity_weight", "Equity weight toward low-access areas (λ)", 0.0, "weight",
           "ASSUMPTION", low=0.0, high=2.0, note="Policy choice, not data."),
-    Param("kit_cost", "Cost of one reusable sustainability-learning kit", 0.2, "NGN million", "ASSUMPTION",
+    Param("cost_repair", "Cost to repair one classroom in bad condition", 3.0, "NGN million", "ASSUMPTION",
+          low=1.5, high=5.0, note="No official rehabilitation unit cost found. Team assumption set at about a third "
+          "of the new-build assumption (₦8.3m); test the range. A repair makes the pupils already in that classroom safer; it adds no new seats."),
+    Param("kit_cost","Cost of one reusable sustainability-learning kit", 0.2, "NGN million", "ASSUMPTION",
           low=0.12, high=0.35, note="A class set of reusable climate/resource-use readers for one class plus a "
                                     "teacher guide. No official price; team assumption."),
     Param("kit_learners", "Learners served by one kit (one class)", 40, "learners", "ASSUMPTION", low=35, high=50,
@@ -114,6 +117,8 @@ class Preset:
     description: str
     commit_classrooms: bool = False
     source_ids: tuple[str, ...] = field(default_factory=tuple)
+    repair_budget_ngn_million: float = 0.0
+    budget_ngn_million: float | None = None
 
 
 PRESETS = {
@@ -132,4 +137,11 @@ PRESETS = {
         13_000, 194_876,
         "13,000 classrooms with new-teacher cap equal to the UBEC primary teacher shortage.",
         commit_classrooms=True, source_ids=("EV_HOPE_EDU", "EV_UBEC_SHORTAGE")),
+    "repair_before_build": Preset(
+        "repair_before_build", "Repair before build: ₦100B repairs + Hope-Edu staffed",
+        13_000, 194_876,
+        "Reserves ₦100B to repair classrooms in bad condition where the most pupils sit, then plans Hope-Edu's "
+        "13,000 classrooms and the teachers to staff them from the rest.",
+        commit_classrooms=True, source_ids=("UBEC_DIGEST_2022", "EV_HOPE_EDU", "EV_UBEC_SHORTAGE"),
+        repair_budget_ngn_million=100_000.0, budget_ngn_million=600_000.0),
 }

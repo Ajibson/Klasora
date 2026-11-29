@@ -11,6 +11,7 @@ import pandas as pd
 from klasora.config import with_overrides
 from klasora.data import load_units
 from klasora.impact.metrics import compute_metrics
+from klasora.model.condition import with_condition
 from klasora.model.gaps import compute_gaps
 from klasora.optimiser import baselines
 from klasora.optimiser.evaluate import evaluate_allocation
@@ -28,13 +29,17 @@ class ScenarioInput:
     overrides: dict = field(default_factory=dict)
     state: str | None = None  # optional scope: only units in this state (e.g. one state's LGAs)
     states: tuple | None = None  # optional scope: only these states (state/JSS level) or their LGAs
+    # "Repair before build": part of the budget reserved for repairing classrooms in bad condition (NGN million)
+    repair_budget_ngn_million: float = 0.0
 
     def as_dict(self) -> dict:
-        """Inputs as a dict; `state` is omitted when unset so IDs of national scenarios stay stable."""
+        """Inputs as a dict; optional fields are omitted when unset so IDs of earlier scenarios stay stable."""
         d = asdict(self)
         for k in ("state", "states"):
             if d.get(k) is None:
                 d.pop(k, None)
+        if not d.get("repair_budget_ngn_million"):
+            d.pop("repair_budget_ngn_million", None)
         return d
 
     def scenario_id(self) -> str:
@@ -93,8 +98,13 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
     params = with_overrides(inp.overrides)
     pv = {k: v.value for k, v in params.items()}
     units = scoped_units(inp) if units is None else units
+    rb = float(inp.repair_budget_ngn_million or 0.0)
+    if rb > 0:
+        units = with_condition(units, inp.level)
     gaps = compute_gaps(units, params)
     notes: list[str] = []
+    if rb > 0 and inp.level == "lga":
+        notes.append("LGA counts of classrooms in bad condition are modelled from each state's published share.")
 
     redeploy = inp.redeploy
     if redeploy and inp.level in ("state", "jss"):
@@ -108,10 +118,15 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
         max_new_teachers=inp.max_new_teachers, redeploy=redeploy, tau_t=pv["target_ltr"],
         tau_c=pv["target_lcr"], mu=pv["quality_weight"], horizon=pv["horizon_years"],
         cost_c=pv["cost_classroom"], cost_t_year=pv["cost_teacher_year"], cost_r=pv["cost_redeploy"],
-        max_redeploy_share=pv["max_redeploy_share"], commit_classrooms=inp.commit_classrooms)
+        max_redeploy_share=pv["max_redeploy_share"], commit_classrooms=inp.commit_classrooms,
+        repair_budget=rb, cost_repair=pv["cost_repair"],
+        repairable=gaps["classrooms_bad"].to_numpy() if rb > 0 else None,
+        repair_value=((gaps["learners"] / gaps["classrooms"].replace(0, float("nan"))).fillna(0.0)
+                      * gaps["weight"]).to_numpy() if rb > 0 else None)
 
     alloc = evaluate_allocation(gaps, lp.new_teachers, lp.new_classrooms, lp.net_redeployed,
-                                pv["target_ltr"], pv["target_lcr"], pv["quality_weight"])
+                                pv["target_ltr"], pv["target_lcr"], pv["quality_weight"],
+                                repaired_classrooms=lp.repaired_classrooms)
     moved = float(lp.flows["teachers"].sum()) if len(lp.flows) else 0.0
     metrics = compute_metrics(alloc, params, moved)
 

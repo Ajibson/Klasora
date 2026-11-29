@@ -19,7 +19,8 @@ import pandas as pd
 
 
 def evaluate_allocation(gaps: pd.DataFrame, new_teachers: np.ndarray, new_classrooms: np.ndarray,
-                        net_redeployed: np.ndarray, tau_t: float, tau_c: float, mu: float) -> pd.DataFrame:
+                        net_redeployed: np.ndarray, tau_t: float, tau_c: float, mu: float,
+                        repaired_classrooms: np.ndarray | None = None) -> pd.DataFrame:
     df = gaps[["unit_id", "unit_name", "state_name", "zone", "learners", "teachers", "classrooms",
                "oos", "weight", "overcrowding_teacher_gap", "teacher_surplus", "classroom_surplus",
                "is_modelled"]].copy()
@@ -46,6 +47,13 @@ def evaluate_allocation(gaps: pd.DataFrame, new_teachers: np.ndarray, new_classr
     df["idle_seats_used"] = np.minimum(df["places"], tau_c * df["classroom_surplus"])
 
     teachers_after = df["teachers"] + df["new_teachers"] + df["net_redeployed"]
+    # Repairs: pupils in a repaired classroom are moved out of a classroom in bad condition (no new seats)
+    df["repaired_classrooms"] = 0.0 if repaired_classrooms is None else np.asarray(repaired_classrooms, dtype=float)
+    per_room = df["learners"] / df["classrooms"].replace(0, np.nan)
+    df["learners_made_safe"] = (df["repaired_classrooms"] * per_room).fillna(0.0)
+    if "learners_in_bad" in gaps:
+        df["learners_made_safe"] = np.minimum(df["learners_made_safe"], gaps["learners_in_bad"].to_numpy())
+
     df["ltr_before"] = df["learners"] / df["teachers"].replace(0, np.nan)
     df["ltr_after"] = (df["learners"] + df["places"]) / teachers_after.replace(0, np.nan)
     return df

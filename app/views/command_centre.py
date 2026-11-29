@@ -12,10 +12,12 @@ from components.ui import (card, grid, icon, kpi, modelled_chip, num, page_heade
 
 from klasora.config import PARAMS  # noqa: E402
 from klasora.global_lens import benchmark  # noqa: E402
+from klasora.model.condition import with_condition  # noqa: E402
 from klasora.model.gaps import national_summary  # noqa: E402
 
 level = current_level()
-g = gaps(level)
+g = with_condition(gaps(level), level)
+g["bad_share"] = g["classrooms_bad"] / g["classrooms"].where(g["classrooms"] > 0)
 state = gaps("state")
 nat = national_summary(state)
 tau = PARAMS["target_ltr"].value
@@ -70,6 +72,7 @@ METRICS = {
     "OOS rate": ("oos_rate", ".0%", True),
     "Learners/room": ("lcr", ".1f", True),
     "Idle teachers": ("teacher_surplus", ",.0f", False),
+    "Bad classrooms": ("bad_share", ".0%", True),
 }
 if level == "state":
     METRICS.update({
@@ -87,6 +90,10 @@ LAYER_HELP = {
     "Learners/room": "Pupils per classroom in public primary schools. Coral = the most crowded rooms.",
     "Idle teachers": f"Teachers above what the {tau:.0f}:1 norm needs: spare capacity that could be redeployed. "
                      "Teal = the most idle teachers; coral = none to spare.",
+    "Bad classrooms": "Share of public classrooms in bad condition (UBEC 2022"
+                      + (", JSS" if level == "jss" else "") + "). Repairing one costs about a third of building new "
+                      "(assumption), so repair comes before build. Coral = the most classrooms in bad condition."
+                      + (" LGA shares are modelled from each state's published share." if level == "lga" else ""),
     "Reading": "Share of children who can read (MICS foundational learning). Coral = the weakest reading.",
     "Girls/boy": "Girls enrolled per boy (1.00 = parity). Coral = the fewest girls per boy.",
     "Flood risk": "Share of the state's LGAs at high flood risk (NIHSA 2026 outlook). Coral = the most exposed.",

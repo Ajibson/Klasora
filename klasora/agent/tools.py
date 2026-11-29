@@ -114,6 +114,12 @@ TOOL_DEFINITIONS = [
                                     "description": "Extra weight on states with low foundational reading."},
                 "states": {"type": "array", "items": {"type": "string"},
                            "description": "Optional: restrict the allocation to these states (exact names)."},
+                "repair_budget_ngn_million": {
+                    "type": "number", "minimum": 0,
+                    "description": "Optional part of the budget reserved for repairing classrooms in bad condition "
+                                   "(UBEC 2022: 195,183 of 408,194 public primary classrooms). Repairs make pupils "
+                                   "already in those classrooms safer; they add no new places. Reported as "
+                                   "classrooms_repaired, learners_made_safe and replacement_cost_avoided."},
             },
             "required": ["budget_ngn_million"],
         },
@@ -303,23 +309,33 @@ def _named_flows(res, top_n: int) -> list[dict]:
     }) for r in f.itertuples()]
 
 
+REPAIR_METRICS = ("classrooms_repaired", "learners_made_safe", "cost_repair", "replacement_cost_avoided")
+
+
 def _scenario_payload(res, top_n: int) -> dict:
+    repair = bool(res.inputs.repair_budget_ngn_million)
+    metrics = {k: v for k, v in res.metrics.items() if repair or k not in REPAIR_METRICS}
+    assumptions = [p for p in res.assumptions_used() if repair or p["key"] != "cost_repair"]
     a = res.allocation.copy()
     a["impact"] = a["places"] + a["learners_to_target"]
     top = a[(a["new_teachers"] > 0) | (a["new_classrooms"] > 0) | (a["net_redeployed"] != 0)]
+    repairs = (_records(a[a["repaired_classrooms"] > 0].nlargest(top_n, "repaired_classrooms"),
+                        ["unit_id", "unit_name", "state_name", "repaired_classrooms", "learners_made_safe", "is_modelled"])
+               if repair else None)
     top = top.sort_values("impact", ascending=False).head(top_n)
     return {
         "scenario_id": res.scenario_id,
         "inputs": _clean(res.inputs.as_dict()),
-        "metrics": _clean(res.metrics),
+        "metrics": _clean(metrics),
         "top_allocations": _records(top, ["unit_id", "unit_name", "state_name", "new_teachers", "new_classrooms",
                                           "net_redeployed", "places", "learners_to_target", "ltr_before",
                                           "ltr_after", "is_modelled"]),
         "units_receiving_resources": res.metrics["units_receiving_resources"],
         "redeployment_flows": _named_flows(res, top_n),
+        **({"top_repairs": repairs} if repair else {}),
         "notes": res.notes,
         "assumptions_used": [{"key": p["key"], "value": p["value"], "unit": p["unit"], "status": p["status"]}
-                             for p in res.assumptions_used()],
+                             for p in assumptions],
         "solver_status": res.solver_status,
         "how_to_read": (
             "Every place is staffed at the target learner-teacher ratio and has a classroom seat, using new, "
@@ -337,7 +353,7 @@ def run_scenario_tool(ctx: ToolContext, budget_ngn_million: float, preset: str |
                       quality_weight: float | None = None, equity_weight: float | None = None,
                       uptake: float | None = None, horizon_years: float | None = None, top_n: int = 10,
                       states: list[str] | None = None, retention_weight: float | None = None,
-                      learning_weight: float | None = None) -> dict:
+                      learning_weight: float | None = None, repair_budget_ngn_million: float = 0.0) -> dict:
     if preset:
         if preset not in PRESETS:
             raise ToolError(f"Unknown preset '{preset}'.")
@@ -345,6 +361,8 @@ def run_scenario_tool(ctx: ToolContext, budget_ngn_million: float, preset: str |
         max_classrooms = p.max_classrooms if max_classrooms is None else max_classrooms
         max_new_teachers = p.max_new_teachers if max_new_teachers is None else max_new_teachers
         commit_classrooms = p.commit_classrooms if commit_classrooms is None else commit_classrooms
+        if p.repair_budget_ngn_million and not repair_budget_ngn_million:
+            repair_budget_ngn_million = p.repair_budget_ngn_million
         if preset == "retention_target" and retention_weight is None:
             retention_weight = 1.5  # same as the app's "Retention target" priority
     overrides = {k: v for k, v in {"quality_weight": quality_weight, "equity_weight": equity_weight,
@@ -354,7 +372,8 @@ def run_scenario_tool(ctx: ToolContext, budget_ngn_million: float, preset: str |
     inp = ScenarioInput(level=ctx.level, budget_ngn_million=float(budget_ngn_million),
                         max_classrooms=max_classrooms, max_new_teachers=max_new_teachers,
                         redeploy=bool(redeploy), commit_classrooms=bool(commit_classrooms),
-                        overrides=overrides, states=tuple(sorted(states)) if states else None)
+                        overrides=overrides, states=tuple(sorted(states)) if states else None,
+                        repair_budget_ngn_million=float(repair_budget_ngn_million or 0.0))
     try:
         res = run_scenario(inp)
     except ValueError as e:
