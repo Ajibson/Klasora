@@ -149,7 +149,7 @@ st.html(f"""<div class="l-nav" id="top">
 
 # ---- hero: full-bleed photo, centred message and actions ----------------------------------------------------------
 with st.container(key="l_hero"):
-    st.html("""<div class="l-hero2"><h1>Put education resources where children need them most.</h1>
+    st.html("""<div class="l-hero2"><h1>Put Education Resources Where Children Need Them Most.</h1>
 <p>Klasora shows education planners where children are missing from school, where teachers and classrooms are
 stretched or sitting idle, and where to act first, with every number traced to its source.</p></div>""")
     with st.container(horizontal=True, gap="small", key="l_hero_btns"):
