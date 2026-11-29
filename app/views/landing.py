@@ -15,6 +15,7 @@ from components.motion import landing_motion  # noqa: E402
 from components.ui import icon  # noqa: E402
 
 from klasora.config import PROCESSED_DIR  # noqa: E402
+from klasora.countries import COUNTRIES  # noqa: E402
 from klasora.data import DATASETS  # noqa: E402
 from klasora.global_lens import benchmark, global_trends_summary  # noqa: E402
 from klasora.learning import national  # noqa: E402
@@ -66,6 +67,8 @@ def figures(data_version: int) -> dict:  # keyed on the data file's version
 
 
 F = figures(DATASETS["state"].stat().st_mtime_ns)
+# "biggest need first" can add no places at all (it builds where no teacher can staff the rooms): say so in words
+GREEDY = "none" if round(F["a_greedy_gain"]) <= 0 else f"+{F['a_greedy_gain']:,.0f}"
 stress = gaps("state")
 
 
@@ -197,7 +200,7 @@ st.html(f"""<div class="l-section" id="start" style="padding-bottom:0"><h2>Try i
 <p>The stress map and the five most underserved states.</p></div>
 <div class="k-card l-card"><div class="k-eyebrow">Step 2 · Scenario Planner</div><h3>Place 13,000 classrooms</h3>
 <p>The Hope-Edu preset, already loaded. Compare Klasora with "biggest need first".</p>
-<div class="l-metric"><span>Extra places: Klasora vs biggest need first</span><b>+{F['a_gain']:,.0f} vs +{F['a_greedy_gain']:,.0f}</b></div></div>
+<div class="l-metric"><span>Extra places from 13,000 classrooms (vs "biggest need first")</span><b>+{F['a_gain']:,.0f} vs {GREEDY}</b></div></div>
 <div class="k-card l-card"><div class="k-eyebrow">Step 3 · Ask Klasora</div><h3>Ask why</h3>
 <p>Pick a question. The assistant runs the tools and shows its working.</p></div>
 </div></div>""")
@@ -209,31 +212,55 @@ t2.button("2 · Run the Hope-Edu scenario", icon=":material/tune:", type="primar
 t3.button("3 · Ask Klasora", icon=":material/auto_awesome:", width="stretch", on_click=go, args=("ask",),
           key="l_step3")
 
-# ---- Nigeria pressure map (its own section, below the hero) -------------------------------------------------------
+# ---- Pressure map (its own section, below the hero): Nigeria or Tanzania ---------------------------------------------
+def open_country(code: str):
+    st.session_state["country"] = code
+    st.session_state["level"] = COUNTRIES[code]["primary_level"]
+    st.session_state["goto_app"] = True
+
+
+MC = st.session_state.get("l_map_country") or "NG"
+if MC == "NG":
+    mdata, mlevel = stress, "state"
+    mhead, msub = "Where pressure is highest across Nigeria", ("Northern states carry the most crowded classrooms and "
+                                                                "the most children out of school.")
+    msrc = "Education pressure by state: crowded classes, children out of school and gender gaps combined (UBEC 2022, MICS 2021)"
+else:
+    mdata, mlevel = gaps("tz_region"), "tz_region"
+    zshare = (mdata.groupby("zone")["oos"].sum() / mdata["oos"].sum()).sort_values(ascending=False)
+    zn = COUNTRIES["TZ"]["zones"]
+    mhead = "Where pressure is highest across Tanzania"
+    msub = (f"The {zn[zshare.index[0]]} and {zn[zshare.index[1]]} zones hold {zshare.iloc[:2].sum():.0%} of "
+            "primary-age children out of school.")
+    msrc = ("Education pressure by region: crowded classes, children out of school and gender gaps combined "
+            "(BEST 2022, DHS 2022)")
 mh, mb = st.container(key="l_rv_maphead").columns([3, 1], vertical_alignment="bottom")
-mh.html("""<div class="l-section" id="nigeria-map" style="padding-bottom:0"><div class="l-maphead"><div>
-<h2>Where pressure is highest across Nigeria</h2>
-<p>Northern states carry the most crowded classrooms and the most children out of school.</p></div></div></div>""")
-mb.button("Explore interactive map", icon=":material/arrow_forward:", icon_position="right", on_click=open_app,
-          width="stretch", key="l_map_open")
+mh.html(f"""<div class="l-section" id="nigeria-map" style="padding-bottom:0"><div class="l-maphead"><div>
+<h2>{mhead}</h2>
+<p>{msub}</p></div></div></div>""")
+with mb:
+    st.segmented_control("Country", list(COUNTRIES), format_func=lambda k: COUNTRIES[k]["short"], default="NG",
+                         key="l_map_country", label_visibility="collapsed", width="stretch")
+    st.button("Explore interactive map", icon=":material/arrow_forward:", icon_position="right", on_click=open_country,
+              args=(MC,), width="stretch", key="l_map_open")
 with st.container(key="l_mapcard"):
     mcol, fcol = st.columns([2, 1], gap="large", vertical_alignment="center")
     with mcol:
-        st100 = stress["stress_score"] * 100
+        st100 = mdata["stress_score"] * 100
         band = pd.cut(st100, [-1, 25, 50, 75, 101], labels=["Low", "Moderate", "High", "Critical"]).astype(str)
-        st.plotly_chart(choropleth(stress.assign(st100=st100, band=band + " pressure",
-                                                 ltr_s=stress["ltr"].round(1).astype(str) + " : 1",
-                                                 gpi_s=stress["pry_gpi"].round(2).astype(str)),
-                                   "st100", "state", "Stress score (0–100)", fmt=".0f", height=440, zmin=0, zmax=100,
+        st.plotly_chart(choropleth(mdata.assign(st100=st100, band=band + " pressure",
+                                                ltr_s=mdata["ltr"].round(1).astype(str) + " : 1",
+                                                gpi_s=mdata["pry_gpi"].round(2).astype(str)),
+                                   "st100", mlevel, "Stress score (0–100)", fmt=".0f", height=440, zmin=0, zmax=100,
                                    bands=[(12.5, "Low pressure"), (37.5, "Moderate pressure"),
                                           (62.5, "High pressure"), (87.5, "Critical pressure")],
                                    hover_cols={"band": "Pressure", "ltr_s": "Learners per teacher",
                                                "gpi_s": "Girls per boy"}),
-                        width="stretch", config={"displayModeBar": False}, key="l_map")
-        st.html('<p class="l-src" style="text-align:center;margin-top:-8px">Education pressure by state: crowded '
-                'classes, children out of school and gender gaps combined (UBEC 2022, MICS 2021)</p>')
+                        width="stretch", config={"displayModeBar": False}, key=f"l_map_{MC}")
+        st.html(f'<p class="l-src" style="text-align:center;margin-top:-8px">{msrc}</p>')
     with fcol:
-        st.html(f"""<div class="l-fig hot"><div class="k">Most crowded classrooms</div>
+        if MC == "NG":
+            st.html(f"""<div class="l-fig hot"><div class="k">Most crowded classrooms</div>
 <div class="v l-count l-num" style="color:var(--k-gold)">{F['worst_state']} {F['worst_ltr']:.0f}:1</div>
 <div class="s">learners per teacher vs {F['ltr']:.1f}:1 nationally · UBEC 2022</div></div>
 <div class="l-fig"><div class="k">Out-of-school children</div>
@@ -242,6 +269,18 @@ with st.container(key="l_mapcard"):
 <div class="l-fig"><div class="k">Retention: primary to secondary</div>
 <div class="v l-count l-num" style="color:var(--k-teal)">73% → 68%</div>
 <div class="s">completion, primary → junior secondary · proxy · MICS 2021</div></div>""")
+        else:
+            w_ = mdata.loc[mdata["ltr"].idxmax()]
+            L_, T_, C_ = mdata["learners"].sum(), mdata["teachers"].sum(), mdata["classrooms"].sum()
+            st.html(f"""<div class="l-fig hot"><div class="k">Most crowded classrooms</div>
+<div class="v l-count l-num" style="color:var(--k-gold)">{w_['unit_name']} {w_['ltr']:.0f}:1</div>
+<div class="s">learners per teacher vs {L_ / T_:.1f}:1 nationally (standard 45) · BEST 2022</div></div>
+<div class="l-fig"><div class="k">Out-of-school children</div>
+<div class="v l-count l-num" style="color:var(--k-coral)">{mdata['oos'].sum() / 1e6:.2f}M</div>
+<div class="s">primary age (7–13) · DHS 2022 attendance × BEST 2022</div></div>
+<div class="l-fig"><div class="k">Learners per classroom</div>
+<div class="v l-count l-num" style="color:var(--k-teal)">{L_ / C_:.0f}:1</div>
+<div class="s">government primary schools vs the 45:1 standard · BEST 2022</div></div>""")
 
 # ---- problem ----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-section" id="evidence"><h2>Resources are not reaching the children who need them.</h2>
@@ -276,7 +315,7 @@ pressure, and the gender gap, state by state and LGA by LGA.</p>
 <div class="l-metric"><span>{F['gpi_state']}: girls per boy in primary</span><b>{F['gpi']:.2f}</b></div></div>
 <div class="k-card l-card">{icon('tune')}<h3>Plan the response</h3><p>Set a budget and priorities. An optimiser decides where
 teachers and classrooms go, compared with naive plans.</p>
-<div class="l-metric"><span>13,000 classrooms: extra places vs "biggest need first"</span><b>+{F['a_gain']:,.0f} vs +{F['a_greedy_gain']:,.0f}</b></div></div>
+<div class="l-metric"><span>Extra places from 13,000 classrooms (vs "biggest need first")</span><b>+{F['a_gain']:,.0f} vs {GREEDY}</b></div></div>
 <div class="k-card l-card">{icon('auto_awesome')}<h3>Ask in plain English</h3><p>An AI assistant answers by running the
 optimiser and data tools, and shows its working.</p>
 <div class="l-trace">run_scenario(classrooms=13000)<br>→ tool trace attached · numbers checked</div></div>
