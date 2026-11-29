@@ -7,7 +7,7 @@ import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
 from components.common import current_level, gaps  # noqa: E402
 from components.maps import choropleth  # noqa: E402
-from components.ui import (card, grid, icon, kpi, modelled_chip, num, page_header, quality_chip, ratio,  # noqa: E402
+from components.ui import (card, chip, grid, icon, kpi, modelled_chip, num, page_header, quality_chip, ratio,  # noqa: E402
                            source_chip, vintage_chip)
 
 from klasora.config import PARAMS  # noqa: E402
@@ -22,9 +22,16 @@ state = gaps("state")
 nat = national_summary(state)
 tau = PARAMS["target_ltr"].value
 
-chips = [vintage_chip("2022")] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else [])
+chips = [chip("Nigeria · state and LGA data", "gold", "flag"), vintage_chip("2022")] + \
+    ([modelled_chip("LGA view: modelled data")] if level == "lga" else [])
 page_header("Command Centre", chips,
             "Where Nigeria's public primary system is under the most pressure, and where capacity sits idle.")
+_sc1, _sc2 = st.columns([4, 1], vertical_alignment="center")
+_sc1.caption("This page covers Nigeria: the map needs teachers, classrooms and enrolment by state, which UBEC publishes "
+             "for Nigeria. The provided datasets have one row per country (no states, teachers or classrooms), so "
+             "other countries are compared in Global Lens.")
+if _sc2.button("Other countries", icon=":material/public:", width="stretch", key="cc_other"):
+    st.switch_page("views/global_lens.py")
 
 # --- National KPIs (always state-level published data) -------------------------------------------
 grid([

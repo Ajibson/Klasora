@@ -4,12 +4,14 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import json  # noqa: E402
+import math  # noqa: E402
 
 import pandas as pd  # noqa: E402
 import plotly.graph_objects as go  # noqa: E402
 import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
-from components.ui import card, chip, grid, icon, kpi, page_header, quality_chip, source_chip, tokens  # noqa: E402
+from components.ui import (SCALE, SCALE_REVERSED, card, chip, grid, icon, kpi, page_header, quality_chip,  # noqa: E402
+                           source_chip, tokens)
 
 from klasora.config import PROCESSED_DIR  # noqa: E402
 from klasora.global_lens import (INDICATORS, PEER_GROUPS, benchmark, cluster_profiles, clusters,  # noqa: E402
@@ -158,10 +160,73 @@ not in the poorest countries at secondary level, and children in low-income coun
 next gains come from <b>targeting</b> the places where children are still out of school, girls drop out and learning
 is lowest. That is what the rest of Klasora does for Nigeria, the largest country in that group.</p>""", glow=True)
 
+# ---- World map: every country, one indicator (provided datasets) ---------------------------------------------------
+WORLD = {  # key: (label, column, year column, quality column, higher is better, format)
+    "oos_total": ("Out-of-school children and youth", "oos_total", "oos_year", "oos_quality", False, ",.0f"),
+    "oos_female_share": ("Girls' share of out-of-school children", "oos_female_share", "oos_year", "oos_quality",
+                         False, ".0%"),
+    "lays": ("Learning-adjusted years of schooling", "lays", "lays_year", "lays_quality", True, ".1f"),
+    "pri_ner": ("Primary net enrolment (%)", "pri_ner", "pri_year", "pri_quality", True, ".0f"),
+    "pri_gpi": ("Girls ÷ boys, primary net enrolment", "pri_gpi", "pri_year", "pri_quality", True, ".2f"),
+    "sec_ner": ("Secondary net enrolment (%)", "sec_ner", "sec_year", "sec_quality", True, ".0f"),
+    "no_formal_2020": ("No formal education, 2020 (%)", "no_formal_2020", None, "no_formal_quality", False, ".0f"),
+}
+QUAL = {"reported": "Reported", "carried_forward": "Carried forward", "sparse": "Sparse", "missing": "No data in source"}
+st.markdown("#### Every country on the provided datasets")
+wm_l, wm_r = st.columns([3, 1], vertical_alignment="bottom")
+wkey = wm_l.segmented_control("World map indicator", list(WORLD), format_func=lambda k: WORLD[k][0].split(" (")[0],
+                              default="oos_total", key="gl_world") or "oos_total"
+wm_r.caption("Click a country to make it the focus country below.")
+label, col, ycol, qcol, better, wfmt = WORLD[wkey]
+w = lat.dropna(subset=[col]).copy()
+w["yr"] = (w[ycol].map(lambda v: "" if pd.isna(v) else f"{int(v)}") if ycol else "2020")
+w["q"] = w[qcol].map(QUAL).fillna("")
+w["txt"] = w[col].map(lambda v: format(v, wfmt))
+z = w[col].clip(lower=1).map(math.log10) if wkey == "oos_total" else w[col]
+scale = SCALE_REVERSED if better else SCALE  # coral = worse in every layer
+wfig = go.Figure(go.Choropleth(
+    locations=w["code"], z=z, locationmode="ISO-3", colorscale=[[i / (len(scale) - 1), c] for i, c in enumerate(scale)],
+    customdata=w[["entity", "txt", "yr", "q"]].to_numpy(), marker_line_color=tk["bg"], marker_line_width=0.4,
+    hovertemplate="<b>%{customdata[0]}</b><br>" + label + ": %{customdata[1]}<br>%{customdata[2]} · %{customdata[3]}"
+                  "<extra></extra>",
+    colorbar=dict(orientation="h", thickness=8, len=0.5, x=0.5, xanchor="center", y=-0.02, yanchor="top",
+                  outlinewidth=0, tickfont=dict(color=tk["muted"], size=11), title=None,
+                  **(dict(tickvals=[3, 4, 5, 6, 7], ticktext=["1k", "10k", "100k", "1M", "10M"])
+                     if wkey == "oos_total" else dict(tickformat=wfmt)))))
+fc_code = lat.loc[lat["entity"] == st.session_state.get("gl_focus", "Nigeria"), "code"]
+if len(fc_code):  # outline the current focus country
+    wfig.add_trace(go.Choropleth(locations=fc_code, z=[0], locationmode="ISO-3", showscale=False, hoverinfo="skip",
+                                 colorscale=[[0, "rgba(0,0,0,0)"], [1, "rgba(0,0,0,0)"]],
+                                 marker_line_color=tk["gold"], marker_line_width=2.2))
+NODATA = "#5B6480" if tk["bg"].upper() == "#0B1220" else "#CFC9BC"  # visible grey: no data in the provided file
+wfig.update_geos(projection_type="natural earth", showframe=False, showcoastlines=False, showcountries=True,
+                 countrycolor=tk["bg"], showland=True, landcolor=NODATA, bgcolor="rgba(0,0,0,0)",
+                 lataxis_range=[-58, 85])
+wfig.update_layout(**PLOT, height=460, margin=dict(l=0, r=0, t=0, b=40), dragmode=False)
+ev = st.plotly_chart(wfig, width="stretch", config=NOBAR, key="gl_worldmap", on_select="rerun",
+                     selection_mode="points")
+try:
+    pts = ev["selection"]["points"]
+except (TypeError, KeyError):
+    pts = []
+if pts:
+    code = pts[0].get("location")
+    hit = lat.loc[lat["code"] == code, "entity"]
+    if len(hit) and st.session_state.get("gl_world_last") != code:
+        st.session_state["gl_world_last"] = code
+        st.session_state["gl_focus"] = hit.iloc[0]
+        st.rerun()
+missing = len(lat) - len(w)
+st.caption(f"{len(w)} of {len(lat)} countries have a value: each country's latest provided year, which can be old "
+           f"(hover for the year and quality tag). {missing} are grey: no data in the provided file, never filled in."
+           + (" Out-of-school counts use a log colour scale." if wkey == "oos_total" else "")
+           + (" Nigeria is absent from the provided out-of-school file." if wkey.startswith("oos") else ""))
+
 # ==== Part 2 · Focus country ======================================================================================
 st.html(f'<div class="k-eyebrow" style="margin-top:28px">{icon("flag")} Part 2 · Where a country stands</div>')
 f1, f2 = st.columns([1, 2])
-focus = f1.selectbox("Focus country", countries["entity"], index=int((countries["entity"] == "Nigeria").values.argmax()),
+st.session_state.setdefault("gl_focus", "Nigeria")
+focus = f1.selectbox("Focus country", countries["entity"],
                      key="gl_focus")
 group = f2.segmented_control("Peer group", list(PEER_GROUPS), default="Sub-Saharan Africa", key="gl_group") \
     or "Sub-Saharan Africa"
