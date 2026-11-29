@@ -95,10 +95,13 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
     if units is None and sid in _REGISTRY and _VERSIONS.get(sid) == version:
         return _REGISTRY[sid]
 
-    params = with_overrides(inp.overrides)
+    from klasora.countries import country_of, country_params
+    params = with_overrides(inp.overrides, base=country_params(inp.level))
     pv = {k: v.value for k, v in params.items()}
     units = scoped_units(inp) if units is None else units
     rb = float(inp.repair_budget_ngn_million or 0.0)
+    if rb > 0 and country_of(inp.level) != "NG":
+        raise ValueError("Classroom condition by area is only loaded for Nigeria, so repairs can't be planned here.")
     if rb > 0:
         units = with_condition(units, inp.level)
     gaps = compute_gaps(units, params)
@@ -107,7 +110,7 @@ def run_scenario(inp: ScenarioInput, units: pd.DataFrame | None = None) -> Scena
         notes.append("LGA counts of classrooms in bad condition are modelled from each state's published share.")
 
     redeploy = inp.redeploy
-    if redeploy and inp.level in ("state", "jss"):
+    if redeploy and inp.level in ("state", "jss", "tz_region"):
         redeploy = False
         notes.append("Redeployment is only modelled within a state, so it is disabled at state level.")
     if redeploy and gaps["is_modelled"].any():

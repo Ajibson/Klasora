@@ -32,7 +32,7 @@ FLAG_COLUMNS = {
     "is_modelled": "True if any metric on the row is modelled/downscaled rather than published",
 }
 
-ZONES = {"NC", "NE", "NW", "SE", "SS", "SW"}
+ZONES = {"NC", "NE", "NW", "SE", "SS", "SW"}  # Nigeria; other countries' zones come from klasora.countries
 LEVELS = {"state", "lga"}
 
 
@@ -59,8 +59,10 @@ def validate_units(df: pd.DataFrame) -> pd.DataFrame:
         problems.append(f"Duplicate unit_id: {df.loc[df['unit_id'].duplicated(), 'unit_id'].tolist()}")
     if not set(df["level"]).issubset(LEVELS):
         problems.append(f"Bad level values: {set(df['level']) - LEVELS}")
-    if not set(df["zone"]).issubset(ZONES):
-        problems.append(f"Bad zone values: {set(df['zone']) - ZONES}")
+    from klasora.countries import all_zones
+    allowed = ZONES | all_zones()
+    if not set(df["zone"]).issubset(allowed):
+        problems.append(f"Bad zone values: {set(df['zone']) - allowed}")
 
     for c in METRIC_COLUMNS:
         vals = pd.to_numeric(df[c], errors="coerce")

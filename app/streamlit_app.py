@@ -31,9 +31,10 @@ _drop_stale_klasora()
 
 from components import common  # noqa: E402,F401  (sets import paths)
 from components import tutorial  # noqa: E402
-from components.common import LEVEL_LABELS  # noqa: E402
+from components.common import LEVEL_LABELS, current_country  # noqa: E402
 from components.ui import STATIC, chip, inject_css  # noqa: E402
 
+from klasora.countries import COUNTRIES  # noqa: E402
 from klasora.data import available_levels  # noqa: E402
 
 st.set_page_config(page_title="Klasora", page_icon=str(STATIC / "klasora-icon.svg"), layout="wide",
@@ -64,10 +65,27 @@ pages = {
 }
 nav = st.navigation(pages)
 
+COUNTRY_PAGES = {"Home", "Command Centre", "Global Lens", "Scenario Planner", "Data and Method"}  # work for any country
+
+
+def _on_country():
+    st.session_state["country"] = st.session_state["_country_w"]  # persistent copy survives page changes
+    c = COUNTRIES[st.session_state["country"]]
+    st.session_state["level"] = c["primary_level"]
+    st.session_state["gl_focus"] = c["benchmark_entity"]  # Global Lens follows the country
+
+
 with st.sidebar:
-    st.html('<div class="k-brand-tag">UBEC · SUBEB decision support</div>')
-    levels = available_levels()
-    if "lga" in levels:
+    st.session_state.setdefault("country", "NG")
+    st.session_state["_country_w"] = st.session_state["country"]  # widget mirrors the persistent value every run
+    st.radio("Country", list(COUNTRIES), key="_country_w", on_change=_on_country, horizontal=True,
+             format_func=lambda k: COUNTRIES[k]["short"],
+             help="Nigeria: UBEC 2022 + MICS 2021 by state and LGA. Tanzania Mainland: BEST 2022 + DHS 2022 by "
+                  "region. Command Centre and the Scenario Planner work for both.")
+    country = current_country()
+    st.html(f'<div class="k-brand-tag">{COUNTRIES[country]["authority"]} decision support</div>')
+    levels = [lvl for lvl in COUNTRIES[country]["levels"] if lvl in available_levels()]
+    if country == "NG" and "lga" in levels:
         st.radio("Geography", levels, format_func=lambda k: LEVEL_LABELS.get(k, k), key="level",
                  help="State figures are published (UBEC 2022). LGA figures are modelled by downscaling state totals.")
     from components.common import gaps as _gaps
@@ -77,8 +95,9 @@ with st.sidebar:
         st.session_state["goto_drilldown"] = True
         st.session_state["close_sidebar_on_phone"] = True
 
-    st.selectbox("Select state", ["—"] + sorted(_gaps("state")["unit_name"]), key="nav_state", on_change=_open_state,
-                 help="Open a state's drill-down: LGA map, schools and recommended actions.")
+    if country == "NG":
+        st.selectbox("Select state", ["—"] + sorted(_gaps("state")["unit_name"]), key="nav_state",
+                     on_change=_open_state, help="Open a state's drill-down: LGA map, schools and recommended actions.")
     st.html(f'<div style="display:flex;flex-direction:column;gap:8px;margin-top:6px">'
             f'{chip("Data vintage: 2022", icon_name="calendar_month")}'
             f'{chip("Public primary schools", icon_name="school")}</div>')
@@ -88,4 +107,8 @@ with st.sidebar:
 if st.session_state.pop("goto_drilldown", False) and st.session_state.get("nav_state", "—") != "—":
     st.switch_page("views/state_drilldown.py")
 tutorial.render(nav.title)
+if current_country() != "NG" and nav.title not in COUNTRY_PAGES:
+    st.info(f"**This page uses Nigeria's data.** It relies on indicators (MICS learning, completion, classroom "
+            f"condition, flood risk) not yet loaded for {COUNTRIES[current_country()]['short']}. Command Centre and "
+            "the Scenario Planner work for both countries.", icon=":material/flag:")
 nav.run()

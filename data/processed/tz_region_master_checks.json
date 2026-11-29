@@ -1,0 +1,13 @@
+{
+  "regions": 26,
+  "learners": 10872508,
+  "teachers": 173276,
+  "classrooms": 141749,
+  "primary_age_pop": 10522172,
+  "oos_total_derived": 2139667,
+  "national_learners_per_teacher": 62.75,
+  "national_learners_per_classroom": 76.7,
+  "teacher_shortage_net_at_45": 68335,
+  "best_admin_ner_2022_pct": 94.4,
+  "note": "OOS uses DHS attendance; BEST's admin NER implies fewer."
+}

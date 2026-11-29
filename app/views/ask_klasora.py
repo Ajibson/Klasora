@@ -8,7 +8,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
 from components.agent_mode import MAX_LIVE_CALLS, export_key_to_env, resolve_mode  # noqa: E402
-from components.common import current_level  # noqa: E402
+from components.common import nigeria_level  # noqa: E402
 from components.maps import choropleth  # noqa: E402
 from components.ui import chip, compact, grid, icon, kpi, modelled_chip, num, page_header, ratio, verified_chip  # noqa: E402
 
@@ -17,7 +17,7 @@ from klasora.agent.replay import load_cache, match_question, replay  # noqa: E40
 from klasora.agent.tools import ToolContext  # noqa: E402
 from klasora.optimiser.scenarios import get_scenario  # noqa: E402
 
-level = current_level()
+level = nigeria_level()  # the agent's tools are built on Nigeria's data
 mode = resolve_mode()
 mode_chip = (chip(f"Live AI · {st.session_state.get('live_calls', 0)}/{MAX_LIVE_CALLS} questions", "ok", "bolt")
              if mode == "live" else chip("Offline demo: recorded answers, live tool outputs", "syn", "play_circle"))

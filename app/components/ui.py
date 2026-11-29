@@ -225,12 +225,18 @@ def compact(x: float | None) -> str:
     return f"{x:,.0f}"
 
 
-def naira_m(x_million: float | None) -> str:
-    """Costs in the model are NGN million."""
+def money_m(x_million: float | None, sym: str = "₦") -> str:
+    """Model costs are in millions of the country's currency (NGN for Nigeria, TZS for Tanzania)."""
     if x_million is None or x_million != x_million:
         return "–"
+    sp = " " if len(sym) > 1 else ""
     if abs(x_million) >= 1_000:
-        return f"₦{x_million / 1_000:,.1f}B"
+        return f"{sym}{sp}{x_million / 1_000:,.1f}B"
     if abs(x_million) >= 1:
-        return f"₦{x_million:,.1f}M"
-    return f"₦{x_million * 1_000:,.0f}k"
+        return f"{sym}{sp}{x_million:,.1f}M"
+    return f"{sym}{sp}{x_million * 1_000:,.0f}k"
+
+
+def naira_m(x_million: float | None) -> str:
+    """Costs in the model are NGN million."""
+    return money_m(x_million, "₦")

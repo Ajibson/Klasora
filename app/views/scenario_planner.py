@@ -10,14 +10,24 @@ from components import common  # noqa: E402,F401
 from components.common import current_level, gaps  # noqa: E402
 from components.maps import choropleth  # noqa: E402
 from components.ui import (assumption_chip, card, chip, compact, grid, icon, kpi, modelled_chip,  # noqa: E402
-                           naira_m, num, page_header, quality_chip, ratio, verified_chip)
+                           money_m, num, page_header, quality_chip, ratio, verified_chip)
 
-from klasora.config import PARAMS, PRESETS  # noqa: E402
+from klasora.config import PRESETS  # noqa: E402
+from klasora.countries import country, country_params  # noqa: E402
 from klasora.global_lens import enrolment_gap_children  # noqa: E402
 from klasora.model.condition import same_money  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
 
 level = current_level()
+C = country(level)
+NG = C["code"] == "NG"
+PARAMS = country_params(level)  # this country's norms and unit costs (millions of its currency)
+CUR = C["currency"]
+TAU = PARAMS["target_ltr"].value
+
+
+def money(x):
+    return money_m(x, CUR)
 PRIORITIES = {
     "Reach most out-of-school children": {"quality_weight": 0.0, "equity_weight": 0.0},
     "Balanced: access + class size": {"quality_weight": 0.5, "equity_weight": 0.0},
@@ -25,12 +35,16 @@ PRIORITIES = {
     "Learning poverty first": {"quality_weight": 0.5, "equity_weight": 0.0, "learning_weight": 1.0},
     "Retention target (primary → JSS)": {"quality_weight": 0.5, "equity_weight": 0.0, "retention_weight": 1.5},
 }
+if not NG:  # learning and retention inputs are only loaded for Nigeria
+    PRIORITIES = {k: v for k, v in PRIORITIES.items() if set(v) <= {"quality_weight", "equity_weight"}}
+if st.session_state.get("sp_priority") not in PRIORITIES:
+    st.session_state["sp_priority"] = "Balanced: access + class size"
 
-chips = [assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else []) + \
+chips = [chip(C["short"], "gold", "flag"), assumption_chip()] + ([modelled_chip("LGA view: modelled data")] if level == "lga" else []) + \
     ([chip("Junior secondary", "gold", "stairs")] if level == "jss" else [])
 page_header("Scenario Planner", chips,
             "Set the budget and limits. Klasora's optimiser decides where new teachers and classrooms go, and where "
-            "surplus teachers can move, to reach the most children per naira.")
+            "surplus teachers can move, to reach the most children per " + ("naira." if NG else "shilling."))
 
 # --- Preset handling ---------------------------------------------------------------------------------------------
 DEFAULTS = dict(sp_budget=500.0, sp_teachers=50_000, sp_classrooms=13_000, sp_commit=False, sp_redeploy=False,
@@ -66,26 +80,28 @@ controls, main = st.columns([1, 2.2], gap="large")
 with controls:
     with st.container(border=True):
         st.markdown("#### Scenario controls")
-        if st.button("Hope-Edu: 13,000 classrooms", width="stretch", icon=":material/apartment:"):
+        if NG and st.button("Hope-Edu: 13,000 classrooms", width="stretch", icon=":material/apartment:"):
             apply_preset("hope_edu_classrooms_only")
             st.rerun()
-        st.button("Retention target: JSS seats", width="stretch", icon=":material/stairs:",
+        if NG:
+            st.button("Retention target: JSS seats", width="stretch", icon=":material/stairs:",
                   on_click=to_retention_target, help="Switches to junior secondary data and weights seats toward "
                                                       "states where children are lost after primary.")
-        if st.button("Hope-Edu + teachers to staff them", width="stretch", icon=":material/group_add:"):
+        if NG and st.button("Hope-Edu + teachers to staff them", width="stretch", icon=":material/group_add:"):
             apply_preset("hope_edu_staffed")
             st.rerun()
-        if st.button("Repair before build", width="stretch", icon=":material/construction:",
+        if NG and st.button("Repair before build", width="stretch", icon=":material/construction:",
                      help="Reserve ₦100B to repair classrooms in bad condition, then plan Hope-Edu staffed."):
             apply_preset("repair_before_build")
             st.rerun()
-        st.slider("Budget ceiling", 10.0, 1_500.0, step=10.0, key="sp_budget", format="₦%.0fB")
+        st.slider("Budget ceiling", 10.0, 1_500.0, step=10.0, key="sp_budget", format=f"{CUR}%.0fB")
         st.slider("Max new teachers", 0, 200_000, step=1_000, key="sp_teachers", format="%d")
         st.slider("Max new classrooms", 0, 30_000, step=500, key="sp_classrooms", format="%d")
         st.toggle("Build all of these classrooms (fixed commitment)", key="sp_commit")
-        st.toggle("Redeploy surplus teachers within states", key="sp_redeploy", disabled=level != "lga",
+        st.toggle(f"Redeploy surplus teachers within {C['units']}", key="sp_redeploy", disabled=level != "lga",
                   help="Teachers are employed by states, so moves stay within a state. Needs the LGA view.")
-        st.slider("Of which: repair classrooms in bad condition", 0.0, 600.0, step=10.0, key="sp_repair",
+        if NG:
+            st.slider("Of which: repair classrooms in bad condition", 0.0, 600.0, step=10.0, key="sp_repair",
                   format="₦%.0fB", help="Reserved for repairs (UBEC 2022: 48% of public primary classrooms are in bad "
                                          "condition). Repairs make pupils already in those rooms safer; they add no "
                                          "new places. The rest of the budget goes to teachers and new classrooms.")
@@ -93,10 +109,13 @@ with controls:
         priority = st.radio("Optimiser priority", list(PRIORITIES), key="sp_priority")
         with st.expander("Assumptions (editable)"):
             uptake = st.slider("Enrolment uptake per place", 0.3, 1.0, PARAMS["uptake"].value, 0.05)
-            cost_c = st.number_input("Cost per classroom (₦ million)", 0.5, 50.0, PARAMS["cost_classroom"].value)
-            cost_t = st.number_input("Annual cost per teacher (₦ million)", 0.3, 10.0, PARAMS["cost_teacher_year"].value)
+            cost_c = st.number_input(f"Cost per classroom ({CUR} million)", 0.5, 100.0, PARAMS["cost_classroom"].value,
+                                     key=f"sp_cc_{C['code']}")
+            cost_t = st.number_input(f"Annual cost per teacher ({CUR} million)", 0.3, 30.0,
+                                     PARAMS["cost_teacher_year"].value, key=f"sp_ct_{C['code']}")
             horizon = st.slider("Years of salary counted", 1, 5, int(PARAMS["horizon_years"].value))
-            cost_r = st.number_input("Cost to repair a classroom (₦ million)", 0.5, 20.0, PARAMS["cost_repair"].value)
+            cost_r = st.number_input(f"Cost to repair a classroom ({CUR} million)", 0.5, 40.0, PARAMS["cost_repair"].value,
+                                     key=f"sp_cr_{C['code']}")
             st.caption("Defaults are labelled assumptions; no official unit cost was obtainable. See Impact & Method.")
 
 overrides = {**PRIORITIES[priority], "uptake": uptake, "cost_classroom": cost_c, "cost_teacher_year": cost_t,
@@ -107,8 +126,9 @@ inp = ScenarioInput(level=level, budget_ngn_million=st.session_state.sp_budget *
                     max_new_teachers=int(st.session_state.sp_teachers),
                     commit_classrooms=bool(st.session_state.sp_commit),
                     redeploy=bool(st.session_state.sp_redeploy) and level == "lga", overrides=overrides,
-                    repair_budget_ngn_million=min(st.session_state.sp_repair, st.session_state.sp_budget) * 1_000)
-if st.session_state.sp_repair > st.session_state.sp_budget:
+                    repair_budget_ngn_million=(min(st.session_state.sp_repair, st.session_state.sp_budget) * 1_000
+                                               if NG else 0.0))
+if NG and st.session_state.sp_repair > st.session_state.sp_budget:
     controls.warning("The repair budget is larger than the total budget; it has been capped at the total.")
 try:
     res = run_scenario(inp)
@@ -158,15 +178,15 @@ with main:
             note=f"Expected enrolment {compact(ee['low'])}–{compact(ee['high'])} (uptake {PARAMS['uptake'].low}–"
                  f"{PARAMS['uptake'].high})"),
         kpi("Learners per teacher", f"{m['ltr_before']:.1f} → {m['ltr_after']:.1f}", "groups", small=True,
-            note=f"{num(m['learners_to_target'])} existing learners brought to 35:1"),
-        kpi("Cost per place above floor", naira_m((m["cost_total"] - m["cost_repair"]) / (m["places_created"] - floor))
+            note=f"{num(m['learners_to_target'])} existing learners brought to {TAU:.0f}:1"),
+        kpi("Cost per place above floor", money((m["cost_total"] - m["cost_repair"]) / (m["places_created"] - floor))
             if m["places_created"] > floor else "–", "payments", small=True,
-            note=f"Total {naira_m(m['cost_total'])} · {num(m['new_teachers'])} teachers · "
+            note=f"Total {money(m['cost_total'])} · {num(m['new_teachers'])} teachers · "
                  f"{num(m['new_classrooms'])} classrooms"),
         kpi("Idle capacity put to use", num(m["teachers_redeployed"]) if level == "lga" else num(m["idle_seats_used"]),
             "recycling", small=True,
             note=("teachers redeployed" if level == "lga" else "idle classroom seats used")
-                 + f" · waste avoided {naira_m(m['waste_avoided'])}"),
+                 + f" · waste avoided {money(m['waste_avoided'])}"),
     ], cols=2)
 
     if m["classrooms_repaired"] > 0:
@@ -174,14 +194,14 @@ with main:
         st.markdown("#### Repair before build " + chip("Assumed unit costs", "syn", "tune"), unsafe_allow_html=True)
         grid([
             kpi("Classrooms repaired", num(m["classrooms_repaired"]), "construction", small=True,
-                note=f"{naira_m(m['cost_repair'])} at {naira_m(cost_r)} each"),
+                note=f"{money(m['cost_repair'])} at {money(cost_r)} each"),
             kpi("Pupils moved into safe classrooms", compact(m["learners_made_safe"]), "health_and_safety",
                 small=True, glow=True, note="pupils already enrolled; no new places"),
-            kpi("Replacement cost avoided", naira_m(m["replacement_cost_avoided"]), "savings", small=True,
-                note=f"vs rebuilding at {naira_m(cost_c)} once they fail"),
+            kpi("Replacement cost avoided", money(m["replacement_cost_avoided"]), "savings", small=True,
+                note=f"vs rebuilding at {money(cost_c)} once they fail"),
         ], cols=3)
         st.html(f"""<div class="k-card"><div class="k-eyebrow">{icon('balance')} Same money, two choices</div>
-<p style="margin:8px 0 0 0">{naira_m(m['cost_repair'])} repairs <b class="k-mono">{num(m['classrooms_repaired'])}</b>
+<p style="margin:8px 0 0 0">{money(m['cost_repair'])} repairs <b class="k-mono">{num(m['classrooms_repaired'])}</b>
 classrooms in bad condition. Sent first to the most crowded rooms, that moves about
 <b class="k-mono">{compact(m['learners_made_safe'])}</b> pupils who are already in school into safe rooms (at the
 national average of {sm['pupils_per_bad_room']:.0f} pupils per room it would be {compact(sm['pupils_made_safer'])}).
@@ -194,14 +214,20 @@ Unit costs are assumptions (no official figures).{' LGA condition counts are mod
 </div>""")
 
     if level != "jss":  # the provided benchmark is primary net enrolment
-        eg = enrolment_gap_children(gaps("state")["primary_age_pop"].sum())
+        eg = enrolment_gap_children(gaps(C["primary_level"])["primary_age_pop"].sum(), country=C["benchmark_entity"])
+    if level != "jss" and eg["children"] <= 0:
+        st.html(f"""<div class="k-card" style="margin-top:12px"><div class="k-eyebrow">{icon('public')} Global
+benchmark · provided track data</div><p style="color:var(--k-muted);margin:8px 0 0 0">{C['short']}'s primary net
+enrolment ({eg['value']:.0f}% in {eg['year']}) is at or above the Sub-Saharan median ({eg['peer_median']:.0f}%).</p>
+</div>""")
+    elif level != "jss":
         st.html(f"""<div class="k-card" style="margin-top:12px"><div class="k-eyebrow">{icon('public')} Global
 benchmark · provided track data</div><p style="color:var(--k-muted);margin:8px 0 6px 0">Reaching the Sub-Saharan median
-for primary net enrolment ({eg['peer_median']:.0f}%, against Nigeria's {eg['value']:.0f}% in {eg['year']}) would mean
+for primary net enrolment ({eg['peer_median']:.0f}%, against {C['short']}'s {eg['value']:.0f}% in {eg['year']}) would mean
 about <b class="k-mono" style="color:var(--k-ink)">{compact(eg['children'])}</b> more children in school. This
 scenario's <b class="k-mono" style="color:var(--k-ink)">{num(m['places_created'])}</b> places would cover
 <b class="k-mono" style="color:var(--k-gold)">{m['places_created'] / eg['children']:.0%}</b> of that gap.</p>
-<p class="k-note" style="margin:0">Illustrative: applies Nigeria's {eg['year']} enrolment gap (provided dataset
+<p class="k-note" style="margin:0">Illustrative: applies {C['short']}'s {eg['year']} enrolment gap (provided dataset
 gender_edu_gap) to the 2022 primary-age population. {quality_chip(eg['quality'], eg['year'])}</p></div>""")
 
     if st.button("Save to compare", icon=":material/bookmark_add:"):
@@ -224,10 +250,10 @@ for i in range(3):
             base = saved[0]
             delta = "" if i == 0 else f' <span class="k-delta-up">({sv["places"] - base["places"]:+,.0f})</span>'
             card(f"""<div class="k-eyebrow">{sv['name']} · {sv['level']}</div>
-<div class="k-mono" style="font-size:15px;color:var(--k-muted);margin:4px 0 10px 0">{naira_m(sv['budget'])} ·
+<div class="k-mono" style="font-size:15px;color:var(--k-muted);margin:4px 0 10px 0">{money(sv['budget'])} ·
 {num(sv['teachers'])} teachers · {num(sv['classrooms'])} classrooms</div>
 <div style="display:flex;justify-content:space-between"><span>Places</span><span class="k-mono">{num(sv['places'])}{delta}</span></div>
-<div style="display:flex;justify-content:space-between"><span>Learners to 35:1</span><span class="k-mono">{num(sv['lt'])}</span></div>
+<div style="display:flex;justify-content:space-between"><span>Learners to target</span><span class="k-mono">{num(sv['lt'])}</span></div>
 <div style="display:flex;justify-content:space-between"><span>New ratio</span><span class="k-mono">{ratio(sv['ltr'])}</span></div>""")
             if st.button("Remove", key=f"rm_{sv['id']}", icon=":material/close:"):
                 st.session_state["saved_scenarios"] = [x for x in saved if x["id"] != sv["id"]]
@@ -240,16 +266,16 @@ for i in range(3):
 with st.expander("Klasora vs naive allocation (same new teachers and classrooms)"):
     st.dataframe(cmp.reset_index()[["strategy", "places_created", "learners_to_target", "ltr_after"]]
                  .rename(columns={"strategy": "Strategy", "places_created": "Places", "learners_to_target":
-                                  "Learners to 35:1", "ltr_after": "Learners/teacher after"}),
+                                  "Learners to target", "ltr_after": "Learners/teacher after"}),
                  hide_index=True, width="stretch",
                  column_config={"Places": st.column_config.NumberColumn(format="%,.0f"),
-                                "Learners to 35:1": st.column_config.NumberColumn(format="%,.0f"),
+                                "Learners to target": st.column_config.NumberColumn(format="%,.0f"),
                                 "Learners/teacher after": st.column_config.NumberColumn(format="%.1f")})
 with st.expander(f"Full allocation ({len(recv)} of {len(a)} units receive resources)"):
     cols_map = {"unit_name": "Unit", "state_name": "State", "new_teachers": "New teachers",
                 "new_classrooms": "New classrooms", "repaired_classrooms": "Repaired", "net_redeployed":
                 "Redeployed (net)", "places": "Places",
-                "learners_to_target": "Learners to 35:1", "ltr_before": "Ratio before", "ltr_after": "Ratio after"}
+                "learners_to_target": "Learners to target", "ltr_before": "Ratio before", "ltr_after": "Ratio after"}
     if level != "lga":
         cols_map.pop("net_redeployed")
     if m["classrooms_repaired"] == 0:

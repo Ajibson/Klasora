@@ -263,3 +263,50 @@ The files appear to be Our World in Data compilations of UNESCO UIS / World Bank
   - table: `data/raw/manual/wb_country_classification.csv`. Labels are whitespace-stripped; the API pads some, for example "Sub-Saharan Africa ".
 - **Licence:** CC BY 4.0.
 - **Used for:** peer-group membership only: Sub-Saharan Africa, Low income, Lower middle income.
+
+---
+
+## 11. Tanzania Mainland (second country, region level), added Sun 29 Nov 2026
+
+Built by `scripts/extract_tz_best.py` and `scripts/build_tz.py` into `data/processed/tz_region_master.csv` (26 regions,
+same `klasora.schema` contract as Nigeria) and `data/processed/geo/tz_regions.geojson`. Checks:
+`data/processed/tz_region_master_checks.json`.
+
+### TZ_BEST_2022: Basic Education Statistics in Tanzania (BEST) 2022, Regional Data
+- **Publisher:** President's Office, Regional Administration and Local Government (PO-RALG). 438 pp.
+- **URL (original, now redirects to a web app):** https://www.tamisemi.go.tz/storage/app/BEST/REGIONAL%20BEST%202022%20.pdf
+- **URL used (Internet Archive, 2024-11-24):** https://web.archive.org/web/20241124161842/http://www.tamisemi.go.tz/storage/app/BEST/REGIONAL%20BEST%202022%20.pdf
+- **File:** `data/raw/tz_best_2022/REGIONAL_BEST_2022.pdf` (6.2 MB). Licence: government publication, none stated; cite.
+- **Tables (government schools, region sub-totals):** T2.1 primary schools (p.62); T2.5 Standard I-VII enrolment by sex
+  (p.77); T2.30 teachers and PTR (p.157); T2.36 classrooms and PCR (p.180); T2.9 national population aged 7-13
+  (10,522,172) and NER 94.4% (2022).
+- **Transcribed to:** `data/raw/manual/tz_best2022_region_primary_gov.csv` by script (no retyping). **Every column sums
+  exactly to the printed Grand Total**: 17,181 schools; 5,363,454 boys + 5,509,054 girls = 10,872,508 pupils; 173,276
+  teachers; 141,749 classrooms. Enrolment is identical across T2.5, T2.30 and T2.36.
+- **Standards (BEST 2022 notes):** pupil-teacher 1:45 (note to T2.30: "PTR was 1:63 compared to the standard 1:45");
+  pupil-classroom 1:45 (note to T2.36).
+- **Status:** VERIFIED.
+
+### TZ_DHS_2022: Tanzania Demographic and Health Survey 2022, net primary attendance rate by region
+- **Source:** DHS Program API, `https://api.dhsprogram.com/rest/dhs/data?countryIds=TZ&surveyIds=TZ2022DHS&indicatorIds=ED_NARP_B_BTH,ED_NARP_W_FEM,ED_NARP_M_MAL&breakdown=subnational`
+- **File:** `data/raw/tz_dhs_2022/dhs_api_nar_primary_region_2022.json` (raw response). Also gives each region's DHS zone
+  (Western, Northern, Central, Southern Highlands, Lake, Eastern, Southern, South West Highlands), used as `zone`.
+- **Used for:** out-of-school rate = 100 − net attendance rate (household survey, as Nigeria uses MICS).
+- **Note:** BEST's administrative NER (94.4%) implies about 0.6M out of school; DHS attendance implies about 2.1M.
+  Surveys measure attendance; administrative enrolment tends to overstate. The app states this beside the figure.
+- **Status:** VERIFIED (API response stored).
+
+### HDX_COD_PS_TZA and GEOBOUNDARIES_TZA
+- **Population:** HDX COD-PS Tanzania 2020 (`tza_admpop_adm1_2020_v2.csv`, CC BY-IGO). Regional share of ages 7-13
+  estimated as 0.6 × (5-9) + 0.8 × (10-14) (uniform within bands), applied to BEST's 2022 national 7-13 total. **Modelled
+  split of a published total.**
+- **Boundaries:** geoBoundaries gbOpen TZA ADM1 (source: Tanzania National Bureau of Statistics, CC BY 4.0), mainland
+  26 regions; simplified and rewound for the map. Region IDs are Klasora's own (`TZ-ARUSHA` etc.), not ISO codes.
+
+### Tanzania unit costs (ASSUMPTIONS, TSh)
+- Classroom TSh 25m (range 20-30m): district budget statements under the BOOST programme (press reports, 2022/23:
+  Tanganyika DC, Tanga City) cite about TSh 20-25m per classroom. No national unit cost found.
+- Teacher TSh 6.5m per year (range 5-9m): an unofficial 2022 scale gives TGTS B1 TSh 419,000 and C1 TSh 530,000 basic
+  per month; plus employer costs. No official scale obtained.
+- Not loaded for Tanzania (so those pages stay Nigeria-only): learning outcomes, completion/retention, classroom
+  condition, flood risk, LGA/council layer (BEST also publishes council tables; a later step).

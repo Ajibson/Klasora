@@ -99,14 +99,15 @@ def param(key: str) -> float:
     return PARAMS[key].value
 
 
-def with_overrides(overrides: dict[str, float] | None) -> dict[str, Param]:
-    """Return a copy of PARAMS with user overrides applied (overridden values become ASSUMPTION)."""
-    out = dict(PARAMS)
+def with_overrides(overrides: dict[str, float] | None, base: dict[str, Param] | None = None) -> dict[str, Param]:
+    """Return a copy of PARAMS (or a country's `base` params) with user overrides applied (overridden values become
+    ASSUMPTION)."""
+    out = dict(base or PARAMS)
     for k, v in (overrides or {}).items():
         if k not in out:
             raise KeyError(f"Unknown parameter: {k}")
         out[k] = replace(out[k], value=float(v), status="ASSUMPTION",
-                         note=f"User override (default {PARAMS[k].value}).")
+                         note=f"User override (default {out[k].value}).")
     return out
 
 

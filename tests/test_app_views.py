@@ -96,3 +96,16 @@ def test_drilldown_data_note_only_when_flagged(state_name, flagged):
     assert not at.exception, [e.value for e in at.exception]
     notes = [w.value for w in at.warning if w.value.startswith("Data note")]
     assert bool(notes) == flagged and not any("nan" in n for n in notes)
+
+
+@pytest.mark.parametrize("view", VIEWS)
+def test_view_renders_with_tanzania_selected(view):
+    """Command Centre and the Scenario Planner switch to Tanzania; every other page must still render (Nigeria data)."""
+    at = _run(view, "tz_region", country="TZ")
+    assert not at.exception, [e.value for e in at.exception]
+
+
+def test_command_centre_shows_tanzania():
+    at = _run("command_centre.py", "tz_region", country="TZ")
+    text = " ".join(m.value for m in at.markdown) + " ".join(h.value for h in at.subheader)
+    assert "Tanzania" in text and "Nigeria" not in " ".join(h.value for h in at.subheader)

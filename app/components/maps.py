@@ -14,7 +14,8 @@ from klasora.config import PROCESSED_DIR
 
 GEO = {"state": (PROCESSED_DIR / "geo" / "states.geojson", "properties.shapeISO"),
        "lga": (PROCESSED_DIR / "geo" / "lgas.geojson", "properties.adm2_pcode"),
-       "jss": (PROCESSED_DIR / "geo" / "states.geojson", "properties.shapeISO")}
+       "jss": (PROCESSED_DIR / "geo" / "states.geojson", "properties.shapeISO"),
+       "tz_region": (PROCESSED_DIR / "geo" / "tz_regions.geojson", "properties.unit_id")}
 SCHOOLS = PROCESSED_DIR / "geo" / "public_primary_schools.csv"
 
 

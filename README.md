@@ -140,6 +140,23 @@ All four feed the Global Lens and notebook 07. They also appear outside the Glob
 - **NIHSA 2026 Annual Flood Outlook:** optional sustainability layer.
 - **World Bank WDI:** regional context.
 
+### Second country: Tanzania Mainland (region level)
+
+Switch **Country** in the sidebar. Command Centre and the Scenario Planner then run on Tanzania's 26 mainland regions
+with Tanzania's own standards (45 pupils per teacher and per classroom) and costs in shillings:
+
+- **BEST 2022 Regional Data** (PO-RALG): government primary schools, enrolment by sex, teachers and classrooms by
+  region. Extracted by script; every column sums exactly to the printed Grand Total (10,872,508 pupils, 173,276
+  teachers, 141,749 classrooms).
+- **DHS 2022** net primary attendance by region: out-of-school = (1 − attendance) × population aged 7–13 (≈2.14M).
+  BEST's administrative net enrolment (94.4%) implies fewer; the app says so.
+- **HDX COD-PS** population shares and **geoBoundaries** region outlines.
+- Unit costs in TSh are labelled assumptions (classroom TSh 25m from district BOOST budget statements; teacher
+  TSh 6.5m a year).
+
+Pages that need learning, completion, classroom-condition or flood data stay Nigeria-only and say so. Adding another
+country is a data task: a region table in the same format, boundaries, and an entry in `klasora/countries.py`.
+
 ### Data gaps: documented, never imputed
 
 | Gap | Handling |
