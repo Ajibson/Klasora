@@ -7,6 +7,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401  (sets import paths)
+from components import tutorial  # noqa: E402
 from components.common import LEVEL_LABELS  # noqa: E402
 from components.ui import STATIC, chip, inject_css  # noqa: E402
 
@@ -62,4 +63,5 @@ with st.sidebar:
 
 if st.session_state.pop("goto_drilldown", False) and st.session_state.get("nav_state", "—") != "—":
     st.switch_page("views/state_drilldown.py")
+tutorial.render(nav.title)
 nav.run()

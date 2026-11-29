@@ -60,3 +60,31 @@ def test_ask_replays_a_suggested_question():
     assert not at.exception, [e.value for e in at.exception]
     assert len(at.session_state["chat"]["turns"]) == 1
     assert at.session_state["chat"]["turns"][0].unmatched_numbers == []
+
+
+def test_tutorial_skipped_on_landing():
+    at = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=120).run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert "tour_seen" not in at.session_state
+    assert not any(b.key == "tour_replay" for b in at.button)
+
+
+def test_tutorial_opens_on_first_app_page_and_steps():
+    at = AppTest.from_file(str(APP / "streamlit_app.py"), default_timeout=120).run()
+    at.switch_page("views/command_centre.py").run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.session_state["tour_seen"] is True
+    at.button(key="tour_next").click().run()
+    assert not at.exception, [e.value for e in at.exception]
+    assert at.session_state["tour_step"] == 1
+
+
+def test_every_page_has_a_guide():
+    import sys
+    sys.path.insert(0, str(APP))
+    from components.tutorial import PAGE_GUIDES, TOUR
+    titles = {"Command Centre", "Global Lens", "Retention and Gender", "Scenario Planner",
+              "Sustainability Targeting", "Ask Klasora", "Impact", "Data and Method", "State drill-down"}
+    assert titles <= set(PAGE_GUIDES)
+    for step in TOUR:
+        assert step["page"] is None or (APP / step["page"]).exists()
