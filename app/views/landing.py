@@ -16,10 +16,11 @@ from components.ui import icon  # noqa: E402
 
 from klasora.config import PROCESSED_DIR  # noqa: E402
 from klasora.data import DATASETS  # noqa: E402
-from klasora.global_lens import benchmark  # noqa: E402
+from klasora.global_lens import benchmark, global_trends_summary  # noqa: E402
+from klasora.learning import national  # noqa: E402
 from klasora.model.gaps import national_summary  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
-from klasora.sustainability import rollout  # noqa: E402
+from klasora.sustainability import curriculum_rollout, rollout  # noqa: E402
 
 REPO = "https://github.com/Ajibson/Klasora"
 
@@ -36,6 +37,11 @@ def figures(data_version: int) -> dict:  # keyed on the data file's version
     B = run_scenario(ScenarioInput("state", 500_000, 13_000, 194_876, commit_classrooms=True))
     C = run_scenario(ScenarioInput("lga", 120_000, 13_000, 0, commit_classrooms=True, redeploy=True))
     _, sm = rollout()
+    _, cm = curriculum_rollout()
+    R = run_scenario(ScenarioInput("state", 600_000, 13_000, 194_876, commit_classrooms=True,
+                                   repair_budget_ngn_million=100_000))
+    T = global_trends_summary()
+    tz = gaps("tz_region")
     lays = benchmark("Nigeria", "Lower-middle income", "lays")
     g = s.loc[s["pry_gpi"].idxmin()]
     w = pd.read_csv(PROCESSED_DIR / "global_wdi.csv")
@@ -51,6 +57,11 @@ def figures(data_version: int) -> dict:  # keyed on the data file's version
         "books": sm["targeted"]["textbooks_not_printed"], "gain": sm["targeting_gain"],
         "lays": lays["value"], "lays_peer": lays["peer_median"],
         "gpi_state": g["unit_name"], "gpi": g["pry_gpi"],
+        "classes": cm["targeted"]["classes_equipped"], "repaired": R.metrics["classrooms_repaired"],
+        "made_safe": R.metrics["learners_made_safe"], "reading": national("reading")["total"],
+        "oos_2015": T["oos_change_since_2015"], "ssa_share": T["ssa_share_last"],
+        "tz_regions": len(tz), "tz_ltr": tz["learners"].sum() / tz["teachers"].sum(),
+        "tz_short": tz["learners"].sum() / 45 - tz["teachers"].sum(),
     }
 
 
@@ -273,19 +284,23 @@ optimiser and data tools, and shows its working.</p>
 
 # ---- features ---------------------------------------------------------------------------------------------------
 FEAT = [
-    ("public", "Global Lens", "Where Nigeria stands among peer countries, on the four datasets provided for the track.",
-     "Learning-adjusted years", f"{F['lays']:.1f} vs {F['lays_peer']:.1f} peers"),
-    ("tune", "Allocation Engine", "Where new teachers, classrooms and redeployed teachers do the most good.",
-     "Surplus teachers redeployed (LGA, modelled)", f"{F['redeployed']:,.0f}"),
+    ("public", "Global Lens", "Global trends in access, learning, out-of-school children and gender parity, a world "
+     "map of the track's four datasets, and where any country stands among its peers.",
+     "World out-of-school children since 2015", f"{F['oos_2015']:+.1%}"),
+    ("menu_book", "Learning Quality", "Which children can read and do basic maths, by state, sex, location and wealth, "
+     "and how learning tracks out-of-school rates and crowding.",
+     "Children aged 7–14 who can read", f"{F['reading']:.0f}%"),
+    ("tune", "Allocation Engine", "Where new teachers, classrooms and redeployed teachers do the most good, and which "
+     "classrooms in bad condition to repair before building new ones.",
+     "₦100B of repairs: classrooms made safe", f"{F['repaired']:,.0f}"),
     ("balance", "Retention and Gender", "Where children, especially girls, are lost between primary and secondary.",
      "Completion, primary → JSS", "73% → 68%"),
-    ("recycling", "Sustainability Targeting", "Where reusable textbooks and sustainability lessons have the highest "
-     "impact.", "Textbooks not reprinted (assumptions)", f"{F['books'] / 1e6:.1f}M"),
+    ("recycling", "Sustainability Targeting", "Where a sustainability curriculum (SDG 12.8) and reusable textbooks "
+     "(SDG 12.5) reach the most at-risk learners, and the waste reuse avoids.",
+     "Classes equipped · textbooks not reprinted", f"{F['classes']:,.0f} · {F['books'] / 1e6:.1f}M"),
     ("auto_awesome", "Ask Klasora", "An assistant that answers by running Klasora's tools and flags any number "
      "that no tool produced.",
      "Tool trace", "How I got this"),
-    ("monitoring", "Impact", "Children reached, resources saved, cost per place.",
-     "Learners per teacher (₦500B scenario)", f"{F['b_ltr0']:.1f} → {F['b_ltr1']:.1f}"),
 ]
 st.html('<div class="l-section" id="features"><h2>Built for every step of education planning</h2>'
         '<div class="l-grid l-g3">' + "".join(
@@ -296,7 +311,7 @@ st.html('<div class="l-section" id="features"><h2>Built for every step of educat
 st.html(f"""<div class="l-section" id="methodology"><h2>Every number shows where it came from.<br>Where real data is
 missing, we say so.</h2><div class="l-grid l-g3">
 <div class="k-card l-card">{icon('source_notes')}<h3>Source on every figure</h3><p>Each figure carries its dataset and
-year: UBEC, MICS/UNICEF, the World Bank, NIHSA and the track's own datasets.</p></div>
+year: UBEC, MICS/UNICEF, the World Bank, NIHSA, Tanzania's BEST and DHS, and the track's own datasets.</p></div>
 <div class="k-card l-card">{icon('verified_user')}<h3>Data-quality tags</h3><p>Reported, proxy, modelled, carried forward,
 sparse and "no data in source" tags appear beside the figures they describe. Gaps are never filled in silently.</p></div>
 <div class="k-card l-card">{icon('compare_arrows')}<h3>Scenarios, not predictions</h3><p>Planners test explicit
@@ -324,15 +339,18 @@ if st.session_state.pop("goto_sust", False):
     st.switch_page("views/sustainability_targeting.py")
 
 # ---- scale ------------------------------------------------------------------------------------------------------
-st.html(f"""<div class="l-section" id="scale"><h2>Built for Nigeria. Ready for any school system.</h2>
+st.html(f"""<div class="l-section" id="scale"><h2>Built for Nigeria. Already running in Tanzania.</h2>
 <div class="l-grid l-g3">
+<div class="k-card l-card">{icon('flag')}<h3>A second country, live</h3><p>Switch Country to Tanzania: the same
+Command Centre and optimiser run on its {F['tz_regions']} mainland regions from the government's BEST 2022 statistics,
+at Tanzania's own 45:1 standards and in shillings.</p>
+<div class="l-metric"><span>Teachers short of 1:45 · now {F['tz_ltr']:.0f}:1</span><b>{F['tz_short']:,.0f}</b></div></div>
 <div class="k-card l-card">{icon('dataset')}<h3>Five numbers per area</h3><p>Learners, teachers, classrooms,
 out-of-school children and school-age population. Most countries publish these in a school census (EMIS) and in
-household surveys (MICS, DHS).</p></div>
-<div class="k-card l-card">{icon('zoom_in_map')}<h3>Country to district</h3><p>The same code runs on 37 states and on
-774 LGAs, so a single state board can plan district by district.</p></div>
-<div class="k-card l-card">{icon('public')}<h3>203 countries benchmarked</h3><p>The Global Lens already places any
-country among its peers on the track's four datasets, before it loads its own census.</p></div>
+household surveys (MICS, DHS), so adding a country is a data task, not a rewrite.</p></div>
+<div class="k-card l-card">{icon('public')}<h3>203 countries benchmarked</h3><p>The Global Lens places any country
+among its peers on the track's four datasets, and the same code runs from country down to district (37 states,
+774 LGAs).</p></div>
 </div></div>""")
 
 # ---- final CTA + footer -------------------------------------------------------------------------------------------
