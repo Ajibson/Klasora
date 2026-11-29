@@ -11,6 +11,7 @@ import streamlit as st  # noqa: E402
 from components import common  # noqa: E402,F401
 from components.common import gaps  # noqa: E402
 from components.maps import choropleth  # noqa: E402
+from components.motion import landing_motion  # noqa: E402
 from components.ui import icon  # noqa: E402
 
 from klasora.config import PROCESSED_DIR  # noqa: E402
@@ -64,6 +65,8 @@ def open_app():
 if st.session_state.pop("goto_app", False):
     st.switch_page("views/command_centre.py")
 
+landing_motion()  # entrance, scroll-reveal, count-up and hover motion (respects prefers-reduced-motion)
+
 # ---- page chrome: full-width landing, no app sidebar ----------------------------------------------------------
 st.html("""<style>
 [data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapseButton"],
@@ -112,8 +115,7 @@ section.stMain, [data-testid="stMain"] { overflow-x: hidden; }
 .st-key-l_hero { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
   position: relative; align-items: center; text-align: center; gap: 22px;
   padding: clamp(64px, 9vw, 112px) max(20px, calc(50vw - 470px)) clamp(48px, 6vw, 80px);
-  background: linear-gradient(to bottom, rgba(11,18,32,.38), rgba(11,18,32,.55) 50%, rgba(11,18,32,.88)),
-              url("app/static/hero-classroom.jpg") center / cover no-repeat;
+  /* photo and gradient are layered in components/motion.py so the photo can animate on its own */
   border-bottom: 1px solid var(--k-line); }
 .st-key-l_hero > div { width: 100%; }
 .l-hero2 h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size: clamp(34px, 5vw, 60px); line-height: 1.06;
@@ -145,15 +147,18 @@ section.stMain, [data-testid="stMain"] { overflow-x: hidden; }
 st.html(f"""<div class="l-nav" id="top">
 <a class="l-brand" href="#top">{icon('wb_twilight')}<span>Klasora<small>Where every classroom finds its light.</small></span></a>
 <nav class="l-links" aria-label="Landing navigation"><a href="#start">Start</a><a href="#nigeria-map">Map</a><a href="#planners">For planners</a><a href="#how-it-works">How it works</a><a href="#features">Features</a>
-<a href="#evidence">Evidence</a><a href="#method">Method</a></nav></div>""")
+<a href="#evidence">Evidence</a><a href="#methodology">Method</a></nav></div>""")
 
 # ---- hero: full-bleed photo, centred message and actions ----------------------------------------------------------
 with st.container(key="l_hero"):
-    st.html("""<div class="l-hero2"><h1>Put Education Resources Where Children Need Them Most.</h1>
+    HEADLINE = "Put Education Resources Where Children Need Them Most."
+    words = " ".join(f'<span class="l-w" style="--i:{i}">{w}</span>' for i, w in enumerate(HEADLINE.split()))
+    st.html(f"""<div class="l-hero2"><h1 aria-label="{HEADLINE}">{words}</h1>
 <p>Klasora shows education planners where children are missing from school, where teachers and classrooms are
 stretched or sitting idle, and where to act first, with every number traced to its source.</p></div>""")
     with st.container(horizontal=True, gap="small", key="l_hero_btns"):
-        st.button("Explore Klasora →", type="primary", on_click=open_app, key="l_open_top")
+        st.button("Explore Klasora", type="primary", on_click=open_app, key="l_open_top",
+                  icon=":material/arrow_forward:", icon_position="right")
         st.link_button("See it on GitHub", REPO, icon=":material/code:")
     st.html('<div class="l-hero2"><p class="fine">Built for the 10Alytics Global Hackathon 2026, SDG 12 Education '
             'track. Data sources documented. Modelled and assumed figures clearly labelled. Illustrative photo.</p></div>')
@@ -181,7 +186,7 @@ st.html(f"""<div class="l-section" id="start" style="padding-bottom:0"><h2>Try i
 <div class="k-card l-card"><div class="k-eyebrow">Step 3 · Ask Klasora</div><h3>Ask why</h3>
 <p>Pick a question. The assistant runs the tools and shows its working.</p></div>
 </div></div>""")
-t1, t2, t3 = st.columns(3)
+t1, t2, t3 = st.container(key="l_rv_steps").columns(3)
 t1.button("1 · Open Command Centre", icon=":material/dashboard:", width="stretch", on_click=go, args=("cc",),
           key="l_step1")
 t2.button("2 · Run the Hope-Edu scenario", icon=":material/tune:", type="primary", width="stretch", on_click=go,
@@ -190,11 +195,12 @@ t3.button("3 · Ask Klasora", icon=":material/auto_awesome:", width="stretch", o
           key="l_step3")
 
 # ---- Nigeria pressure map (its own section, below the hero) -------------------------------------------------------
-mh, mb = st.columns([3, 1], vertical_alignment="bottom")
+mh, mb = st.container(key="l_rv_maphead").columns([3, 1], vertical_alignment="bottom")
 mh.html("""<div class="l-section" id="nigeria-map" style="padding-bottom:0"><div class="l-maphead"><div>
 <h2>Where pressure is highest across Nigeria</h2>
 <p>Northern states carry the most crowded classrooms and the most children out of school.</p></div></div></div>""")
-mb.button("Explore interactive map", icon=":material/arrow_forward:", on_click=open_app, width="stretch", key="l_map_open")
+mb.button("Explore interactive map", icon=":material/arrow_forward:", icon_position="right", on_click=open_app,
+          width="stretch", key="l_map_open")
 with st.container(key="l_mapcard"):
     mcol, fcol = st.columns([2, 1], gap="large", vertical_alignment="center")
     with mcol:
@@ -213,22 +219,22 @@ with st.container(key="l_mapcard"):
                 'classes, children out of school and gender gaps combined (UBEC 2022, MICS 2021)</p>')
     with fcol:
         st.html(f"""<div class="l-fig hot"><div class="k">Most crowded classrooms</div>
-<div class="v" style="color:var(--k-gold)">{F['worst_state']} {F['worst_ltr']:.0f}:1</div>
+<div class="v l-count l-num" style="color:var(--k-gold)">{F['worst_state']} {F['worst_ltr']:.0f}:1</div>
 <div class="s">learners per teacher vs {F['ltr']:.1f}:1 nationally · UBEC 2022</div></div>
 <div class="l-fig"><div class="k">Out-of-school children</div>
-<div class="v" style="color:var(--k-coral)">{F['oos'] / 1e6:.2f}M</div>
+<div class="v l-count l-num" style="color:var(--k-coral)">{F['oos'] / 1e6:.2f}M</div>
 <div class="s">primary age · MICS 2021 × UBEC 2022</div></div>
 <div class="l-fig"><div class="k">Retention: primary to secondary</div>
-<div class="v" style="color:var(--k-teal)">73% → 68%</div>
+<div class="v l-count l-num" style="color:var(--k-teal)">73% → 68%</div>
 <div class="s">completion, primary → junior secondary · proxy · MICS 2021</div></div>""")
 
 # ---- problem ----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-section" id="evidence"><h2>Resources are not reaching the children who need them.</h2>
 <div class="l-grid l-g4">
-<div class="k-card l-stat"><div class="v">{F['oos'] / 1e6:.2f}M</div><div class="d">primary-age children out of school in Nigeria</div><div class="l-src">MICS 2021 × UBEC 2022</div></div>
-<div class="k-card l-stat"><div class="v">{F['worst_ltr']:.0f}:1</div><div class="d">learners per teacher in {F['worst_state']}, vs {F['ltr']:.1f}:1 nationally</div><div class="l-src">UBEC 2022 · public primary</div></div>
-<div class="k-card l-stat"><div class="v">{F['shortage']:,.0f}</div><div class="d">public primary teacher shortage at the 1:35 norm</div><div class="l-src">UBEC 2022/23 audit (reproduced exactly)</div></div>
-<div class="k-card l-stat"><div class="v">{F['ssa_lsec']:.0f}%</div><div class="d">complete lower secondary in Sub-Saharan Africa</div><div class="l-src">World Bank WDI, {F['ssa_year']}</div></div>
+<div class="k-card l-stat"><div class="v l-count l-num">{F['oos'] / 1e6:.2f}M</div><div class="d">primary-age children out of school in Nigeria</div><div class="l-src">MICS 2021 × UBEC 2022</div></div>
+<div class="k-card l-stat"><div class="v l-count l-num">{F['worst_ltr']:.0f}:1</div><div class="d">learners per teacher in {F['worst_state']}, vs {F['ltr']:.1f}:1 nationally</div><div class="l-src">UBEC 2022 · public primary</div></div>
+<div class="k-card l-stat"><div class="v l-count l-num">{F['shortage']:,.0f}</div><div class="d">public primary teacher shortage at the 1:35 norm</div><div class="l-src">UBEC 2022/23 audit (reproduced exactly)</div></div>
+<div class="k-card l-stat"><div class="v l-count l-num">{F['ssa_lsec']:.0f}%</div><div class="d">complete lower secondary in Sub-Saharan Africa</div><div class="l-src">World Bank WDI, {F['ssa_year']}</div></div>
 </div><p style="color:var(--k-muted);font-size:17px;margin-top:18px">When teachers, classrooms and books are in the
 wrong places, children drop out and resources go to waste.</p></div>""")
 
@@ -283,7 +289,7 @@ st.html('<div class="l-section" id="features"><h2>Built for every step of educat
             f'<b>{mv}</b></div></div>' for ic, t, d, mk, mv in FEAT) + "</div></div>")
 
 # ---- trust ------------------------------------------------------------------------------------------------------
-st.html(f"""<div class="l-section" id="method"><h2>Every number shows where it came from.<br>Where real data is
+st.html(f"""<div class="l-section" id="methodology"><h2>Every number shows where it came from.<br>Where real data is
 missing, we say so.</h2><div class="l-grid l-g3">
 <div class="k-card l-card">{icon('source_notes')}<h3>Source on every figure</h3><p>Each figure carries its dataset and
 year: UBEC, MICS/UNICEF, the World Bank, NIHSA and the track's own datasets.</p></div>
@@ -300,7 +306,7 @@ target sustainability curricula.</h2><p style="color:var(--k-muted);font-size:17
 classrooms where teachers already have room, redeploys idle teachers within states, and targets reusable textbooks
 where dropout risk and pressure are highest: {F['gain']:.0%} more priority-weighted reach than spreading the same
 budget evenly.</p></div></div>""")
-s1, s2, _ = st.columns([1, 1, 2])
+s1, s2, _ = st.container(key="l_rv_sust").columns([1, 1, 2])
 s1.button("Explore Sustainability Targeting", icon=":material/eco:", width="stretch",
           on_click=lambda: st.session_state.update(goto_sust=True), key="l_sust")
 if st.session_state.pop("goto_sust", False):
@@ -321,8 +327,9 @@ country among its peers on the track's four datasets, before it loads its own ce
 # ---- final CTA + footer -------------------------------------------------------------------------------------------
 st.html('<div class="l-section" style="text-align:center"><h2>See where your next teacher, classroom or textbook '
         'should go.</h2></div>')
-_, c1, c2, _ = st.columns([1, 1, 1, 1])
-c1.button("Explore Klasora →", type="primary", on_click=open_app, width="stretch", key="l_open_bottom")
+_, c1, c2, _ = st.container(key="l_rv_cta").columns([1, 1, 1, 1])
+c1.button("Explore Klasora", type="primary", on_click=open_app, width="stretch", key="l_open_bottom",
+          icon=":material/arrow_forward:", icon_position="right")
 c2.link_button("Read the method", f"{REPO}#method-in-brief", icon=":material/menu_book:", width="stretch")
 st.html(f"""<div class="l-foot"><span><b style="color:var(--k-gold)">Klasora</b> · Team Future Imagined · 10Alytics
 Global Hackathon 2026</span><span><a href="{REPO}/blob/main/data/SOURCES.md" target="_blank">Data sources</a>
