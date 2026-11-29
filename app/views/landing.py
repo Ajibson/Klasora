@@ -66,7 +66,8 @@ if st.session_state.pop("goto_app", False):
 
 # ---- page chrome: full-width landing, no app sidebar ----------------------------------------------------------
 st.html("""<style>
-[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapseButton"] { display: none !important; }
+[data-testid="stSidebar"], [data-testid="stSidebarCollapsedControl"], [data-testid="stSidebarCollapseButton"],
+[data-testid="stExpandSidebarButton"] { display: none !important; }
 .block-container { max-width: 1240px; padding-top: 3.8rem; }
 .l-nav { display:flex; align-items:center; justify-content:space-between; gap:16px; padding: 10px 0 18px 0;
          border-bottom: 1px solid var(--k-line); margin-bottom: 8px; flex-wrap: wrap; }
@@ -106,6 +107,31 @@ st.html("""<style>
 .l-foot { border-top: 1px solid var(--k-line); margin-top: 40px; padding: 22px 0 30px 0; display:flex; justify-content:space-between;
           gap: 16px; flex-wrap: wrap; color: var(--k-faint); font-size: 14px; }
 .l-foot a { color: var(--k-muted); text-decoration:none; margin-left: 18px; }
+/* hero: full-bleed classroom photo under a pre-dawn gradient, centred text (Stitch landing v3) */
+section.stMain, [data-testid="stMain"] { overflow-x: hidden; }
+.st-key-l_hero { width: 100vw !important; max-width: none !important; margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw);
+  position: relative; align-items: center; text-align: center; gap: 22px;
+  padding: clamp(64px, 9vw, 112px) max(20px, calc(50vw - 470px)) clamp(48px, 6vw, 80px);
+  background: linear-gradient(to bottom, rgba(11,18,32,.38), rgba(11,18,32,.55) 50%, rgba(11,18,32,.88)),
+              url("app/static/hero-classroom.jpg") center / cover no-repeat;
+  border-bottom: 1px solid var(--k-line); }
+.st-key-l_hero > div { width: 100%; }
+.l-hero2 h1 { font-family:'Plus Jakarta Sans',sans-serif; font-size: clamp(34px, 5vw, 60px); line-height: 1.06;
+  letter-spacing: -0.02em; margin: 0 auto 18px auto; color: #FAF7F2; max-width: 900px; text-wrap: balance;
+  text-shadow: 0 2px 18px rgba(0,0,0,.35); }
+.l-hero2 p { font-size: clamp(16px, 1.6vw, 19px); color: #D9E2FD; max-width: 680px; margin: 0 auto; text-wrap: pretty; }
+.l-hero2 .fine { font-size: 13px; color: #C7C4D7; margin-top: 4px; }
+.st-key-l_hero_btns { justify-content: center; }
+/* map section */
+.l-maphead { display:flex; align-items:flex-end; justify-content:space-between; gap: 16px; flex-wrap: wrap; }
+.l-maphead p { color: var(--k-muted); font-size: 16px; margin: -8px 0 0 0; }
+.st-key-l_mapcard { border: 1px solid rgba(245,181,68,.4) !important; border-radius: 20px; padding: 20px;
+  background: var(--k-s1); box-shadow: 0 0 24px rgba(245,181,68,.12); }
+.l-fig { background: var(--k-s2); border: 1px solid var(--k-line); border-radius: 14px; padding: 16px 18px; margin-bottom: 14px; }
+.l-fig.hot { border-color: rgba(245,181,68,.5); }
+.l-fig .k { font-size: 13px; color: var(--k-muted); }
+.l-fig .v { font-family:'JetBrains Mono',monospace; font-size: clamp(26px, 2.6vw, 34px); font-weight: 600; line-height: 1.2; }
+.l-fig .s { font-size: 12.5px; color: var(--k-faint); margin-top: 2px; }
 @media (max-width: 900px) {
   .l-hero { grid-template-columns: minmax(0,1fr); gap: 20px; padding-top: 18px; }
   .l-g4 { grid-template-columns: repeat(2, minmax(0,1fr)); }
@@ -118,40 +144,52 @@ st.html("""<style>
 # ---- header -----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-nav" id="top">
 <a class="l-brand" href="#top">{icon('wb_twilight')}<span>Klasora<small>Where every classroom finds its light.</small></span></a>
-<nav class="l-links" aria-label="Landing navigation"><a href="#how-it-works">How it works</a><a href="#features">Features</a>
+<nav class="l-links" aria-label="Landing navigation"><a href="#nigeria-map">Map</a><a href="#how-it-works">How it works</a><a href="#features">Features</a>
 <a href="#evidence">Evidence</a><a href="#method">Method</a></nav></div>""")
 
-# ---- hero -------------------------------------------------------------------------------------------------------
-left, right = st.columns([1.15, 1], gap="large")
-with left:
-    st.html(f"""<div class="l-hero" style="display:block;padding-bottom:0">
-<h1>Put education resources where children need them most.</h1>
-<p class="lede">Klasora shows education planners where children are missing from school, where teachers and
-classrooms are stretched or sitting idle, and where the next naira does the most good, with every number traced to
-its source.</p></div>""")
-    b1, b2, _ = st.columns([1, 1, 0.4])
-    b1.button("Explore Klasora →", type="primary", on_click=open_app, width="stretch", key="l_open_top")
-    b2.link_button("See it on GitHub", REPO, icon=":material/code:", width="stretch")
-    st.html(f"""<div class="l-chips">
-<div class="l-chip"><div class="k">Learners per teacher</div><div class="v">{F['ltr']:.1f}:1</div><div class="k">national, public primary</div></div>
-<div class="l-chip"><div class="k">Out-of-school children</div><div class="v">{F['oos'] / 1e6:.2f}M</div><div class="k">primary age</div></div>
-<div class="l-chip"><div class="k">Completion, primary → JSS</div><div class="v">73→68%</div><div class="k">proxy · MICS 2021</div></div>
-</div><p class="l-fine">Built for the 10Alytics Global Hackathon 2026, SDG 12 Education track. Sources: UBEC 2022,
-MICS 2021, the four track datasets. Modelled and assumed figures are labelled in the app.</p>""")
-with right:
-    st100 = stress["stress_score"] * 100
-    band = pd.cut(st100, [-1, 25, 50, 75, 101], labels=["Low", "Moderate", "High", "Critical"]).astype(str)
-    st.plotly_chart(choropleth(stress.assign(st100=st100, band=band + " pressure",
-                                             ltr_s=stress["ltr"].round(1).astype(str) + " : 1",
-                                             gpi_s=stress["pry_gpi"].round(2).astype(str)),
-                               "st100", "state", "Stress score (0–100)", fmt=".0f", height=430, zmin=0, zmax=100,
-                               bands=[(12.5, "Low pressure"), (37.5, "Moderate pressure"),
-                                      (62.5, "High pressure"), (87.5, "Critical pressure")],
-                               hover_cols={"band": "Pressure", "ltr_s": "Learners per teacher",
-                                           "gpi_s": "Girls per boy"}),
-                    width="stretch", config={"displayModeBar": False}, key="l_map")
-    st.html('<p class="l-src" style="text-align:center;margin-top:-8px">Education pressure by state: crowded classes, '
-            'children out of school and gender gaps combined (UBEC 2022, MICS 2021)</p>')
+# ---- hero: full-bleed photo, centred message and actions ----------------------------------------------------------
+with st.container(key="l_hero"):
+    st.html("""<div class="l-hero2"><h1>Put education resources where children need them most.</h1>
+<p>Klasora shows education planners where children are missing from school, where teachers and classrooms are
+stretched or sitting idle, and where to act first, with every number traced to its source.</p></div>""")
+    with st.container(horizontal=True, gap="small", key="l_hero_btns"):
+        st.button("Explore Klasora →", type="primary", on_click=open_app, key="l_open_top")
+        st.link_button("See it on GitHub", REPO, icon=":material/code:")
+    st.html('<div class="l-hero2"><p class="fine">Built for the 10Alytics Global Hackathon 2026, SDG 12 Education '
+            'track. Data sources documented. Modelled and assumed figures clearly labelled. Illustrative photo.</p></div>')
+
+# ---- Nigeria pressure map (its own section, below the hero) -------------------------------------------------------
+mh, mb = st.columns([3, 1], vertical_alignment="bottom")
+mh.html("""<div class="l-section" id="nigeria-map" style="padding-bottom:0"><div class="l-maphead"><div>
+<h2>Where pressure is highest across Nigeria</h2>
+<p>Northern states carry the most crowded classrooms and the most children out of school.</p></div></div></div>""")
+mb.button("Explore interactive map", icon=":material/arrow_forward:", on_click=open_app, width="stretch", key="l_map_open")
+with st.container(key="l_mapcard"):
+    mcol, fcol = st.columns([2, 1], gap="large", vertical_alignment="center")
+    with mcol:
+        st100 = stress["stress_score"] * 100
+        band = pd.cut(st100, [-1, 25, 50, 75, 101], labels=["Low", "Moderate", "High", "Critical"]).astype(str)
+        st.plotly_chart(choropleth(stress.assign(st100=st100, band=band + " pressure",
+                                                 ltr_s=stress["ltr"].round(1).astype(str) + " : 1",
+                                                 gpi_s=stress["pry_gpi"].round(2).astype(str)),
+                                   "st100", "state", "Stress score (0–100)", fmt=".0f", height=440, zmin=0, zmax=100,
+                                   bands=[(12.5, "Low pressure"), (37.5, "Moderate pressure"),
+                                          (62.5, "High pressure"), (87.5, "Critical pressure")],
+                                   hover_cols={"band": "Pressure", "ltr_s": "Learners per teacher",
+                                               "gpi_s": "Girls per boy"}),
+                        width="stretch", config={"displayModeBar": False}, key="l_map")
+        st.html('<p class="l-src" style="text-align:center;margin-top:-8px">Education pressure by state: crowded '
+                'classes, children out of school and gender gaps combined (UBEC 2022, MICS 2021)</p>')
+    with fcol:
+        st.html(f"""<div class="l-fig hot"><div class="k">Most crowded classrooms</div>
+<div class="v" style="color:var(--k-gold)">{F['worst_state']} {F['worst_ltr']:.0f}:1</div>
+<div class="s">learners per teacher vs {F['ltr']:.1f}:1 nationally · UBEC 2022</div></div>
+<div class="l-fig"><div class="k">Out-of-school children</div>
+<div class="v" style="color:var(--k-coral)">{F['oos'] / 1e6:.2f}M</div>
+<div class="s">primary age · MICS 2021 × UBEC 2022</div></div>
+<div class="l-fig"><div class="k">Retention: primary to secondary</div>
+<div class="v" style="color:var(--k-teal)">73% → 68%</div>
+<div class="s">completion, primary → junior secondary · proxy · MICS 2021</div></div>""")
 
 # ---- problem ----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-section" id="evidence"><h2>Resources are not reaching the children who need them.</h2>

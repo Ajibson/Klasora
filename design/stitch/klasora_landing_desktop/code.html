@@ -245,89 +245,101 @@ if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
 
     <main id="top" class="flex-1">
       <!-- 2. HERO -->
-      <section aria-label="Hero" class="max-w-7xl mx-auto px-gutter-xl py-section">
-        <div class="grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-xl">
-          <!-- Left: Copy & CTAs (6 cols) -->
-          <div class="lg:col-span-6 flex flex-col gap-gutter-lg">
-            <h1 class="font-display text-display-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="display-lg">
-              Put every teacher, classroom and textbook where it reaches the most children.
-            </h1>
+      <section aria-label="Hero" class="relative overflow-hidden border-b border-light-outline-variant dark:border-dark-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJg1pV0HQtptDzpHql_ImBtFXuoNPQNZwu9WKmEZKg3YtTHWqdtttM6RA03KOMjbqikhIUKsf3xtIPLnfnLKFDAsj51mYHbd1Slsn0NSoh1iNlojKqfK9Gap0niynY6U3_pW33IYAckVHas4yR3K3tuRfkJEMficxEeu9RLC6WmnNplpFuc0YkBxwjGDabHE5vdvdEpfFrlnQCUmxlypaePbmv_-Yl1pE2Kd07y0sU54Y-kgDlVbyd3NU" alt aria-hidden="true" class="absolute inset-0 w-full h-full object-cover object-center pointer-events-none">
+        <div class="absolute inset-0 bg-gradient-to-b from-pre-dawn-navy/35 via-pre-dawn-navy/50 to-pre-dawn-navy/80 pointer-events-none" aria-hidden="true"></div>
 
-            <p class="font-body text-body-lg text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-prose text-pretty" data-design-text-token="body-lg">
-              Klasora shows education planners where children are missing from school, where resources are stretched or idle, and where to act first, with every number traced to its source.
-            </p>
+        <div class="relative z-10 max-w-4xl mx-auto px-gutter-xl py-section flex flex-col items-center text-center gap-gutter-lg">
+          <h1 class="font-display text-display-lg text-light-on-primary text-balance drop-shadow-sm" data-design-text-token="display-lg">
+            Put every teacher, classroom and textbook where it reaches the most children.
+          </h1>
 
-            <div class="flex flex-wrap items-center gap-gutter-md">
-              <a href="#command-centre" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-dawn-gold text-dark-on-secondary border border-dawn-gold hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm shadow-[0_0_24px_rgba(245,181,68,0.22)]">
-                <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Open the app</span>
-                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
-              </a>
+          <p class="font-body text-body-lg text-dark-on-surface max-w-prose text-pretty" data-design-text-token="body-lg">
+            Klasora shows education planners where children are missing from school, where resources are stretched or idle, and where to act first, with every number traced to its source.
+          </p>
 
-              <a href="#live-preview" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-transparent text-light-on-surface dark:text-dark-on-surface border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm">
-                <span class="material-symbols-outlined text-[20px] text-dawn-gold" aria-hidden="true">play_circle</span>
-                <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Watch the 90-second demo</span>
-              </a>
-            </div>
+          <div class="flex flex-wrap items-center justify-center gap-gutter-md">
+            <a href="#command-centre" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-dawn-gold text-dark-on-secondary border border-dawn-gold hover:bg-dark-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm shadow-[0_0_24px_rgba(245,181,68,0.22)]">
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Open the app</span>
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+            </a>
 
-            <p class="font-label text-label-md text-light-outline dark:text-dark-outline text-pretty" data-design-text-token="label-md">
-              Built for the 10Alytics Global Hackathon 2026, SDG 12 Education Track. Data sources documented. Synthetic data clearly labelled.
-            </p>
+            <a href="#live-preview" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="min-h-11 px-gutter-lg py-gutter-sm rounded bg-pre-dawn-navy/75 text-light-on-primary border border-dark-outline-variant hover:border-dawn-gold/60 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-dawn-gold transition-colors duration-state-change inline-flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-dawn-gold" aria-hidden="true">play_circle</span>
+              <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Watch the 90-second demo</span>
+            </a>
           </div>
 
-          <!-- Right: Stylised Nigeria Map + Slow Sunrise Glow + Floating Live Figures (6 cols) -->
-          <div class="lg:col-span-6 relative">
-            <!-- Slow sunrise glow behind map -->
-            <div class="absolute -inset-4 rounded-xl bg-gradient-to-tr from-dawn-indigo/25 via-dawn-gold/15 to-transparent blur-2xl sunrise-aura pointer-events-none" aria-hidden="true"></div>
+          <p class="font-label text-label-md text-dark-on-surface-variant text-pretty" data-design-text-token="label-md">
+            Built for the 10Alytics Global Hackathon 2026, SDG 12 Education Track. Data sources documented. Synthetic data clearly labelled.
+          </p>
+        </div>
+      </section>
 
-            <div class="relative bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dawn-gold/40 rounded-lg p-gutter-lg flex flex-col gap-gutter-md shadow-[0_0_24px_rgba(245,181,68,0.12)]">
-              <!-- Stylised Nigeria Regional Map SVG (hottest in North-West & North-East) -->
-              <div id="hero-map" class="relative rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md overflow-hidden">
-                <svg viewBox="0 0 520 380" class="w-full h-auto" role="img" aria-label="Stylised Nigeria map showing highest classroom stress in northern states">
-                  <defs>
-                    <radialGradient id="dawnGlow" cx="50%" cy="28%" r="58%">
-                      <stop offset="0%" stop-color="#F5B544" stop-opacity="0.32"></stop>
-                      <stop offset="55%" stop-color="#E05252" stop-opacity="0.14"></stop>
-                      <stop offset="100%" stop-color="#4338CA" stop-opacity="0"></stop>
-                    </radialGradient>
-                  </defs>
-                  <rect x="0" y="0" width="520" height="380" fill="url(#dawnGlow)"></rect>
+      <!-- 2B. NIGERIA CLASSROOM STRESS MAP (Dedicated Section) -->
+      <section id="nigeria-map" aria-label="Nigeria classroom stress map" class="max-w-7xl mx-auto px-gutter-xl py-section flex flex-col gap-gutter-lg reveal-section">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs max-w-2xl">
+            <h2 class="font-headline text-headline-lg text-light-on-surface dark:text-dark-on-surface text-balance" data-design-text-token="headline-lg">
+              Where pressure is highest across Nigeria
+            </h2>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty" data-design-text-token="body-md">
+              Northern states carry the steepest learner-to-teacher ratios and out-of-school gaps.
+            </p>
+          </div>
+          <a href="#command-centre" class="min-h-11 px-gutter-md py-gutter-sm rounded bg-light-surface-container-high dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:border-dawn-gold/60 inline-flex items-center gap-gutter-xs">
+            <span class="font-label text-label-lg whitespace-nowrap" data-design-text-token="label-lg">Explore interactive map</span>
+            <span class="material-symbols-outlined text-[18px] text-dawn-gold" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
 
-                  <!-- North-West (hottest coral/amber) -->
-                  <path d="M90,70 L175,45 L245,58 L258,125 L210,165 L130,160 L82,120 Z" fill="#E05252" fill-opacity="0.82" stroke="#0B1220" stroke-width="2"></path>
-                  <!-- Kano highlight -->
-                  <path d="M210,80 L258,76 L266,125 L224,142 L202,115 Z" fill="#F5B544" fill-opacity="0.92" stroke="#0B1220" stroke-width="2"></path>
-                  <!-- North-East (high stress) -->
-                  <path d="M258,58 L368,42 L438,84 L412,165 L322,175 L266,125 Z" fill="#E05252" fill-opacity="0.72" stroke="#0B1220" stroke-width="2"></path>
-                  <!-- North-Central (warm sand) -->
-                  <path d="M130,160 L210,165 L266,125 L322,175 L312,248 L215,255 L145,228 Z" fill="#E8C589" fill-opacity="0.78" stroke="#0B1220" stroke-width="2"></path>
-                  <!-- South-West (moderate teal) -->
-                  <path d="M84,220 L145,228 L200,252 L192,312 L112,318 L76,274 Z" fill="#4CBCAF" fill-opacity="0.78" stroke="#0B1220" stroke-width="2"></path>
-                  <!-- South-East & South-South (well served teal) -->
-                  <path d="M200,252 L312,248 L365,268 L338,332 L245,342 L192,312 Z" fill="#0D9488" fill-opacity="0.82" stroke="#0B1220" stroke-width="2"></path>
+        <div class="relative bg-light-surface-container-low dark:bg-dark-surface-container-low border border-dawn-gold/40 rounded-lg p-gutter-lg grid grid-cols-1 lg:grid-cols-12 items-center gap-gutter-lg shadow-[0_0_24px_rgba(245,181,68,0.12)]">
+          <!-- Map (8 cols) -->
+          <div id="hero-map" class="lg:col-span-8 rounded-md bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant p-gutter-md overflow-hidden">
+            <svg viewBox="0 0 520 380" class="w-full h-auto" role="img" aria-label="Stylised Nigeria map showing highest classroom stress in northern states">
+              <defs>
+                <radialGradient id="dawnGlow" cx="50%" cy="28%" r="58%">
+                  <stop offset="0%" stop-color="#F5B544" stop-opacity="0.32"></stop>
+                  <stop offset="55%" stop-color="#E05252" stop-opacity="0.14"></stop>
+                  <stop offset="100%" stop-color="#4338CA" stop-opacity="0"></stop>
+                </radialGradient>
+              </defs>
+              <rect x="0" y="0" width="520" height="380" fill="url(#dawnGlow)"></rect>
 
-                  <!-- Kano Beacon -->
-                  <circle cx="234" cy="108" r="7" fill="#FAF7F2" stroke="#0B1220" stroke-width="2"></circle>
-                  <text x="248" y="113" fill="#FAF7F2" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">Kano 88:1</text>
-                </svg>
+              <!-- North-West (hottest coral/amber) -->
+              <path d="M90,70 L175,45 L245,58 L258,125 L210,165 L130,160 L82,120 Z" fill="#E05252" fill-opacity="0.82" stroke="#0B1220" stroke-width="2"></path>
+              <!-- Kano highlight -->
+              <path d="M210,80 L258,76 L266,125 L224,142 L202,115 Z" fill="#F5B544" fill-opacity="0.92" stroke="#0B1220" stroke-width="2"></path>
+              <!-- North-East (high stress) -->
+              <path d="M258,58 L368,42 L438,84 L412,165 L322,175 L266,125 Z" fill="#E05252" fill-opacity="0.72" stroke="#0B1220" stroke-width="2"></path>
+              <!-- North-Central (warm sand) -->
+              <path d="M130,160 L210,165 L266,125 L322,175 L312,248 L215,255 L145,228 Z" fill="#E8C589" fill-opacity="0.78" stroke="#0B1220" stroke-width="2"></path>
+              <!-- South-West (moderate teal) -->
+              <path d="M84,220 L145,228 L200,252 L192,312 L112,318 L76,274 Z" fill="#4CBCAF" fill-opacity="0.78" stroke="#0B1220" stroke-width="2"></path>
+              <!-- South-East & South-South (well served teal) -->
+              <path d="M200,252 L312,248 L365,268 L338,332 L245,342 L192,312 Z" fill="#0D9488" fill-opacity="0.82" stroke="#0B1220" stroke-width="2"></path>
 
-                <!-- Floating Card 1: Learners per teacher -->
-                <div class="mt-gutter-sm lg:mt-0 lg:absolute lg:top-4 lg:right-4 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-dawn-gold/50 rounded-md px-gutter-md py-gutter-sm shadow-sm">
-                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Learners per teacher</span>
-                  <span class="font-mono text-mono-md tabular-nums text-dawn-gold" data-design-text-token="mono-md">Kano 88</span>
-                </div>
+              <!-- Kano Beacon -->
+              <circle cx="234" cy="108" r="7" fill="#FAF7F2" stroke="#0B1220" stroke-width="2"></circle>
+              <text x="248" y="113" fill="#FAF7F2" font-family="JetBrains Mono, monospace" font-size="13" font-weight="600">Kano 88:1</text>
+            </svg>
+          </div>
 
-                <!-- Floating Card 2: Out-of-school children -->
-                <div class="mt-gutter-sm lg:mt-0 lg:absolute lg:bottom-4 lg:left-4 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm">
-                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Out-of-school children</span>
-                  <span class="font-mono text-mono-md tabular-nums text-light-error dark:text-dark-error" data-design-text-token="mono-md">10.2M</span>
-                </div>
+          <!-- Live Figures Column (4 cols) -->
+          <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-dawn-gold/50 rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Learners per teacher</span>
+              <span class="font-metric text-headline-lg tabular-nums text-dawn-gold" data-design-text-token="headline-lg">Kano 88</span>
+            </div>
 
-                <!-- Floating Card 3: Retention -->
-                <div class="mt-gutter-sm lg:mt-0 lg:absolute lg:bottom-4 lg:right-4 bg-light-surface-container-low/95 dark:bg-dark-surface-container-low/95 border border-light-outline-variant dark:border-dark-outline-variant rounded-md px-gutter-md py-gutter-sm shadow-sm">
-                  <span class="block font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Retention: primary to secondary</span>
-                  <span class="font-mono text-mono-md tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="mono-md">54% · Proxy</span>
-                </div>
-              </div>
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Out-of-school children</span>
+              <span class="font-metric text-headline-lg tabular-nums text-light-error dark:text-dark-error" data-design-text-token="headline-lg">10.2M</span>
+            </div>
+
+            <div class="bg-light-surface-container dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+              <span class="font-label text-label-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="label-md">Retention: primary to secondary</span>
+              <span class="font-metric text-headline-lg tabular-nums text-light-tertiary dark:text-dark-tertiary" data-design-text-token="headline-lg">54% · Proxy</span>
             </div>
           </div>
         </div>

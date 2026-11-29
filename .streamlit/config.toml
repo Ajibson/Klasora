@@ -50,6 +50,8 @@ headless = true
 # Also watch the analysis package (outside app/): Streamlit Cloud hot-reloads on each push without restarting,
 # and without this the klasora package would keep running the previous version of the code.
 folderWatchList = ["klasora"]
+# Serve app/static/ at /app/static/ (landing-page hero photo)
+enableStaticServing = true
 
 [browser]
 gatherUsageStats = false
