@@ -27,8 +27,10 @@ def reset():
 
 
 page_header("Sustainability Targeting", [vintage_chip("2021–2022"), assumption_chip("Rollout assumptions"),
-                                         chip("SDG 12.5", "gold", "recycling")],
-            "Where do sustainability curricula and reusable learning materials do the most good? A 0–100 targeting "
+                                         chip("SDG 12.5 · reuse", "gold", "recycling"),
+                                         chip("SDG 12.8 · sustainability education", "gold", "school")],
+            "Where do sustainability curricula (SDG 12.8) and reusable learning materials (SDG 12.5) do the most "
+            "good? A 0–100 targeting "
             "score combines dropout risk, resource pressure and learner volume; a rollout model estimates the "
             "resource waste that reusing textbooks avoids.")
 

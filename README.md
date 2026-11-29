@@ -78,7 +78,21 @@ python scripts/make_notebooks.py         # re-executes notebooks 00–07 from co
 | **(2) Optimise primary-to-secondary retention** | **Retention and Gender** page; Planner *retention target* on junior secondary data | MICS 2021 completion and junior secondary out-of-school; UBEC 2022 JSS tables | Completion 73% → 68% (retention proxy 0.93); retention-risk index; JSS places weighted to high-risk states |
 | Gender parity in every ranking | Stress score, retention risk, targeting score, all rankings | UBEC 2022 enrolment by sex; MICS 2021 reading by sex | Girls ÷ boys enrolled; gender gap = \|1 − GPI\| |
 | **(3) Where sustainability curricula and reusable materials have the highest SDG 12 impact** | **Sustainability Targeting** page | MICS 2021; UBEC 2022 (ratios, textbooks, enrolment); optional NIHSA 2026 flood | Targeting score 0–100; learners reached; textbooks not newly printed; ₦ and paper avoided; targeted vs spread evenly |
+| Learning quality in Nigeria | **Learning Quality** page | MICS 2021 foundational reading and numeracy by state, sex, location and wealth | 28% of children aged 7–14 can read; rural 18% vs urban 38% |
 | Decision support | **Ask Klasora** (Claude agent with 9 tools) | All of the above | Tool trace; any answer number not produced by a tool is flagged |
+
+### SDG targets
+
+| Target | What it asks | What Klasora does | Measured by |
+|---|---|---|---|
+| **12.5** | Waste prevention and reuse | Uses idle classroom seats and surplus teachers before buying new; repairs classrooms in bad condition before replacing them; targets reusable textbooks so later cohorts reuse instead of reprinting. | Idle seats used, teachers redeployed, classrooms repaired, textbooks not reprinted, waste avoided (₦) |
+| **12.8** | Education for sustainable development | Pinpoints the states where sustainability curricula and reusable learning kits reach the most at-risk learners, and costs the rollout. | Targeting score 0–100; learners reached; targeted vs spread evenly |
+| **12.2** | Efficient use of resources | Reuse cuts paper use; repair keeps buildings already paid for in service. | Tonnes of paper avoided; replacement cost avoided |
+| **4.1** | Completion and learning | Plans places for out-of-school children, JSS seats where children drop out after primary, and can prioritise states where the fewest children learn to read. | Places created; retention risk; foundational reading and numeracy |
+| **4.5** | Gender parity and equity | Puts the gender gap into every ranking and shows learning by sex, location and wealth. | Girls per boy; reading gaps by group |
+
+SDG 12.8's indicator (12.8.1) tracks education for sustainable development in curricula and teacher education: the
+Sustainability Targeting page shows where that rollout reaches the most at-risk learners.
 
 ---
 
@@ -87,9 +101,10 @@ python scripts/make_notebooks.py         # re-executes notebooks 00–07 from co
 | Page | What it does |
 |---|---|
 | **Command Centre** | National figures, a stress map (10 layers), a priority insight, and the 5 most underserved states. The stress score includes the gender gap. |
-| **Global Lens** | Focus country against Sub-Saharan Africa, low income, lower-middle income or the world. Benchmarks, peer distribution, gender trends, out-of-school trends and clusters, all on the provided datasets. |
+| **Global Lens** | Part 1, global trends: out-of-school children by region since 1990 (stalled since 2015; Sub-Saharan Africa now 40%), gender parity then vs now, learning-adjusted years by income group, secondary enrolment by region. Part 2: a focus country against Sub-Saharan Africa, low income, lower-middle income or the world, with benchmarks, peer distribution, gender and out-of-school trends and clusters. All on the provided datasets. |
+| **Learning Quality** | Foundational reading and numeracy (MICS 2021, ages 7–14) by state, sex, urban/rural and wealth; how learning tracks out-of-school rates and crowding; plan with the "learning poverty first" priority. |
 | **Retention and Gender** | Retention funnel (proxy), gender gap by zone, retention-risk ranking and map. Links to the retention target in the planner. |
-| **Scenario Planner** | Budget and caps; presets: Hope-Edu 13,000 classrooms, staffed, and retention target. Priorities: reach, balanced, equity, learning poverty, retention. Before/after map, impact, save up to 3 scenarios to compare. Primary (state or LGA) and junior secondary data. |
+| **Scenario Planner** | Budget and caps; presets: Hope-Edu 13,000 classrooms, staffed, retention target, and repair before build (a reserved budget to repair classrooms in bad condition). Priorities: reach, balanced, equity, learning poverty, retention. Before/after map, impact, save up to 3 scenarios to compare. Primary (state or LGA) and junior secondary data. |
 | **Sustainability Targeting** | Targeting score with a "Why this place?" breakdown, rollout assumptions on sliders, waste avoided, and targeted vs spread evenly. |
 | **Ask Klasora** | Plain-English questions; the agent calls the optimiser and data tools and shows each call ("How I got this"). |
 | **Impact** | Headline results for each objective, and how impact would be measured in a pilot. |

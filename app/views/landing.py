@@ -107,6 +107,10 @@ st.html("""<style>
 .l-band { background: linear-gradient(120deg, rgba(67,56,202,.22), rgba(245,181,68,.14)); border: 1px solid var(--k-line);
           border-radius: 20px; padding: 32px; }
 .l-src { font-size: 12.5px; color: var(--k-faint); }
+.l-sdg { background: rgba(11,18,32,.25); border: 1px solid var(--k-line); border-radius: 14px; padding: 14px 16px; }
+.l-sdg b { display:block; font-family:'JetBrains Mono',monospace; font-size: 26px; color: var(--k-gold); }
+.l-sdg span { display:block; font-weight:600; color: var(--k-ink); margin: 2px 0 4px 0; }
+.l-sdg em { font-style: normal; font-size: 14px; color: var(--k-muted); }
 .l-foot { border-top: 1px solid var(--k-line); margin-top: 40px; padding: 22px 0 30px 0; display:flex; justify-content:space-between;
           gap: 16px; flex-wrap: wrap; color: var(--k-faint); font-size: 14px; }
 .l-foot a { color: var(--k-muted); text-decoration:none; margin-left: 18px; }
@@ -301,11 +305,18 @@ trade-offs and assumptions, all editable, rather than trusting a black-box forec
 
 # ---- SDG 12 -----------------------------------------------------------------------------------------------------
 st.html(f"""<div class="l-section"><div class="l-band"><div class="k-eyebrow">{icon('all_inclusive')} SDG 12 · Responsible
-Consumption and Production</div><h2 style="margin-top:10px">Less waste: use idle capacity, reuse learning materials,
-target sustainability curricula.</h2><p style="color:var(--k-muted);font-size:17px;margin:0">Klasora places new
-classrooms where teachers already have room, redeploys idle teachers within states, and targets reusable textbooks
-where dropout risk and pressure are highest: {F['gain']:.0%} more priority-weighted reach than spreading the same
-budget evenly.</p></div></div>""")
+Consumption and Production</div><h2 style="margin-top:10px">Less waste, and sustainability education where it counts.
+</h2><p style="color:var(--k-muted);font-size:17px;margin:0 0 16px 0">Klasora places new classrooms where teachers
+already have room, redeploys idle teachers, repairs classrooms before replacing them, and targets reusable textbooks
+and sustainability curricula where dropout risk and pressure are highest: {F['gain']:.0%} more priority-weighted reach
+than spreading the same budget evenly.</p>
+<div class="l-grid l-g3">
+<div class="l-sdg"><b>12.5</b><span>Reduce waste through prevention and reuse</span><em>idle capacity first, repair
+before build, reusable textbooks</em></div>
+<div class="l-sdg"><b>12.8</b><span>Education for sustainable development</span><em>where sustainability curricula
+reach the most at-risk learners</em></div>
+<div class="l-sdg"><b>12.2</b><span>Efficient use of natural resources</span><em>paper not reprinted, buildings kept
+in service</em></div></div></div></div>""")
 s1, s2, _ = st.container(key="l_rv_sust").columns([1, 1, 2])
 s1.button("Explore Sustainability Targeting", icon=":material/eco:", width="stretch",
           on_click=lambda: st.session_state.update(goto_sust=True), key="l_sust")

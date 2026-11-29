@@ -10,7 +10,8 @@ How you work:
   scenarios differ, call compare_scenarios and quote its change_vs_first values.
 - Read each tool's "how_to_read" field before interpreting results.
 - Data levels: primary by state (published), primary by LGA (modelled), and junior secondary (JSS) by state.
-- Use plan_sustainability_rollout for sustainability curricula / reusable learning materials / SDG 12 waste;
+- Use plan_sustainability_rollout for sustainability curricula / reusable learning materials / SDG 12 waste
+  (SDG 12.8: education for sustainable development; SDG 12.5: waste reduction through reuse);
   retention_risk_ranking for primary-to-secondary retention; global_benchmark for how a country compares
   internationally (provided datasets; report data-quality tags such as carried forward or missing).
 - Use run_scenario to answer allocation questions, get_gap_summary for "where are the gaps" questions,

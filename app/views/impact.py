@@ -12,6 +12,7 @@ from components.ui import (STATIC, assumption_chip, card, compact, grid, icon, k
 from klasora.config import PARAMS  # noqa: E402
 from klasora.impact.metrics import METRIC_DEFINITIONS  # noqa: E402
 from klasora.model.condition import repair_ledger  # noqa: E402
+from klasora.sdg import ALIGNMENT, TARGETS  # noqa: E402
 from klasora.optimiser.scenarios import ScenarioInput, baseline_comparison, run_scenario  # noqa: E402
 from klasora.sustainability import rollout  # noqa: E402
 from klasora.global_lens import benchmark, enrolment_gap_children  # noqa: E402
@@ -94,7 +95,7 @@ grid([
 ], cols=3)
 
 # ---- 3 · SDG 12: sustainability targeting and reuse ---------------------------------------------
-st.markdown("#### 3 · Sustainability curricula and reusable materials (SDG 12.5)")
+st.markdown("#### 3 · Sustainability curricula and reusable materials (SDG 12.8 · 12.5)")
 _, SM = rollout()
 tg = SM["targeted"]
 grid([
@@ -130,6 +131,15 @@ grid([
 st.caption("Benchmarks from the provided track datasets (gender_edu_gap, learning_adjusted_years, basic_edu_share). "
            "Nigeria's latest primary net enrolment in the provided file is 2010, so the gap is a scale reference, "
            "not a target forecast.")
+
+st.markdown("#### SDG targets Klasora works toward")
+st.html('<div class="k-card" style="padding:6px 18px">' + "".join(
+    f'<div class="k-step"><span class="n" style="min-width:44px">{t}</span><div><div class="verb">{TARGETS[t][1]}</div>'
+    f'<div style="color:var(--k-ink);margin:2px 0 4px 0">{what}</div>'
+    f'<div style="color:var(--k-muted);font-size:14px">{where} · <b>Measured by:</b> {measure}</div></div></div>'
+    for t, what, where, measure in ALIGNMENT) + "</div>")
+st.caption("Target wording: UN global indicator framework (A/RES/71/313). " + " ".join(
+    f"{t}: {TARGETS[t][0]}" for t in ("12.5", "12.8")))
 
 st.markdown("#### How impact would be measured in a pilot")
 st.dataframe(pd.DataFrame([
